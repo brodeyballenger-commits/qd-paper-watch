@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-01T10:15:28.858Z",
-  "count": 540,
+  "generated_at": "2026-12-02T17:04:59.898Z",
+  "count": 548,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 1126,
-    "deduped": 644,
+    "fetched": 1188,
+    "deduped": 693,
     "out_of_window": 0,
-    "published": 532,
-    "published_dropped": 15,
-    "kept": 104,
+    "published": 540,
+    "published_dropped": 16,
+    "kept": 107,
     "added": 8,
-    "updated": 2,
-    "unchanged": 94,
+    "updated": 10,
+    "unchanged": 89,
     "preprint_merged": 0,
-    "llm_generated": 10,
+    "llm_generated": 18,
     "llm_failed": 0,
     "pending_summary": 0,
-    "qled_focus": 152,
+    "qled_focus": 153,
     "non_research_pruned": 0,
-    "journal_metrics_hit": 420,
-    "tier1_total": 156
+    "journal_metrics_hit": 428,
+    "tier1_total": 157
   },
   "source": "OpenAlex + Crossref + Semantic Scholar + arXiv",
   "sources": [
@@ -56,8 +56,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 206,
-      "total": 206,
+      "count": 263,
+      "total": 263,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -66,7 +66,7 @@
       "source": "crossref",
       "ok": true,
       "count": 900,
-      "total": 4162,
+      "total": 4377,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -74,8 +74,8 @@
     {
       "source": "semanticscholar",
       "ok": true,
-      "count": 20,
-      "total": 17,
+      "count": 25,
+      "total": 21,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -91,7 +91,7 @@
     }
   ],
   "include_preprints": false,
-  "published_count": 532,
+  "published_count": 540,
   "preprint_count": 8,
   "summary_engine": "deepseek-chat",
   "must_read": {
