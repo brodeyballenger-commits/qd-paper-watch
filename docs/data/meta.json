@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-02T17:04:59.898Z",
-  "count": 548,
+  "generated_at": "2026-12-03T21:13:36.540Z",
+  "count": 555,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 1188,
-    "deduped": 693,
+    "fetched": 1155,
+    "deduped": 677,
     "out_of_window": 0,
-    "published": 540,
-    "published_dropped": 16,
-    "kept": 107,
+    "published": 547,
+    "published_dropped": 10,
+    "kept": 109,
     "added": 8,
-    "updated": 10,
-    "unchanged": 89,
+    "updated": 8,
+    "unchanged": 93,
     "preprint_merged": 0,
-    "llm_generated": 18,
+    "llm_generated": 15,
     "llm_failed": 0,
     "pending_summary": 0,
-    "qled_focus": 153,
-    "non_research_pruned": 0,
-    "journal_metrics_hit": 428,
-    "tier1_total": 157
+    "qled_focus": 154,
+    "non_research_pruned": 1,
+    "journal_metrics_hit": 432,
+    "tier1_total": 158
   },
   "source": "OpenAlex + Crossref + Semantic Scholar + arXiv",
   "sources": [
@@ -56,8 +56,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 263,
-      "total": 263,
+      "count": 255,
+      "total": 255,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -66,32 +66,32 @@
       "source": "crossref",
       "ok": true,
       "count": 900,
-      "total": 4377,
+      "total": 4496,
       "dropped": 0,
       "partial": false,
       "error": null
     },
     {
       "source": "semanticscholar",
-      "ok": true,
-      "count": 25,
-      "total": 21,
-      "dropped": 0,
-      "partial": false,
-      "error": null
-    },
-    {
-      "source": "arxiv",
-      "ok": true,
+      "ok": false,
       "count": 0,
       "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": null
+      "error": "请求失败：Semantic Scholar bulk「quantum dot light-emitting diode」第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+    },
+    {
+      "source": "arxiv",
+      "ok": false,
+      "count": 0,
+      "total": 0,
+      "dropped": 0,
+      "partial": false,
+      "error": "请求失败：arXiv「all:\"quantum dot\" AND all:\"light-emitting\"」。已重试 4 次，最后一次错误：The operation was aborted due to timeout"
     }
   ],
   "include_preprints": false,
-  "published_count": 540,
+  "published_count": 547,
   "preprint_count": 8,
   "summary_engine": "deepseek-chat",
   "must_read": {
