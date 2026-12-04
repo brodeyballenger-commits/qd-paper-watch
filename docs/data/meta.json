@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-03T21:13:36.540Z",
-  "count": 555,
+  "generated_at": "2026-12-04T10:50:46.219Z",
+  "count": 562,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 1155,
-    "deduped": 677,
+    "fetched": 1167,
+    "deduped": 687,
     "out_of_window": 0,
-    "published": 547,
-    "published_dropped": 10,
-    "kept": 109,
+    "published": 554,
+    "published_dropped": 11,
+    "kept": 113,
     "added": 8,
-    "updated": 8,
-    "unchanged": 93,
+    "updated": 4,
+    "unchanged": 101,
     "preprint_merged": 0,
-    "llm_generated": 15,
+    "llm_generated": 11,
     "llm_failed": 0,
     "pending_summary": 0,
-    "qled_focus": 154,
+    "qled_focus": 157,
     "non_research_pruned": 1,
-    "journal_metrics_hit": 432,
-    "tier1_total": 158
+    "journal_metrics_hit": 436,
+    "tier1_total": 160
   },
   "source": "OpenAlex + Crossref + Semantic Scholar + arXiv",
   "sources": [
@@ -56,8 +56,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 255,
-      "total": 255,
+      "count": 267,
+      "total": 267,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -66,7 +66,7 @@
       "source": "crossref",
       "ok": true,
       "count": 900,
-      "total": 4496,
+      "total": 4477,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -82,16 +82,16 @@
     },
     {
       "source": "arxiv",
-      "ok": false,
+      "ok": true,
       "count": 0,
       "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": "请求失败：arXiv「all:\"quantum dot\" AND all:\"light-emitting\"」。已重试 4 次，最后一次错误：The operation was aborted due to timeout"
+      "error": null
     }
   ],
   "include_preprints": false,
-  "published_count": 547,
+  "published_count": 554,
   "preprint_count": 8,
   "summary_engine": "deepseek-chat",
   "must_read": {
