@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T10:50:46.219Z",
+  "generated_at": "2026-12-05T03:10:44.069Z",
   "count": 562,
   "papers": [
     {
@@ -57,7 +57,7 @@
       "llm_at": "2026-12-02T17:05:54.908Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -116,7 +116,7 @@
       "llm_at": "2026-11-25T04:38:27.447Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.jlumin.2026.122309",
@@ -173,7 +173,7 @@
       "llm_at": "2026-11-15T01:22:21.882Z",
       "pending_summary": false,
       "first_seen": "2026-11-15T01:21:49.072Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -231,7 +231,7 @@
       "llm_at": "2026-11-06T01:51:14.311Z",
       "pending_summary": false,
       "first_seen": "2026-11-06T01:50:52.967Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -289,7 +289,7 @@
       "llm_at": "2026-10-31T01:08:05.132Z",
       "pending_summary": false,
       "first_seen": "2026-10-31T01:07:37.189Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.optmat.2026.118573",
@@ -344,7 +344,7 @@
       "llm_at": "2026-10-13T17:44:45.592Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -400,7 +400,7 @@
       "llm_at": "2026-10-13T17:44:46.693Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -458,7 +458,7 @@
       "llm_at": "2026-10-13T17:44:48.115Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -515,7 +515,7 @@
       "llm_at": "2026-10-13T17:44:48.671Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -574,7 +574,7 @@
       "llm_at": "2026-10-13T17:45:00.905Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -627,7 +627,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -683,7 +683,7 @@
       "llm_at": "2026-10-13T15:50:01.458Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref",
         "openalex"
@@ -692,6 +692,297 @@
       "published_source": "crossref",
       "journal_if": 5.2,
       "journal_tier": 2
+    },
+    {
+      "id": "10.1016/j.bios.2026.119453",
+      "doi": "10.1016/j.bios.2026.119453",
+      "doi_url": "https://doi.org/10.1016/j.bios.2026.119453",
+      "title": "Activatable iron-doped silver indium zinc sulfide quantum dot fluorescent probe combined with rolling circle amplification for cancer cell imaging and treatment evaluation",
+      "title_zh": "可激活铁掺杂银铟锌硫量子点荧光探针结合滚环扩增用于癌细胞成像与疗效评估",
+      "title_key": "activatableirondopedsilverindiumzincsulfidequantumdotfluorescentprobecombinedwithrollingcircleamplificationforcancercellimagingandtreatmentevaluation",
+      "authors": [
+        "Kexin Ding",
+        "Xiufeng Wang",
+        "Yuying Wang",
+        "et al."
+      ],
+      "venue": "Biosensors and Bioelectronics",
+      "issn_l": "0956-5663",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-02-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-05",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Integrating cancer cell imaging with therapy offers a promising strategy, yet conventional fluorescent probes suffer from autofluorescence interference and cancer drug resistance compromises therapeutic efficacy. Herein, we report a multifunctional DNA nanoplatform (Fe-AIZS QDs@SAD) based on rolling circle amplification and activatable quantum dots for targeted cancer cell discrimination and combination therapy. The synthesized zinc-doped AgInS QDs exhibit excellent photoluminescence, which is effectively quenched by Fe (III) and specifically recovered by intracellular glutathione. Through self-assembly, QDs, AS1411 aptamers, catalase small interfering RNA, and doxorubicin are integrated into a single nanoplatform. Under the dual recognition of cancer cells by multivalent aptamer functionalization and glutathione response, the uptake ability of MCF-7 cells was significantly enhanced. Upon internalization, Fe (III) mediated glutathione depletion and catalase small interfering RNA induced H2O2 accumulation synergistically amplified chemodynamic therapy. Under 808 nm laser irradiation, the platform combines chemodynamic, chemotherapy, and gene therapy, reducing the survival rate of cancer cells to 27.78% and minimizing toxicity to normal cells. This work provides a versatile strategy for targeted cancer cell discrimination and multimodal combination therapy.",
+      "abstract_hash": "8e9cb177e427e3d168082ba6523dc1831b93f305435623b713618795b09cc9b9",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "GSH 可激活的 Fe(III) 淬灭量子点探针与滚环扩增 DNA 纳米平台结合，把成像识别与化学动力学、化疗、基因治疗多模式整合，并给出明确的癌细胞存活率数据。",
+      "innovation_zh": "把 Fe(III) 掺杂的 AgInS 量子点做成 GSH 可激活荧光探针，荧光先被 Fe(III) 淬灭、进入癌细胞后被胞内 GSH 特异性恢复，从而避开自发荧光干扰并实现癌细胞识别。在此基础上用滚环扩增构建 DNA 纳米平台 Fe-AIZS QDs@SAD，把量子点、AS1411 适配体、过氧化氢酶 siRNA 和阿霉素自组装到一起，实现多价适配体与 GSH 响应的双重识别。Fe(III) 消耗 GSH 与 siRNA 抑制过氧化氢酶协同造成 H2O2 累积，放大化学动力学治疗，再叠加 808 nm 光照下的化学动力学、化疗和基因治疗，使癌细胞存活率降至 27.78%。",
+      "method_zh": "合成锌掺杂 AgInS 量子点，用 Fe(III) 淬灭其荧光并以胞内 GSH 作为恢复开关；通过滚环扩增自组装将量子点、AS1411 适配体、过氧化氢酶 siRNA 与阿霉素整合为单一纳米平台，在 MCF-7 细胞上做摄取、联合治疗与毒性评价。",
+      "keywords_zh": [
+        "AgInS 量子点",
+        "谷胱甘肽响应",
+        "滚环扩增",
+        "化学动力学治疗",
+        "适配体靶向"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-11-28T03:36:29.151Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-28T03:35:40.123Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
+      "journal_if": 10.7,
+      "journal_tier": 1
+    },
+    {
+      "id": "10.1016/j.jcis.2026.142043",
+      "doi": "10.1016/j.jcis.2026.142043",
+      "doi_url": "https://doi.org/10.1016/j.jcis.2026.142043",
+      "title": "Polarizable disorder-driven lattice stabilization in CsRbPbCl3 perovskite nanocrystals for violet light-emitting diodes (PeLEDs)",
+      "title_zh": "可极化无序驱动的晶格稳定：CsRbPbCl3 钙钛矿纳米晶用于紫光发光二极管（PeLEDs）",
+      "title_key": "polarizabledisorderdrivenlatticestabilizationincsrbpbcl3perovskitenanocrystalsforvioletlightemittingdiodespeleds",
+      "authors": [
+        "Muhammad Amin Padhiar",
+        "Yongqiang Ji",
+        "Shuxin Wang",
+        "et al."
+      ],
+      "venue": "Journal of Colloid and Interface Science",
+      "issn_l": "0021-9797",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-04-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-05",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "The realization of highly efficient and stable near-ultraviolet perovskite light-emitting diodes (PeLEDs) in the (400-415 nm) spectral region remains a fundamental challenge. Cesium lead halide perovskite nanocrystals (PNCs), particularly CsPbCl3 PNCs, are natural emitters in the near-ultraviolet region, but their sub-critical Goldschmidt tolerance factor (τ ≈ 0.81) renders the lattice mechanically soft, promoting cooperative octahedral tilting, accelerated Cl- ion migration and sequential phase transitions at room temperature that collectively limit external quantum efficiencies (EQE) to below 1% and operational lifetimes. Here we report that substituting of the Cs+ with Rb+ activates a polarizable disorder stabilization (PDS) mechanism in which chemically heterogeneous A-site occupancy frustrates long-range tilt correlations, stabilizing the pseudo cubic phase across 100-400 K without perturbing the direct-gap electronic structure. The PDS mechanism raises the Cl- migration activation energy, deepens the dominant non-radiative trap from 0.155 to 0.228 eV, and reduces trap density 3.1-fold. The photoluminescence quantum yield (PLQYs) rises from 11% to 59.02%, and the average radiative lifetime extends from 8.2 to 21.4 ns. Cs0.8Rb0.2PbCl3 PeLEDs emitting at 403 nm achieve a peak EQE of 1.05%, 9.5 times that of the CsPbCl3 control, with a turn-on voltage of 3.7 V, maximum luminance of 100 cd/m2, in the near-UV spectral region. These results establish PDS as a broadly applicable compositional design principle for wide-bandgap chloride perovskite emitters.",
+      "abstract_hash": "d80d03e23358097622a46193f9165ef0b8c30880d719282c05999df185aab7bd",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "qled",
+        "materials"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "提出 PDS 这一新的组分设计思路，用 A 位异质占位同时抑制相变与离子迁移，把近紫外 PeLED 的 EQE 从约 0.11% 提升到 1.05%，属于新策略带来的显著性能提升。",
+      "innovation_zh": "针对 CsPbCl3 纳米晶容忍因子偏低（τ≈0.81）、晶格软、室温下易发生八面体倾转协同与 Cl⁻ 迁移、相变，导致近紫外 PeLED 的 EQE 长期低于 1% 的问题，作者用 Rb⁺ 部分取代 Cs⁺，提出「可极化无序稳定（PDS）」机制：A 位化学异质占位打断长程倾转关联，在 100–400 K 内稳住赝立方相，同时不改变直接带隙电子结构。效果上，Cl⁻ 迁移激活能提高，主导非辐射陷阱由 0.155 eV 加深到 0.228 eV，陷阱密度降低 3.1 倍；PLQY 从 11% 提到 59.02%，平均辐射寿命由 8.2 ns 延长到 21.4 ns。器件层面，403 nm 的 Cs0.8Rb0.2PbCl3 PeLED 峰值 EQE 达 1.05%，是 CsPbCl3 对照的 9.5 倍，开启电压 3.7 V，最大亮度 100 cd/m²。",
+      "method_zh": "在 CsPbCl3 钙钛矿纳米晶的 A 位引入 Rb⁺ 形成 Cs0.8Rb0.2PbCl3 混 A 位组分，通过化学异质占位抑制八面体倾转的长程关联来稳定赝立方相，并以此纳米晶制备 403 nm 近紫外 PeLED。",
+      "keywords_zh": [
+        "近紫外 PeLED",
+        "CsPbCl3 纳米晶",
+        "A 位取代",
+        "晶格稳定",
+        "Cl⁻ 迁移"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-03T21:14:15.127Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-26T03:48:50.102Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
+      "journal_if": 9.4,
+      "journal_tier": 1
+    },
+    {
+      "id": "10.1016/j.saa.2026.129063",
+      "doi": "10.1016/j.saa.2026.129063",
+      "doi_url": "https://doi.org/10.1016/j.saa.2026.129063",
+      "title": "RCA-assisted dual-color quantum dot–graphene oxide fluorescence aptasensor for simultaneous detection of aflatoxin B1 and ochratoxin A",
+      "title_zh": "RCA辅助的双色量子点–氧化石墨烯荧光适配体传感器用于黄曲霉毒素B1和赭曲霉毒素A的同时检测",
+      "title_key": "rcaassisteddualcolorquantumdotgrapheneoxidefluorescenceaptasensorforsimultaneousdetectionofaflatoxinb1andochratoxina",
+      "authors": [
+        "Yaqi Li",
+        "Qingyue Sun",
+        "Zihan Huang",
+        "et al."
+      ],
+      "venue": "Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy",
+      "issn_l": "1386-1425",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-02-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-05",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "A dual-color fluorescence aptasensor combining rolling circle amplification (RCA) with a graphene oxide (GO)-associated fluorescence-quenching platform was developed for the simultaneous determination of ochratoxin A (OTA) and aflatoxin B1 (AFB1) in grain samples. Blue-emitting graphitic carbon nitride quantum dots (g-CNQDs) and red-emitting CdTe QDs were conjugated to target-associated complementary DNA strands as spectrally distinguishable reporters. In target-free samples, each aptamer hybridized with its corresponding padlock probe, allowing T4 DNA ligase-mediated circularization and Phi29 DNA polymerase-driven RCA. The resulting rolling circle amplification products (RCAPs) contained tandem repeats that hybridized with the QD-cDNA probes, thereby reducing their adsorption onto GO and retaining fluorescence. When OTA or AFB1 was present, target-aptamer binding competitively reduced aptamer-padlock hybridization, padlock ligation, and subsequent RCA; consequently, a larger fraction of single-stranded QD-cDNA probes was adsorbed onto GO and quenched. Under the optimized conditions, the limits of detection were 17 pg mL-1 for OTA and 19 pg mL-1 for AFB1. The method showed satisfactory performance in grain samples. The principal contribution of this work is the integration of two spectrally separated QD reporters with a common GO quenching platform and RCA-assisted signal regulation for multiplex mycotoxin analysis.",
+      "abstract_hash": "0b02daf24c3536e36425f34e46fd724e038c80471d5a9c36b737c028d1552765",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
+      "directions": [
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 3,
+      "novelty_reason": "将双色量子点报告、GO淬灭和RCA信号放大整合到一个多路真菌毒素检测体系中，思路清晰但属于已有策略的组合与体系验证。",
+      "innovation_zh": "把两种光谱可区分的量子点报告基团（蓝色g-CNQDs和红色CdTe QDs）接到各自的cDNA上，共用一个GO荧光淬灭平台，再用RCA做信号调控，从而在同一体系里同时测OTA和AFB1。关键设计是：无靶标时适配体与padlock探针杂交、环化并RCA，产物与QD-cDNA杂交后不易吸附到GO上、荧光保留；有靶标时竞争性抑制RCA，单链QD-cDNA被GO吸附淬灭，实现信号反向读出。检出限为OTA 17 pg/mL、AFB1 19 pg/mL，并在谷物样品中做了验证。",
+      "method_zh": "以g-CNQDs和CdTe QDs分别标记两种靶标的互补DNA作为双色报告探针，结合T4 DNA连接酶环化padlock探针、Phi29聚合酶驱动RCA，并用氧化石墨烯作为淬灭平台进行荧光读出。",
+      "keywords_zh": [
+        "量子点",
+        "氧化石墨烯",
+        "滚环扩增",
+        "荧光适配体传感器",
+        "真菌毒素检测"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-03T21:14:14.913Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-05T01:52:11.066Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
+      "journal_if": 4.3,
+      "journal_tier": 2
+    },
+    {
+      "id": "10.1016/j.optcom.2026.133919",
+      "doi": "10.1016/j.optcom.2026.133919",
+      "doi_url": "https://doi.org/10.1016/j.optcom.2026.133919",
+      "title": "All-optically tunable structural color display based on dielectric metasurfaces integrated with quantum dot photoresists",
+      "title_zh": "基于介质超表面与量子点光刻胶集成的全光可调结构色显示",
+      "title_key": "allopticallytunablestructuralcolordisplaybasedondielectricmetasurfacesintegratedwithquantumdotphotoresists",
+      "authors": [
+        "Qianyue Ge",
+        "Qi Feng",
+        "Guojian Ding",
+        "et al."
+      ],
+      "venue": "Optics Communications",
+      "issn_l": "0030-4018",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-02-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-05",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "数据库未收录摘要，无法判断创新性。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "数据库未收录摘要，建议直接查看原文。",
+      "keywords_zh": [
+        "介质超表面",
+        "量子点光刻胶",
+        "结构色",
+        "全光可调",
+        "显示"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-11-01T00:30:49.468Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-01T00:30:28.464Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
+      "journal_if": 2.2,
+      "journal_tier": 3
+    },
+    {
+      "id": "10.1016/j.talanta.2026.130830",
+      "doi": "10.1016/j.talanta.2026.130830",
+      "doi_url": "https://doi.org/10.1016/j.talanta.2026.130830",
+      "title": "Leaf elemental imaging using a custom 3D-Printed slicing device following quantum dot exposure",
+      "title_zh": "使用自制3D打印切片装置结合量子点暴露进行叶片元素成像",
+      "title_key": "leafelementalimagingusingacustom3dprintedslicingdevicefollowingquantumdotexposure",
+      "authors": [
+        "Chuanji Zhong",
+        "Wenqian Kong",
+        "Dingyi Wang",
+        "et al."
+      ],
+      "venue": "Talanta",
+      "issn_l": "0039-9140",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref",
+        "openalex"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-04-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-05",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Owing to the growing use of nanomaterials in botany and agriculture, nanoparticles entered into soil and water bodies may be taken up by plants and disturb their nutrient homeostasis. Here we developed a laboratory-made 3D-printed multi-well slicing device that cuts an intact leaf into a uniform grid and permits in-well acid digestion directly in the array, followed by ICP-MS, providing a low-cost approach to spatial elemental imaging for leaves. Pumpkin seedlings were exposed hydroponically for 8 days to 20 or 100 pmol mL-1 CdSe/ZnS-GSH. Neither dose caused significant root damage, as indicated by Evans Blue uptake, malondialdehyde content, and Schiff's reagent staining, whereas total leaf fresh weight increased by 16.7 ± 9.1% and 19.9 ± 5.9%, respectively. Bulk leaf analysis showed that most nutrients (Mg, Ca, B, Mn, Na, and Fe) remained unchanged; only Zn was elevated 3.75- and 5.68-fold, Cu was reduced by approximately 21.5% at the high dose, Se increased dose-dependently while Cd did not. Spatial imaging further revealed that Se and Zn redistributed along leaf veins, with Se migrating more readily than Cd. This device offers a simple techniques to quantitatively imaging for leaf elements, and the effects of quantum dots on the spatial homeostasis of plant nutrient elements also offers a new perspective on plant responses.",
+      "abstract_hash": "87e253d53565ca99b5cf49d44cdcc670520da4aa3b5a340ffcf543692a8058d8",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
+      "directions": [
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 3,
+      "novelty_reason": "器件和方法层面有实用新意，但科学结论属于已有思路在新体系上的验证，性能指标未与现有成像技术做对比。",
+      "innovation_zh": "针对植物叶片元素空间分布成像缺少低成本方法的问题，作者自制了一台3D打印多孔切片装置，把完整叶片切成均匀网格，并可直接在孔内进行酸消解后接ICP-MS，从而绕开昂贵的激光剥蚀等成像手段。用该装置观察了水培南瓜幼苗8天暴露于20和100 pmol/mL CdSe/ZnS-GSH量子点后的元素再分布：叶鲜重分别增加16.7±9.1%和19.9±5.9%，Zn升高3.75倍和5.68倍，高剂量下Cu降低约21.5%，Se随剂量升高而Cd无明显变化；空间成像显示Se和Zn沿叶脉重新分布，且Se比Cd更易迁移。创新点主要在于器件层面的低成本空间成像方案，以及首次用该方案给出量子点暴露下叶片营养元素空间稳态的数据。",
+      "method_zh": "3D打印多孔切片装置将整叶切成均匀网格，孔内直接酸消解后ICP-MS定量；南瓜幼苗水培暴露CdSe/ZnS-GSH 8天，辅以Evans Blue、MDA和Schiff染色评估根部损伤。",
+      "keywords_zh": [
+        "3D打印切片装置",
+        "叶片元素空间成像",
+        "ICP-MS",
+        "CdSe/ZnS量子点",
+        "植物营养稳态"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-03T21:14:16.042Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-01T00:30:28.464Z",
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1021/acs.jpclett.6c03519",
@@ -748,300 +1039,9 @@
       "llm_at": "2026-12-04T10:51:15.149Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.8,
       "journal_tier": 2
-    },
-    {
-      "id": "10.1016/j.bios.2026.119453",
-      "doi": "10.1016/j.bios.2026.119453",
-      "doi_url": "https://doi.org/10.1016/j.bios.2026.119453",
-      "title": "Activatable iron-doped silver indium zinc sulfide quantum dot fluorescent probe combined with rolling circle amplification for cancer cell imaging and treatment evaluation",
-      "title_zh": "可激活铁掺杂银铟锌硫量子点荧光探针结合滚环扩增用于癌细胞成像与疗效评估",
-      "title_key": "activatableirondopedsilverindiumzincsulfidequantumdotfluorescentprobecombinedwithrollingcircleamplificationforcancercellimagingandtreatmentevaluation",
-      "authors": [
-        "Kexin Ding",
-        "Xiufeng Wang",
-        "Yuying Wang",
-        "et al."
-      ],
-      "venue": "Biosensors and Bioelectronics",
-      "issn_l": "0956-5663",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2027-02-01",
-      "pub_year": 2027,
-      "date_suspect": true,
-      "sort_date": "2026-12-04",
-      "oa_status": null,
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "Integrating cancer cell imaging with therapy offers a promising strategy, yet conventional fluorescent probes suffer from autofluorescence interference and cancer drug resistance compromises therapeutic efficacy. Herein, we report a multifunctional DNA nanoplatform (Fe-AIZS QDs@SAD) based on rolling circle amplification and activatable quantum dots for targeted cancer cell discrimination and combination therapy. The synthesized zinc-doped AgInS QDs exhibit excellent photoluminescence, which is effectively quenched by Fe (III) and specifically recovered by intracellular glutathione. Through self-assembly, QDs, AS1411 aptamers, catalase small interfering RNA, and doxorubicin are integrated into a single nanoplatform. Under the dual recognition of cancer cells by multivalent aptamer functionalization and glutathione response, the uptake ability of MCF-7 cells was significantly enhanced. Upon internalization, Fe (III) mediated glutathione depletion and catalase small interfering RNA induced H2O2 accumulation synergistically amplified chemodynamic therapy. Under 808 nm laser irradiation, the platform combines chemodynamic, chemotherapy, and gene therapy, reducing the survival rate of cancer cells to 27.78% and minimizing toxicity to normal cells. This work provides a versatile strategy for targeted cancer cell discrimination and multimodal combination therapy.",
-      "abstract_hash": "8e9cb177e427e3d168082ba6523dc1831b93f305435623b713618795b09cc9b9",
-      "abstract_source": "semanticscholar",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "detection",
-        "materials"
-      ],
-      "novelty_score": 4,
-      "novelty_reason": "GSH 可激活的 Fe(III) 淬灭量子点探针与滚环扩增 DNA 纳米平台结合，把成像识别与化学动力学、化疗、基因治疗多模式整合，并给出明确的癌细胞存活率数据。",
-      "innovation_zh": "把 Fe(III) 掺杂的 AgInS 量子点做成 GSH 可激活荧光探针，荧光先被 Fe(III) 淬灭、进入癌细胞后被胞内 GSH 特异性恢复，从而避开自发荧光干扰并实现癌细胞识别。在此基础上用滚环扩增构建 DNA 纳米平台 Fe-AIZS QDs@SAD，把量子点、AS1411 适配体、过氧化氢酶 siRNA 和阿霉素自组装到一起，实现多价适配体与 GSH 响应的双重识别。Fe(III) 消耗 GSH 与 siRNA 抑制过氧化氢酶协同造成 H2O2 累积，放大化学动力学治疗，再叠加 808 nm 光照下的化学动力学、化疗和基因治疗，使癌细胞存活率降至 27.78%。",
-      "method_zh": "合成锌掺杂 AgInS 量子点，用 Fe(III) 淬灭其荧光并以胞内 GSH 作为恢复开关；通过滚环扩增自组装将量子点、AS1411 适配体、过氧化氢酶 siRNA 与阿霉素整合为单一纳米平台，在 MCF-7 细胞上做摄取、联合治疗与毒性评价。",
-      "keywords_zh": [
-        "AgInS 量子点",
-        "谷胱甘肽响应",
-        "滚环扩增",
-        "化学动力学治疗",
-        "适配体靶向"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-11-28T03:36:29.151Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
-      "journal_if": 10.7,
-      "journal_tier": 1
-    },
-    {
-      "id": "10.1016/j.jcis.2026.142043",
-      "doi": "10.1016/j.jcis.2026.142043",
-      "doi_url": "https://doi.org/10.1016/j.jcis.2026.142043",
-      "title": "Polarizable disorder-driven lattice stabilization in CsRbPbCl3 perovskite nanocrystals for violet light-emitting diodes (PeLEDs)",
-      "title_zh": "可极化无序驱动的晶格稳定：CsRbPbCl3 钙钛矿纳米晶用于紫光发光二极管（PeLEDs）",
-      "title_key": "polarizabledisorderdrivenlatticestabilizationincsrbpbcl3perovskitenanocrystalsforvioletlightemittingdiodespeleds",
-      "authors": [
-        "Muhammad Amin Padhiar",
-        "Yongqiang Ji",
-        "Shuxin Wang",
-        "et al."
-      ],
-      "venue": "Journal of Colloid and Interface Science",
-      "issn_l": "0021-9797",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2027-04-01",
-      "pub_year": 2027,
-      "date_suspect": true,
-      "sort_date": "2026-12-04",
-      "oa_status": null,
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "The realization of highly efficient and stable near-ultraviolet perovskite light-emitting diodes (PeLEDs) in the (400-415 nm) spectral region remains a fundamental challenge. Cesium lead halide perovskite nanocrystals (PNCs), particularly CsPbCl3 PNCs, are natural emitters in the near-ultraviolet region, but their sub-critical Goldschmidt tolerance factor (τ ≈ 0.81) renders the lattice mechanically soft, promoting cooperative octahedral tilting, accelerated Cl- ion migration and sequential phase transitions at room temperature that collectively limit external quantum efficiencies (EQE) to below 1% and operational lifetimes. Here we report that substituting of the Cs+ with Rb+ activates a polarizable disorder stabilization (PDS) mechanism in which chemically heterogeneous A-site occupancy frustrates long-range tilt correlations, stabilizing the pseudo cubic phase across 100-400 K without perturbing the direct-gap electronic structure. The PDS mechanism raises the Cl- migration activation energy, deepens the dominant non-radiative trap from 0.155 to 0.228 eV, and reduces trap density 3.1-fold. The photoluminescence quantum yield (PLQYs) rises from 11% to 59.02%, and the average radiative lifetime extends from 8.2 to 21.4 ns. Cs0.8Rb0.2PbCl3 PeLEDs emitting at 403 nm achieve a peak EQE of 1.05%, 9.5 times that of the CsPbCl3 control, with a turn-on voltage of 3.7 V, maximum luminance of 100 cd/m2, in the near-UV spectral region. These results establish PDS as a broadly applicable compositional design principle for wide-bandgap chloride perovskite emitters.",
-      "abstract_hash": "d80d03e23358097622a46193f9165ef0b8c30880d719282c05999df185aab7bd",
-      "abstract_source": "semanticscholar",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "qled",
-        "materials"
-      ],
-      "novelty_score": 4,
-      "novelty_reason": "提出 PDS 这一新的组分设计思路，用 A 位异质占位同时抑制相变与离子迁移，把近紫外 PeLED 的 EQE 从约 0.11% 提升到 1.05%，属于新策略带来的显著性能提升。",
-      "innovation_zh": "针对 CsPbCl3 纳米晶容忍因子偏低（τ≈0.81）、晶格软、室温下易发生八面体倾转协同与 Cl⁻ 迁移、相变，导致近紫外 PeLED 的 EQE 长期低于 1% 的问题，作者用 Rb⁺ 部分取代 Cs⁺，提出「可极化无序稳定（PDS）」机制：A 位化学异质占位打断长程倾转关联，在 100–400 K 内稳住赝立方相，同时不改变直接带隙电子结构。效果上，Cl⁻ 迁移激活能提高，主导非辐射陷阱由 0.155 eV 加深到 0.228 eV，陷阱密度降低 3.1 倍；PLQY 从 11% 提到 59.02%，平均辐射寿命由 8.2 ns 延长到 21.4 ns。器件层面，403 nm 的 Cs0.8Rb0.2PbCl3 PeLED 峰值 EQE 达 1.05%，是 CsPbCl3 对照的 9.5 倍，开启电压 3.7 V，最大亮度 100 cd/m²。",
-      "method_zh": "在 CsPbCl3 钙钛矿纳米晶的 A 位引入 Rb⁺ 形成 Cs0.8Rb0.2PbCl3 混 A 位组分，通过化学异质占位抑制八面体倾转的长程关联来稳定赝立方相，并以此纳米晶制备 403 nm 近紫外 PeLED。",
-      "keywords_zh": [
-        "近紫外 PeLED",
-        "CsPbCl3 纳米晶",
-        "A 位取代",
-        "晶格稳定",
-        "Cl⁻ 迁移"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-03T21:14:15.127Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
-      "journal_if": 9.4,
-      "journal_tier": 1
-    },
-    {
-      "id": "10.1016/j.saa.2026.129063",
-      "doi": "10.1016/j.saa.2026.129063",
-      "doi_url": "https://doi.org/10.1016/j.saa.2026.129063",
-      "title": "RCA-assisted dual-color quantum dot–graphene oxide fluorescence aptasensor for simultaneous detection of aflatoxin B1 and ochratoxin A",
-      "title_zh": "RCA辅助的双色量子点–氧化石墨烯荧光适配体传感器用于黄曲霉毒素B1和赭曲霉毒素A的同时检测",
-      "title_key": "rcaassisteddualcolorquantumdotgrapheneoxidefluorescenceaptasensorforsimultaneousdetectionofaflatoxinb1andochratoxina",
-      "authors": [
-        "Yaqi Li",
-        "Qingyue Sun",
-        "Zihan Huang",
-        "et al."
-      ],
-      "venue": "Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy",
-      "issn_l": "1386-1425",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2027-02-01",
-      "pub_year": 2027,
-      "date_suspect": true,
-      "sort_date": "2026-12-04",
-      "oa_status": null,
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "A dual-color fluorescence aptasensor combining rolling circle amplification (RCA) with a graphene oxide (GO)-associated fluorescence-quenching platform was developed for the simultaneous determination of ochratoxin A (OTA) and aflatoxin B1 (AFB1) in grain samples. Blue-emitting graphitic carbon nitride quantum dots (g-CNQDs) and red-emitting CdTe QDs were conjugated to target-associated complementary DNA strands as spectrally distinguishable reporters. In target-free samples, each aptamer hybridized with its corresponding padlock probe, allowing T4 DNA ligase-mediated circularization and Phi29 DNA polymerase-driven RCA. The resulting rolling circle amplification products (RCAPs) contained tandem repeats that hybridized with the QD-cDNA probes, thereby reducing their adsorption onto GO and retaining fluorescence. When OTA or AFB1 was present, target-aptamer binding competitively reduced aptamer-padlock hybridization, padlock ligation, and subsequent RCA; consequently, a larger fraction of single-stranded QD-cDNA probes was adsorbed onto GO and quenched. Under the optimized conditions, the limits of detection were 17 pg mL-1 for OTA and 19 pg mL-1 for AFB1. The method showed satisfactory performance in grain samples. The principal contribution of this work is the integration of two spectrally separated QD reporters with a common GO quenching platform and RCA-assisted signal regulation for multiplex mycotoxin analysis.",
-      "abstract_hash": "0b02daf24c3536e36425f34e46fd724e038c80471d5a9c36b737c028d1552765",
-      "abstract_source": "semanticscholar",
-      "abstract_missing": false,
-      "directions": [
-        "detection",
-        "materials"
-      ],
-      "novelty_score": 3,
-      "novelty_reason": "将双色量子点报告、GO淬灭和RCA信号放大整合到一个多路真菌毒素检测体系中，思路清晰但属于已有策略的组合与体系验证。",
-      "innovation_zh": "把两种光谱可区分的量子点报告基团（蓝色g-CNQDs和红色CdTe QDs）接到各自的cDNA上，共用一个GO荧光淬灭平台，再用RCA做信号调控，从而在同一体系里同时测OTA和AFB1。关键设计是：无靶标时适配体与padlock探针杂交、环化并RCA，产物与QD-cDNA杂交后不易吸附到GO上、荧光保留；有靶标时竞争性抑制RCA，单链QD-cDNA被GO吸附淬灭，实现信号反向读出。检出限为OTA 17 pg/mL、AFB1 19 pg/mL，并在谷物样品中做了验证。",
-      "method_zh": "以g-CNQDs和CdTe QDs分别标记两种靶标的互补DNA作为双色报告探针，结合T4 DNA连接酶环化padlock探针、Phi29聚合酶驱动RCA，并用氧化石墨烯作为淬灭平台进行荧光读出。",
-      "keywords_zh": [
-        "量子点",
-        "氧化石墨烯",
-        "滚环扩增",
-        "荧光适配体传感器",
-        "真菌毒素检测"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-03T21:14:14.913Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-05T01:52:11.066Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
-      "journal_if": 4.3,
-      "journal_tier": 2
-    },
-    {
-      "id": "10.1016/j.optcom.2026.133919",
-      "doi": "10.1016/j.optcom.2026.133919",
-      "doi_url": "https://doi.org/10.1016/j.optcom.2026.133919",
-      "title": "All-optically tunable structural color display based on dielectric metasurfaces integrated with quantum dot photoresists",
-      "title_zh": "基于介质超表面与量子点光刻胶集成的全光可调结构色显示",
-      "title_key": "allopticallytunablestructuralcolordisplaybasedondielectricmetasurfacesintegratedwithquantumdotphotoresists",
-      "authors": [
-        "Qianyue Ge",
-        "Qi Feng",
-        "Guojian Ding",
-        "et al."
-      ],
-      "venue": "Optics Communications",
-      "issn_l": "0030-4018",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2027-02-01",
-      "pub_year": 2027,
-      "date_suspect": true,
-      "sort_date": "2026-12-04",
-      "oa_status": null,
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
-      "directions": [
-        "display",
-        "materials"
-      ],
-      "novelty_score": 1,
-      "novelty_reason": "数据库未收录摘要，无法判断创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "数据库未收录摘要，建议直接查看原文。",
-      "keywords_zh": [
-        "介质超表面",
-        "量子点光刻胶",
-        "结构色",
-        "全光可调",
-        "显示"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-11-01T00:30:49.468Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
-      "journal_if": 2.2,
-      "journal_tier": 3
-    },
-    {
-      "id": "10.1016/j.talanta.2026.130830",
-      "doi": "10.1016/j.talanta.2026.130830",
-      "doi_url": "https://doi.org/10.1016/j.talanta.2026.130830",
-      "title": "Leaf elemental imaging using a custom 3D-Printed slicing device following quantum dot exposure",
-      "title_zh": "使用自制3D打印切片装置结合量子点暴露进行叶片元素成像",
-      "title_key": "leafelementalimagingusingacustom3dprintedslicingdevicefollowingquantumdotexposure",
-      "authors": [
-        "Chuanji Zhong",
-        "Wenqian Kong",
-        "Dingyi Wang",
-        "et al."
-      ],
-      "venue": "Talanta",
-      "issn_l": "0039-9140",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "crossref",
-        "openalex"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2027-04-01",
-      "pub_year": 2027,
-      "date_suspect": true,
-      "sort_date": "2026-12-04",
-      "oa_status": null,
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "Owing to the growing use of nanomaterials in botany and agriculture, nanoparticles entered into soil and water bodies may be taken up by plants and disturb their nutrient homeostasis. Here we developed a laboratory-made 3D-printed multi-well slicing device that cuts an intact leaf into a uniform grid and permits in-well acid digestion directly in the array, followed by ICP-MS, providing a low-cost approach to spatial elemental imaging for leaves. Pumpkin seedlings were exposed hydroponically for 8 days to 20 or 100 pmol mL-1 CdSe/ZnS-GSH. Neither dose caused significant root damage, as indicated by Evans Blue uptake, malondialdehyde content, and Schiff's reagent staining, whereas total leaf fresh weight increased by 16.7 ± 9.1% and 19.9 ± 5.9%, respectively. Bulk leaf analysis showed that most nutrients (Mg, Ca, B, Mn, Na, and Fe) remained unchanged; only Zn was elevated 3.75- and 5.68-fold, Cu was reduced by approximately 21.5% at the high dose, Se increased dose-dependently while Cd did not. Spatial imaging further revealed that Se and Zn redistributed along leaf veins, with Se migrating more readily than Cd. This device offers a simple techniques to quantitatively imaging for leaf elements, and the effects of quantum dots on the spatial homeostasis of plant nutrient elements also offers a new perspective on plant responses.",
-      "abstract_hash": "87e253d53565ca99b5cf49d44cdcc670520da4aa3b5a340ffcf543692a8058d8",
-      "abstract_source": "semanticscholar",
-      "abstract_missing": false,
-      "directions": [
-        "detection",
-        "materials"
-      ],
-      "novelty_score": 3,
-      "novelty_reason": "器件和方法层面有实用新意，但科学结论属于已有思路在新体系上的验证，性能指标未与现有成像技术做对比。",
-      "innovation_zh": "针对植物叶片元素空间分布成像缺少低成本方法的问题，作者自制了一台3D打印多孔切片装置，把完整叶片切成均匀网格，并可直接在孔内进行酸消解后接ICP-MS，从而绕开昂贵的激光剥蚀等成像手段。用该装置观察了水培南瓜幼苗8天暴露于20和100 pmol/mL CdSe/ZnS-GSH量子点后的元素再分布：叶鲜重分别增加16.7±9.1%和19.9±5.9%，Zn升高3.75倍和5.68倍，高剂量下Cu降低约21.5%，Se随剂量升高而Cd无明显变化；空间成像显示Se和Zn沿叶脉重新分布，且Se比Cd更易迁移。创新点主要在于器件层面的低成本空间成像方案，以及首次用该方案给出量子点暴露下叶片营养元素空间稳态的数据。",
-      "method_zh": "3D打印多孔切片装置将整叶切成均匀网格，孔内直接酸消解后ICP-MS定量；南瓜幼苗水培暴露CdSe/ZnS-GSH 8天，辅以Evans Blue、MDA和Schiff染色评估根部损伤。",
-      "keywords_zh": [
-        "3D打印切片装置",
-        "叶片元素空间成像",
-        "ICP-MS",
-        "CdSe/ZnS量子点",
-        "植物营养稳态"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-03T21:14:16.042Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
     },
     {
       "id": "10.1039/d6nr00826g",
@@ -1097,7 +1097,7 @@
       "llm_at": "2026-12-04T10:51:15.422Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 6.7,
       "journal_tier": 2
     },
@@ -1156,7 +1156,7 @@
       "llm_at": "2026-12-04T10:51:14.623Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1002/adma.75921",
@@ -1212,7 +1212,7 @@
       "llm_at": "2026-12-04T10:51:14.624Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 27.4,
       "journal_tier": 1
     },
@@ -1272,7 +1272,7 @@
       "llm_at": "2026-12-04T10:51:17.633Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1002/adfm.80040",
@@ -1330,7 +1330,7 @@
       "llm_at": "2026-12-03T21:14:14.999Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 18.5,
       "journal_tier": 1
     },
@@ -1388,7 +1388,7 @@
       "llm_at": "2026-12-03T21:14:16.860Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -1445,7 +1445,7 @@
       "llm_at": "2026-12-02T17:05:53.447Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -1616,7 +1616,7 @@
       "llm_at": "2026-12-04T10:51:16.256Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -1674,7 +1674,7 @@
       "llm_at": "2026-12-04T10:51:18.341Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.5,
       "journal_tier": 3
     },
@@ -1732,7 +1732,7 @@
       "llm_at": "2026-12-03T21:14:18.038Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.62311/nesx/rp3dec-01122026",
@@ -1786,7 +1786,7 @@
       "llm_at": "2026-12-03T21:14:18.618Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1103/83cz-wngg",
@@ -1844,7 +1844,7 @@
       "llm_at": "2026-12-02T17:05:55.902Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.7,
       "journal_tier": 2
     },
@@ -1903,7 +1903,7 @@
       "llm_at": "2026-12-02T17:05:56.005Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -1961,7 +1961,7 @@
       "llm_at": "2026-12-02T17:05:56.145Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -2020,7 +2020,7 @@
       "llm_at": "2026-12-01T10:15:55.338Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -2077,7 +2077,7 @@
       "llm_at": "2026-12-01T10:15:55.430Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5.2,
       "journal_tier": 2
     },
@@ -2135,7 +2135,7 @@
       "llm_at": "2026-11-27T03:50:39.568Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5.8,
       "journal_tier": 2
     },
@@ -2195,7 +2195,7 @@
       "llm_at": "2026-11-29T02:43:25.788Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.1,
       "journal_tier": 2
     },
@@ -2255,7 +2255,7 @@
       "llm_at": "2026-12-01T10:15:56.305Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.nanoms.2025.03.004",
@@ -2312,7 +2312,7 @@
       "llm_at": "2026-12-01T10:15:57.482Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1149/2162-8777/aec66a",
@@ -2367,7 +2367,7 @@
       "llm_at": "2026-12-04T10:51:18.953Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.jallcom.2026.192667",
@@ -2424,7 +2424,7 @@
       "llm_at": "2026-11-25T04:38:24.625Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5.8,
       "journal_tier": 2
     },
@@ -2483,7 +2483,7 @@
       "llm_at": "2026-11-20T02:41:57.391Z",
       "pending_summary": false,
       "first_seen": "2026-11-20T02:41:31.477Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1109/jiot.2026.3735420",
@@ -2541,7 +2541,7 @@
       "llm_at": "2026-11-22T01:43:27.785Z",
       "pending_summary": false,
       "first_seen": "2026-11-20T02:41:31.477Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1364/optica.616733",
@@ -2599,7 +2599,7 @@
       "llm_at": "2026-12-02T17:05:57.866Z",
       "pending_summary": false,
       "first_seen": "2026-11-11T01:30:18.323Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.4,
       "journal_tier": 1
     },
@@ -2657,7 +2657,7 @@
       "llm_at": "2026-11-06T01:51:09.348Z",
       "pending_summary": false,
       "first_seen": "2026-11-06T01:50:52.967Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -2713,7 +2713,7 @@
       "llm_at": "2026-11-02T01:05:11.800Z",
       "pending_summary": false,
       "first_seen": "2026-11-02T01:04:18.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -2772,7 +2772,7 @@
       "llm_at": "2026-11-02T01:05:11.639Z",
       "pending_summary": false,
       "first_seen": "2026-11-02T01:04:18.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -2831,7 +2831,7 @@
       "llm_at": "2026-10-29T01:19:25.596Z",
       "pending_summary": false,
       "first_seen": "2026-10-29T01:19:07.187Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -2888,7 +2888,7 @@
       "llm_at": "2026-10-23T00:13:50.701Z",
       "pending_summary": false,
       "first_seen": "2026-10-22T00:16:35.339Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.cej.2026.183143",
@@ -2944,7 +2944,7 @@
       "llm_at": "2026-10-20T00:45:45.005Z",
       "pending_summary": false,
       "first_seen": "2026-10-20T00:45:30.263Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3002,7 +3002,7 @@
       "llm_at": "2026-10-13T17:49:42.531Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:48:09.761Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -3061,7 +3061,7 @@
       "llm_at": "2026-12-03T21:14:18.624Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:48:09.761Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.3,
       "journal_tier": 3
     },
@@ -3120,7 +3120,7 @@
       "llm_at": "2026-12-03T21:14:19.296Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 9.4,
       "journal_tier": 1
     },
@@ -3180,7 +3180,7 @@
       "llm_at": "2026-10-13T17:44:45.446Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3238,7 +3238,7 @@
       "llm_at": "2026-12-03T21:14:20.670Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 1.5,
       "journal_tier": 3
     },
@@ -3297,7 +3297,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.5,
       "journal_tier": 3
     },
@@ -3356,7 +3356,7 @@
       "llm_at": "2026-10-24T23:49:51.518Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -3414,7 +3414,7 @@
       "llm_at": "2026-10-13T17:44:46.859Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -3472,7 +3472,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 6,
       "journal_tier": 2
     },
@@ -3531,7 +3531,7 @@
       "llm_at": "2026-10-13T17:44:48.505Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3589,7 +3589,7 @@
       "llm_at": "2026-10-13T17:44:48.383Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -3641,7 +3641,7 @@
       "llm_at": "2026-10-13T15:52:02.439Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -3700,7 +3700,7 @@
       "llm_at": "2026-10-13T15:52:12.972Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -3756,7 +3756,7 @@
       "llm_at": "2026-10-13T15:52:19.315Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -3814,7 +3814,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -3872,7 +3872,7 @@
       "llm_at": "2026-10-13T15:52:53.243Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -3928,7 +3928,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref"
       ],
@@ -3984,7 +3984,7 @@
       "llm_at": "2026-10-13T15:51:40.581Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref",
         "openalex"
@@ -4043,7 +4043,7 @@
       "llm_at": "2026-10-13T15:51:48.818Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "sources": [
         "crossref",
         "openalex"
@@ -4106,7 +4106,7 @@
       "llm_at": "2026-12-04T10:51:18.747Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1063/5.0347804",
@@ -4163,7 +4163,7 @@
       "llm_at": "2026-12-03T21:14:20.833Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -4221,7 +4221,7 @@
       "llm_at": "2026-12-02T17:06:01.621Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 7.2,
       "journal_tier": 2
     },
@@ -4252,8 +4252,8 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-11-30",
-      "oa_status": null,
-      "pdf_url": null,
+      "oa_status": "oa",
+      "pdf_url": "https://doi.org/10.1002/smll.76635",
       "cited_by_count": 0,
       "abstract": "Colloidal quantum dots (QDs) offer tunable emission wavelengths, narrow spectral linewidths, and high photoluminescence efficiency, making them attractive emitters for next‐generation display systems. Over the past decade, continuous advances in material chemistry and device architecture have significantly enhanced quantum dot light‐emitting diode (QLED) performance, bringing single devices close to practical display criteria. As the focus shifts from emission efficiency toward fabrication challenges associated with micron‐ and submicron‐scale pixelation, patterning strategies have become central to QLED integration. A range of methods—including inkjet printing, transfer printing, direct photopatterning, and electrophoretic deposition—has been explored to achieve precise placement of emissive materials. Increasingly, patterning must not only define high‐resolution subpixels but also maintain electrical isolation and compatibility with thin‐film transistor backplanes for active‐matrix (AM) operation. This review outlines the evolution of QD patterning techniques, from early pixel definition to backplane‐integrated architectures, and summarizes the remaining challenges and opportunities for realizing full‐color, electrically addressable AM‐QLED displays.",
       "abstract_hash": "2456416e035291ee26fc35db06868faf0e087a6ca4a556fbdb50d4780293134a",
@@ -4280,7 +4280,7 @@
       "llm_at": "2026-12-01T10:15:58.077Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -4312,8 +4312,8 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-11-30",
-      "oa_status": null,
-      "pdf_url": null,
+      "oa_status": "oa",
+      "pdf_url": "https://academic.oup.com/nsr/advance-article-pdf/doi/10.1093/nsr/nwag744/74134691/nwag744.pdf",
       "cited_by_count": 0,
       "abstract": "The development of robust and efficient hole-transport layers (HTLs) is essential for advancing perovskite quantum dot light-emitting diodes (Pe-QLEDs) toward next-generation display applications. However, conventional hole-transport materials (HTMs) typically suffer from poor thermal stability and interfacial morphology, which severely limit device efficiency and durability. Here, we introduce X88, a spiro-based dendritic HTM specifically designed to address these challenges. Benefiting from a rigid five-spiro-core dendritic framework, X88 exhibits an exceptionally high glass transition temperature (Tg) of 217°C, excellent thermal and morphological stability, high hole mobility, and optimal energy-level alignment. These features enable the formation of compact, pinhole-free, and mechanically robust HTLs that facilitate efficient charge injection and suppress interfacial degradation. Consequently, green Pe-QLEDs incorporating X88 achieve a high external quantum efficiency (EQE) of 28.16%, significantly outperforming benchmark PTAA-based devices (20.16%) under identical conditions. Moreover, X88 confers markedly improved operational stability and demonstrates broad applicability across red and blue Pe-QLEDs. This work establishes dendritic spiro-based HTMs as a versatile molecular design platform for realizing high-performance, stable, and scalable perovskite optoelectronic devices.",
       "abstract_hash": "938d435a950bad5ed5c2c93d7d0c12a8424dbdc1615295f8a9a40f9c811b243d",
@@ -4340,7 +4340,7 @@
       "llm_at": "2026-12-01T10:15:57.817Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 16.3,
       "journal_tier": 1
     },
@@ -4399,7 +4399,7 @@
       "llm_at": "2026-12-02T17:06:00.242Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -4458,7 +4458,7 @@
       "llm_at": "2026-11-29T02:43:26.038Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -4517,7 +4517,7 @@
       "llm_at": "2026-12-02T17:06:01.344Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -4576,7 +4576,7 @@
       "llm_at": "2026-12-03T21:14:20.998Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.7,
       "journal_tier": 3
     },
@@ -4608,8 +4608,8 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-11-28",
-      "oa_status": null,
-      "pdf_url": null,
+      "oa_status": "oa",
+      "pdf_url": "https://pubs.acs.org/ancac3/article-pdf/doi/10.1021/acsnano.6c16081/69329357/acsnano.6c16081.pdf",
       "cited_by_count": 0,
       "abstract": "FAPbI3 perovskite quantum dots (PQDs) exhibit great promise for next-generation optoelectronic devices owing to their excellent near-infrared (NIR) emission properties and low-cost solution processability. However, their soft lattice, characterized by dynamic [PbI6]4– octahedral vibrations, presents a fundamental barrier to efficient and stable NIR light-emitting diodes (LEDs). Here, we report a molecular lattice reinforcement strategy using 4-(trifluoromethyl)benzamidine hydrochloride (TFBH) as an in situ multifunctional surface modifier. Strong multisite interactions between TFBH and the PQD surface restrict dynamic fluctuations of the [PbI6]4– framework, while simultaneously passivating surface defects and suppressing ion migration. The synergistic effects of lattice reinforcement and surface passivation enable near-unity photoluminescence quantum yield, enhanced exciton binding energy, and improved electrical conductivity. Consequently, the rigid NIR PQD LEDs achieve a high external quantum efficiency (EQE) of 24.8% at 758 nm, along with a nearly 18-fold enhancement in operational lifetime. To further demonstrate the versatility of this strategy, we extend our approach to flexible devices, which achieve an EQE of 20.9%, the highest efficiency reported for flexible NIR perovskite LEDs.",
       "abstract_hash": "777d883d782241b70dc39e344aae739a224974b06ca6c2c2a230f7b9f7bf1170",
@@ -4637,7 +4637,7 @@
       "llm_at": "2026-11-29T02:43:26.260Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 15.8,
       "journal_tier": 1
     },
@@ -4695,7 +4695,7 @@
       "llm_at": "2026-11-29T02:43:25.957Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1039/d6nr03637f",
@@ -4753,7 +4753,7 @@
       "llm_at": "2026-11-29T02:43:28.764Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 6.7,
       "journal_tier": 2
     },
@@ -4810,7 +4810,7 @@
       "llm_at": "2026-11-29T02:43:28.016Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 32.3,
       "journal_tier": 1
     },
@@ -4871,7 +4871,7 @@
       "llm_at": "2026-11-29T02:43:29.322Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 6.8,
       "journal_tier": 3
     },
@@ -4927,7 +4927,7 @@
       "llm_at": "2026-11-28T03:36:27.261Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.3390/photonics13121123",
@@ -4983,7 +4983,7 @@
       "llm_at": "2026-11-28T03:36:28.740Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.4028/p-v8zevb",
@@ -5035,7 +5035,7 @@
       "llm_at": "2026-11-22T01:43:28.260Z",
       "pending_summary": false,
       "first_seen": "2026-11-22T01:43:09.840Z",
-      "last_updated": "2026-12-02T17:04:59.898Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1088/1361-648x/aebd56",
@@ -5092,7 +5092,7 @@
       "llm_at": "2026-11-28T03:36:29.775Z",
       "pending_summary": false,
       "first_seen": "2026-11-04T01:43:57.739Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3,
       "journal_tier": 3
     },
@@ -5150,7 +5150,7 @@
       "llm_at": "2026-12-01T10:15:54.037Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.2,
       "journal_tier": 3
     },
@@ -5209,7 +5209,7 @@
       "llm_at": "2026-12-02T17:06:02.458Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.8,
       "journal_tier": 2
     },
@@ -5268,7 +5268,7 @@
       "llm_at": "2026-11-28T03:36:31.556Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 10.7,
       "journal_tier": 2
     },
@@ -5328,7 +5328,7 @@
       "llm_at": "2026-11-27T03:50:39.656Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.9,
       "journal_tier": 3
     },
@@ -5361,7 +5361,7 @@
       "date_suspect": false,
       "sort_date": "2026-11-26",
       "oa_status": "gold",
-      "pdf_url": null,
+      "pdf_url": "https://doi.org/10.3390/nano16231540",
       "cited_by_count": 0,
       "abstract": "Quantum-dot light-emitting diodes offer spectrally narrow emission and solution-processable emissive layers, but display integration requires simultaneous control of efficiency, voltage, color, lifetime, and pixel fabrication. This critical narrative review examines selected literature available by 8 October 2026 and connects emitter composition, shell and ligand chemistry, charge-transport interfaces, degradation, optical architecture, and red, green, and blue patterning. InP and ZnSeTeS devices demonstrate substantial progress in cadmium-free electroluminescence, while top-emitting and tandem structures expand the options for photon extraction and current management. Their reported performance remains conditional on the emission color, optical-collection, device area, preconditioning, and lifetime extrapolation. We therefore distinguish reported device performance from evidence supporting its proposed mechanism, and distinguish pattern density from electroluminescent-array density and independently addressed display resolution. The synthesis identifies five interconnected priorities: assessing efficiency, voltage, and color at the intended operating luminance; improving blue-emitter and buried-interface reliability; discriminating degradation and positive-aging mechanisms; evaluating reliability after RGB patterning and electrical addressing; and establishing reproducibility through coupled electrical, optical, and fabrication design. Progress toward manufacturable displays depends on preserving these properties across device populations and integrated arrays rather than demonstrating them separately in champion devices.",
       "abstract_hash": "66064a38bbe5583be1a686a8ead1804c57a181f83408ffe3dc60de4f50188dd7",
@@ -5388,7 +5388,7 @@
       "llm_at": "2026-11-27T03:50:42.964Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.4,
       "journal_tier": 3
     },
@@ -5449,7 +5449,7 @@
       "llm_at": "2026-11-29T02:43:29.471Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -5507,7 +5507,7 @@
       "llm_at": "2026-11-29T02:43:31.541Z",
       "pending_summary": false,
       "first_seen": "2026-11-19T02:51:33.170Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -5566,7 +5566,7 @@
       "llm_at": "2026-12-04T10:51:19.091Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1039/d6mh02173e",
@@ -5590,7 +5590,7 @@
         "semanticscholar"
       ],
       "published": true,
-      "published_source": "openalex",
+      "published_source": "semanticscholar",
       "alt_doi": null,
       "pub_date": "2026-11-25",
       "pub_year": 2026,
@@ -5624,7 +5624,7 @@
       "llm_at": "2026-11-28T03:36:32.707Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.nantod.2026.103244",
@@ -5679,7 +5679,7 @@
       "llm_at": "2026-11-27T03:50:40.683Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1021/acsami.6c15825",
@@ -5736,7 +5736,7 @@
       "llm_at": "2026-11-27T03:50:42.989Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -5851,7 +5851,7 @@
       "llm_at": "2026-11-27T03:50:45.582Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.mseb.2026.120033",
@@ -5909,7 +5909,7 @@
       "llm_at": "2026-11-26T03:49:28.196Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.9,
       "journal_tier": 3
     },
@@ -5967,7 +5967,7 @@
       "llm_at": "2026-11-26T03:49:32.088Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5.5,
       "journal_tier": 2
     },
@@ -6026,7 +6026,7 @@
       "llm_at": "2026-11-26T03:49:31.439Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -6086,7 +6086,7 @@
       "llm_at": "2026-12-04T10:51:20.505Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -6145,7 +6145,7 @@
       "llm_at": "2026-11-25T04:38:30.411Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.35848/1347-4065/aebf3f",
@@ -6203,7 +6203,7 @@
       "llm_at": "2026-11-25T04:38:31.219Z",
       "pending_summary": false,
       "first_seen": "2026-11-07T01:20:06.089Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.optlastec.2026.117045",
@@ -6257,7 +6257,7 @@
       "llm_at": "2026-12-02T17:06:01.140Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -6313,7 +6313,7 @@
       "llm_at": "2026-11-27T03:50:45.248Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1080/14786435.2026.2761979",
@@ -6370,7 +6370,7 @@
       "llm_at": "2026-11-25T04:38:32.072Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1021/acsaelm.6c01245",
@@ -6427,7 +6427,7 @@
       "llm_at": "2026-11-25T04:38:32.228Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 4.7,
       "journal_tier": 3
     },
@@ -6486,7 +6486,7 @@
       "llm_at": "2026-11-24T05:37:44.856Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -6543,7 +6543,7 @@
       "llm_at": "2026-12-03T21:14:21.601Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1063/5.0353167",
@@ -6599,7 +6599,7 @@
       "llm_at": "2026-11-24T05:37:47.636Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -6659,7 +6659,7 @@
       "llm_at": "2026-11-24T05:37:46.015Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-05T03:10:44.069Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -6720,7 +6720,7 @@
       "llm_at": "2026-11-25T04:38:32.505Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-04T10:50:46.219Z"
+      "last_updated": "2026-12-05T03:10:44.069Z"
     },
     {
       "id": "10.1016/j.cap.2026.11.009",

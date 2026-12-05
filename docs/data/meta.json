@@ -1,6 +1,6 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-04T10:50:46.219Z",
+  "generated_at": "2026-12-05T03:10:44.069Z",
   "count": 562,
   "window_days": 14,
   "directions": [
@@ -27,17 +27,17 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 1167,
-    "deduped": 687,
+    "fetched": 1180,
+    "deduped": 681,
     "out_of_window": 0,
     "published": 554,
     "published_dropped": 11,
-    "kept": 113,
-    "added": 8,
-    "updated": 4,
-    "unchanged": 101,
+    "kept": 114,
+    "added": 1,
+    "updated": 0,
+    "unchanged": 113,
     "preprint_merged": 0,
-    "llm_generated": 11,
+    "llm_generated": 0,
     "llm_failed": 0,
     "pending_summary": 0,
     "qled_focus": 157,
@@ -56,8 +56,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 267,
-      "total": 267,
+      "count": 256,
+      "total": 256,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -66,19 +66,19 @@
       "source": "crossref",
       "ok": true,
       "count": 900,
-      "total": 4477,
+      "total": 4502,
       "dropped": 0,
       "partial": false,
       "error": null
     },
     {
       "source": "semanticscholar",
-      "ok": false,
-      "count": 0,
-      "total": 0,
+      "ok": true,
+      "count": 24,
+      "total": 21,
       "dropped": 0,
       "partial": false,
-      "error": "请求失败：Semantic Scholar bulk「quantum dot light-emitting diode」第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+      "error": null
     },
     {
       "source": "arxiv",
