@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T02:50:00.363Z",
-  "count": 565,
+  "generated_at": "2026-12-07T02:55:05.531Z",
+  "count": 567,
   "papers": [
     {
       "id": "10.1016/j.mtcomm.2026.116694",
@@ -57,7 +57,7 @@
       "llm_at": "2026-12-02T17:05:54.908Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -116,7 +116,7 @@
       "llm_at": "2026-11-25T04:38:27.447Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.jlumin.2026.122309",
@@ -173,7 +173,7 @@
       "llm_at": "2026-11-15T01:22:21.882Z",
       "pending_summary": false,
       "first_seen": "2026-11-15T01:21:49.072Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -231,7 +231,7 @@
       "llm_at": "2026-11-06T01:51:14.311Z",
       "pending_summary": false,
       "first_seen": "2026-11-06T01:50:52.967Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -289,7 +289,7 @@
       "llm_at": "2026-10-31T01:08:05.132Z",
       "pending_summary": false,
       "first_seen": "2026-10-31T01:07:37.189Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.optmat.2026.118573",
@@ -344,7 +344,7 @@
       "llm_at": "2026-10-13T17:44:45.592Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -400,7 +400,7 @@
       "llm_at": "2026-10-13T17:44:46.693Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -458,7 +458,7 @@
       "llm_at": "2026-10-13T17:44:48.115Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -515,7 +515,7 @@
       "llm_at": "2026-10-13T17:44:48.671Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -574,7 +574,7 @@
       "llm_at": "2026-10-13T17:45:00.905Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -627,7 +627,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -683,7 +683,7 @@
       "llm_at": "2026-10-13T15:50:01.458Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref",
         "openalex"
@@ -719,7 +719,7 @@
       "pub_date": "2027-02-01",
       "pub_year": 2027,
       "date_suspect": true,
-      "sort_date": "2026-12-06",
+      "sort_date": "2026-12-07",
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
@@ -748,7 +748,7 @@
       "llm_at": "2026-11-28T03:36:29.151Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 10.7,
       "journal_tier": 1
     },
@@ -778,7 +778,7 @@
       "pub_date": "2027-04-01",
       "pub_year": 2027,
       "date_suspect": true,
-      "sort_date": "2026-12-06",
+      "sort_date": "2026-12-07",
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
@@ -807,7 +807,7 @@
       "llm_at": "2026-12-03T21:14:15.127Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 9.4,
       "journal_tier": 1
     },
@@ -837,7 +837,7 @@
       "pub_date": "2027-02-01",
       "pub_year": 2027,
       "date_suspect": true,
-      "sort_date": "2026-12-06",
+      "sort_date": "2026-12-07",
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
@@ -865,7 +865,7 @@
       "llm_at": "2026-12-03T21:14:14.913Z",
       "pending_summary": false,
       "first_seen": "2026-11-05T01:52:11.066Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -895,7 +895,7 @@
       "pub_date": "2027-02-01",
       "pub_year": 2027,
       "date_suspect": true,
-      "sort_date": "2026-12-06",
+      "sort_date": "2026-12-07",
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
@@ -923,7 +923,7 @@
       "llm_at": "2026-11-01T00:30:49.468Z",
       "pending_summary": false,
       "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -954,7 +954,7 @@
       "pub_date": "2027-04-01",
       "pub_year": 2027,
       "date_suspect": true,
-      "sort_date": "2026-12-06",
+      "sort_date": "2026-12-07",
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
@@ -982,7 +982,120 @@
       "llm_at": "2026-12-03T21:14:16.042Z",
       "pending_summary": false,
       "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
+    },
+    {
+      "id": "10.1007/s10853-026-14244-z",
+      "doi": "10.1007/s10853-026-14244-z",
+      "doi_url": "https://doi.org/10.1007/s10853-026-14244-z",
+      "title": "Dual-mode electrophoretic displays based on quantum dot-decorated TiO2 particles with fast response and high contrast ratio",
+      "title_zh": "基于量子点修饰 TiO2 颗粒的双模式电泳显示器件，响应快、对比度高",
+      "title_key": "dualmodeelectrophoreticdisplaysbasedonquantumdotdecoratedtio2particleswithfastresponseandhighcontrastratio",
+      "authors": [
+        "Ruihan Lin",
+        "Xingke Zheng",
+        "Qichao Zhang",
+        "et al."
+      ],
+      "venue": "Journal of Materials Science",
+      "issn_l": "0022-2461",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-06",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-06",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "摘要缺失，无法判断创新程度。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "仅从标题可知，器件采用量子点修饰的 TiO2 颗粒作为电泳显示的工作介质，并实现双模式显示。",
+      "keywords_zh": [
+        "电泳显示",
+        "量子点修饰",
+        "TiO2 颗粒",
+        "双模式显示",
+        "高对比度"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-07T02:55:28.278Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-07T02:55:05.531Z",
+      "last_updated": "2026-12-07T02:55:05.531Z"
+    },
+    {
+      "id": "10.1021/acs.iecr.6c04769",
+      "doi": "10.1021/acs.iecr.6c04769",
+      "doi_url": "https://doi.org/10.1021/acs.iecr.6c04769",
+      "title": "Toward High-Performance Blue Quantum Dots: Insights into Growth Mechanisms, Defect Control, Synthesis Strategies, and Their Optoelectronic Properties",
+      "title_zh": "迈向高性能蓝光量子点：生长机制、缺陷控制、合成策略及其光电性质的深入解析",
+      "title_key": "towardhighperformancebluequantumdotsinsightsintogrowthmechanismsdefectcontrolsynthesisstrategiesandtheiroptoelectronicproperties",
+      "authors": [
+        "Mehar Un Nisa",
+        "Shirong Wang",
+        "Khadija Tabassum",
+        "et al."
+      ],
+      "venue": "Industrial & Engineering Chemistry Research",
+      "issn_l": "0888-5885",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex"
+      ],
+      "published": true,
+      "published_source": "openalex",
+      "alt_doi": null,
+      "pub_date": "2026-12-05",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-05",
+      "oa_status": "closed",
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Quantum dots (QDs) emitting blue light are important materials for next-generation displays and solid-state lighting; however, achieving high photoluminescence quantum yield (PLQY), narrow emission line widths, and operational stability remains challenging. This review focuses on advanced blue-emitting quantum dots, primarily examining high-efficiency Cd-based heterostructures, while also evaluating emerging cadmium-free (Cd-free) alternatives. Specifically, we consider the effects of quantum confinement, size-dependent band gap modulation, and surface, core, and interfacial defects on emission efficiency and spectral purity. Furthermore, recent developments in hot-injection, heating-up, and continuous-feed synthesis together with ligand-mediated passivation and core/shell or alloy engineering are discussed in terms of their roles in suppressing trap states, enhancing PLQY, and improving photostability, with particular emphasis placed on correlating nucleation and growth kinetics with defect chemistry, optical properties, and device performance. To this end, promising Cd-free and lead-free blue-emitting quantum dot systems (such as ZnSe, ZnSeTe, and InP) are discussed as vital directions toward environmentally compatible blue-emitting materials.",
+      "abstract_hash": "8dee686f6a99ecf6ad993cb03ae5d1758ef09a136d236516a12e30fff8f0a004",
+      "abstract_source": "openalex",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "materials",
+        "qled"
+      ],
+      "novelty_score": 2,
+      "novelty_reason": "属于领域综述，整合已有认识而非提出新机制或新器件，摘要中也无具体性能数据支撑更高评分。",
+      "innovation_zh": "这是一篇综述，不是原创研究。它系统梳理了蓝光量子点从成核/生长动力学到缺陷化学、再到光学性质和器件性能的关联链条，覆盖 Cd 基异质结构以及 ZnSe、ZnSeTe、InP 等无镉/无铅替代体系。所谓「新」主要体现在组织视角上：把热注入、升温法、连续进料等合成路线与配体钝化、核壳/合金工程放在同一框架下，讨论它们如何抑制陷阱态、提升 PLQY 和光稳定性。摘要没有给出任何具体性能数字，因此无法判断它是否提出了新的机制或刷新了某项指标。",
+      "method_zh": "综述性工作，围绕量子限域与尺寸依赖带隙调控、表面/核/界面缺陷对发光效率和光谱纯度的影响展开，并对比不同合成方法与钝化/壳层工程策略。",
+      "keywords_zh": [
+        "蓝光量子点",
+        "缺陷控制",
+        "核壳结构",
+        "无镉量子点",
+        "光致发光量子产率"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-07T02:55:29.604Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-07T02:55:05.531Z",
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1142/s0218863526500505",
@@ -1038,7 +1151,7 @@
       "llm_at": "2026-12-06T02:50:22.081Z",
       "pending_summary": false,
       "first_seen": "2026-12-06T02:50:00.363Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1021/acs.jpclett.6c03519",
@@ -1095,7 +1208,7 @@
       "llm_at": "2026-12-04T10:51:15.149Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.8,
       "journal_tier": 2
     },
@@ -1153,7 +1266,7 @@
       "llm_at": "2026-12-04T10:51:15.422Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 6.7,
       "journal_tier": 2
     },
@@ -1212,7 +1325,7 @@
       "llm_at": "2026-12-04T10:51:14.623Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1002/adma.75921",
@@ -1270,7 +1383,7 @@
       "llm_at": "2026-12-04T10:51:14.624Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 27.4,
       "journal_tier": 1
     },
@@ -1330,7 +1443,7 @@
       "llm_at": "2026-12-04T10:51:17.633Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1002/adfm.80040",
@@ -1351,7 +1464,8 @@
       "is_preprint": false,
       "sources": [
         "crossref",
-        "openalex"
+        "openalex",
+        "semanticscholar"
       ],
       "published": true,
       "published_source": "crossref",
@@ -1388,9 +1502,67 @@
       "llm_at": "2026-12-03T21:14:14.999Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 18.5,
       "journal_tier": 1
+    },
+    {
+      "id": "10.1016/j.chphi.2026.101231",
+      "doi": "10.1016/j.chphi.2026.101231",
+      "doi_url": "https://doi.org/10.1016/j.chphi.2026.101231",
+      "title": "From electronic states to emission kinetics: decoding fast and slow photoluminescence in silicon quantum dots",
+      "title_zh": "从电子态到发射动力学：解析硅量子点中的快、慢光致发光",
+      "title_key": "fromelectronicstatestoemissionkineticsdecodingfastandslowphotoluminescenceinsiliconquantumdots",
+      "authors": [
+        "Suleiman Ibrahim Shelash",
+        "Asokan Vasudevan",
+        "Rashed O. Abu Hammour",
+        "et al."
+      ],
+      "venue": "Chemical Physics Impact",
+      "issn_l": "2667-0224",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex"
+      ],
+      "published": true,
+      "published_source": "openalex",
+      "alt_doi": null,
+      "pub_date": "2026-12-03",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-03",
+      "oa_status": "gold",
+      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S2667022426002318/pdf",
+      "cited_by_count": 0,
+      "abstract": "This review examines how electronic-state evolution governs fast and slow photoluminescence in silicon quantum dots (SiQDs). Although emission lifetimes span subnanosecond to microsecond regimes, assigning photophysical mechanisms or emissive quality from decay time alone is unreliable. It connects quantum confinement, crystallinity, core–surface bonding, and structural disorder to the formation of emissive and loss-prone states, then analyzes how radiative coupling, phonon-assisted transitions, trapping, and state interconversion shape excited-state kinetics. Evidence from size-selected SiQDs reveals pronounced changes in emission timescale near the molecular-size regime, while comparisons of populations with similar radiative rates but different quantum yields expose the decisive role of nonradiative losses. Stronger fast emission can even coincide with lower external quantum yield. Surface ligands, interfacial defects, aggregation, and bright–dark population balance therefore govern whether favorable microscopic pathways translate into efficient ensemble emission. By separating intrinsic transition rates from population-dependent optical output, this review establishes a framework for interpreting lifetime measurements and designing SiQDs with predictable photoluminescence. Coordinated structural characterization, absolute quantum-yield measurements, and time-resolved spectroscopy are identified as priorities for reproducible photonic materials across different synthesis routes and operating conditions.",
+      "abstract_hash": "46c01050fc44ae4bc6f5ef8d501334100742a24bcf6dfe8c0a920a2c1ff6e35b",
+      "abstract_source": "openalex",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 3,
+      "novelty_reason": "综述提出了区分本征速率与布居效应的解释框架，但属于对已有认识的整合与视角梳理，没有新器件或新纪录。",
+      "innovation_zh": "这是一篇综述，核心论点是：单凭衰减寿命无法可靠判断硅量子点的发光机制或发光质量，因为寿命跨越亚纳秒到微秒量级。文章把量子限域、结晶度、核-表面键合和结构无序与发光态、损耗态的形成联系起来，分析辐射耦合、声子辅助跃迁、俘获和态间转换如何塑造激发态动力学。一个值得注意的观察是：更强的快发光甚至可能对应更低的外量子产率，说明表面配体、界面缺陷、聚集和明-暗态布居平衡决定了微观有利通道能否转化为高效 ensemble 发光。文章由此提出把本征跃迁速率与布居相关的光学输出分开处理的框架，用于解释寿命测量和设计可预测发光的 SiQDs。",
+      "method_zh": "综述性工作，整合尺寸选择 SiQDs 的发光寿命与量子产率证据，区分本征跃迁速率和布居依赖的光学输出，并建议结合结构表征、绝对量子产率测量与时间分辨光谱。",
+      "keywords_zh": [
+        "硅量子点",
+        "光致发光寿命",
+        "非辐射损耗",
+        "量子产率",
+        "激发态动力学"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-04T10:51:18.341Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-03T21:13:36.540Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
+      "journal_if": 4.5,
+      "journal_tier": 3
     },
     {
       "id": "10.1021/acs.inorgchem.6c04184",
@@ -1446,7 +1618,7 @@
       "llm_at": "2026-12-03T21:14:16.860Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -1503,7 +1675,7 @@
       "llm_at": "2026-12-02T17:05:53.447Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -1674,7 +1846,7 @@
       "llm_at": "2026-12-06T02:50:21.913Z",
       "pending_summary": false,
       "first_seen": "2026-12-06T02:50:00.363Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.6,
       "journal_tier": 2
     },
@@ -1696,7 +1868,8 @@
       "source_type": "journal",
       "is_preprint": false,
       "sources": [
-        "crossref"
+        "crossref",
+        "openalex"
       ],
       "published": true,
       "published_source": "crossref",
@@ -1705,34 +1878,34 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-12-01",
-      "oa_status": null,
-      "pdf_url": null,
+      "oa_status": "gold",
+      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S2095809926007186/pdf",
       "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
+      "abstract": "PbS quantum dot (QD) photodetectors hold great potential for short-wave infrared imaging due to their monolithic integration with readout circuits and spectrally tunable absorption. The photoresponse of present PbS QD photodetectors and imagers is limited to below 2 μm; however, there is an ongoing pursuit of further extending their cut-off wavelength for more powerful and widespread applications. A key bottleneck in this pursuit is the poor colloidal stability of inks formulated with large-sized PbS QDs. Through a systematic mechanistic analysis of QD dispersion in ink formulations, we developed a stabilization strategy for 10 nm PbS QDs by introducing a phosphonic acid ligand, (3-bromopropyl)phosphonic acid (BPPA). The BPPA ligand endows ink with excellent colloidal stability for at least 72 h while simultaneously enabling effective surface passivation. Based on these inks, PbS QD photodetectors with a response approaching 2.4 μm are achieved, exhibiting a measured specific detectivity of 1.7 × 10 11 Jones (1 Jones = 1 cm∙Hz 1/2 ∙W −1 ) at 2.1 μm, outperforming other PbS or PbSe QD devices with similar cut-off wavelengths. Notably, these PbS QD photodetectors are even superior to uncooled commercial In x Ga 1− x As detectors. By monolithically integrating the high-performance PbS QD photodetectors with a thin-film transistor readout circuit, an imager with a response approaching 2.4 μm is demonstrated, which is successfully applied for solvent discrimination and through-silicon wafer imaging.",
+      "abstract_hash": "4d86f8187fae858aee19d489486f90a0be9758913157389822e0994cea8a2ab4",
+      "abstract_source": "openalex",
+      "abstract_missing": false,
       "directions": [
         "detection",
         "materials"
       ],
-      "novelty_score": 1,
-      "novelty_reason": "数据库未收录摘要，无法评估创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "数据库未收录摘要，无法判断关键方法或器件结构。",
+      "novelty_score": 4,
+      "novelty_reason": "用新配体策略解决了大尺寸 PbS 量子点墨水稳定性问题，把响应波段推到接近 2.4 μm 并做出单片集成成像器，性能超过同类量子点器件和商用 InGaAs。",
+      "innovation_zh": "针对大尺寸 PbS 量子点墨水胶体稳定性差这一限制响应波长向 2 μm 以上扩展的瓶颈，作者系统分析了量子点在墨水中的分散机理，引入膦酸配体 (3-溴丙基)膦酸（BPPA）稳定 10 nm PbS 量子点，使墨水胶体稳定性至少维持 72 h，同时实现有效表面钝化。基于该墨水制备的探测器响应接近 2.4 μm，在 2.1 μm 处比探测率达 1.7×10^11 Jones，优于同类截止波长的 PbS/PbSe 器件，甚至优于非制冷商用 InxGa1−xAs 探测器。作者还将该探测器与薄膜晶体管读出电路单片集成，做出响应接近 2.4 μm 的成像器，并演示了溶剂判别和穿透硅片成像。",
+      "method_zh": "用 BPPA 膦酸配体替换/补充原有配体体系来配制 10 nm PbS 量子点墨水，兼顾分散稳定性与表面钝化；器件端将 PbS 量子点光电探测器与 TFT 读出电路单片集成。",
       "keywords_zh": [
         "PbS 量子点",
         "短波红外",
-        "量子点墨水",
-        "成像器",
-        "表面钝化"
+        "墨水稳定性",
+        "膦酸配体",
+        "成像器"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-06T02:50:20.780Z",
+      "llm_at": "2026-12-07T02:55:30.116Z",
       "pending_summary": false,
       "first_seen": "2026-12-06T02:50:00.363Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.cej.2026.185024",
@@ -1790,67 +1963,9 @@
       "llm_at": "2026-12-04T10:51:16.256Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
-    },
-    {
-      "id": "10.1016/j.chphi.2026.101231",
-      "doi": "10.1016/j.chphi.2026.101231",
-      "doi_url": "https://doi.org/10.1016/j.chphi.2026.101231",
-      "title": "From Electronic States to Emission Kinetics: Decoding Fast and Slow Photoluminescence in Silicon Quantum Dots",
-      "title_zh": "从电子态到发射动力学：解析硅量子点中的快、慢光致发光",
-      "title_key": "fromelectronicstatestoemissionkineticsdecodingfastandslowphotoluminescenceinsiliconquantumdots",
-      "authors": [
-        "Suleiman Ibrahim Shelash",
-        "Asokan Vasudevan",
-        "Rashed O. Abu Hammour",
-        "et al."
-      ],
-      "venue": "Chemical Physics Impact",
-      "issn_l": "2667-0224",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "openalex"
-      ],
-      "published": true,
-      "published_source": "openalex",
-      "alt_doi": null,
-      "pub_date": "2026-12-01",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-12-01",
-      "oa_status": "gold",
-      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S2667022426002318/pdf",
-      "cited_by_count": 0,
-      "abstract": "This review examines how electronic-state evolution governs fast and slow photoluminescence in silicon quantum dots (SiQDs). Although emission lifetimes span subnanosecond to microsecond regimes, assigning photophysical mechanisms or emissive quality from decay time alone is unreliable. It connects quantum confinement, crystallinity, core–surface bonding, and structural disorder to the formation of emissive and loss-prone states, then analyzes how radiative coupling, phonon-assisted transitions, trapping, and state interconversion shape excited-state kinetics. Evidence from size-selected SiQDs reveals pronounced changes in emission timescale near the molecular-size regime, while comparisons of populations with similar radiative rates but different quantum yields expose the decisive role of nonradiative losses. Stronger fast emission can even coincide with lower external quantum yield. Surface ligands, interfacial defects, aggregation, and bright–dark population balance therefore govern whether favorable microscopic pathways translate into efficient ensemble emission. By separating intrinsic transition rates from population-dependent optical output, this review establishes a framework for interpreting lifetime measurements and designing SiQDs with predictable photoluminescence. Coordinated structural characterization, absolute quantum-yield measurements, and time-resolved spectroscopy are identified as priorities for reproducible photonic materials across different synthesis routes and operating conditions.",
-      "abstract_hash": "46c01050fc44ae4bc6f5ef8d501334100742a24bcf6dfe8c0a920a2c1ff6e35b",
-      "abstract_source": "openalex",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "materials"
-      ],
-      "novelty_score": 3,
-      "novelty_reason": "综述提出了区分本征速率与布居效应的解释框架，但属于对已有认识的整合与视角梳理，没有新器件或新纪录。",
-      "innovation_zh": "这是一篇综述，核心论点是：单凭衰减寿命无法可靠判断硅量子点的发光机制或发光质量，因为寿命跨越亚纳秒到微秒量级。文章把量子限域、结晶度、核-表面键合和结构无序与发光态、损耗态的形成联系起来，分析辐射耦合、声子辅助跃迁、俘获和态间转换如何塑造激发态动力学。一个值得注意的观察是：更强的快发光甚至可能对应更低的外量子产率，说明表面配体、界面缺陷、聚集和明-暗态布居平衡决定了微观有利通道能否转化为高效 ensemble 发光。文章由此提出把本征跃迁速率与布居相关的光学输出分开处理的框架，用于解释寿命测量和设计可预测发光的 SiQDs。",
-      "method_zh": "综述性工作，整合尺寸选择 SiQDs 的发光寿命与量子产率证据，区分本征跃迁速率和布居依赖的光学输出，并建议结合结构表征、绝对量子产率测量与时间分辨光谱。",
-      "keywords_zh": [
-        "硅量子点",
-        "光致发光寿命",
-        "非辐射损耗",
-        "量子产率",
-        "激发态动力学"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-04T10:51:18.341Z",
-      "pending_summary": false,
-      "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
-      "journal_if": 4.5,
-      "journal_tier": 3
     },
     {
       "id": "10.1109/jsen.2026.3743248",
@@ -1906,7 +2021,7 @@
       "llm_at": "2026-12-06T02:50:22.414Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.62311/nesx/rp3dec-01122026",
@@ -1960,7 +2075,7 @@
       "llm_at": "2026-12-03T21:14:18.618Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1103/83cz-wngg",
@@ -2018,7 +2133,7 @@
       "llm_at": "2026-12-02T17:05:55.902Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.7,
       "journal_tier": 2
     },
@@ -2077,7 +2192,7 @@
       "llm_at": "2026-12-02T17:05:56.005Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -2135,7 +2250,7 @@
       "llm_at": "2026-12-02T17:05:56.145Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -2194,7 +2309,7 @@
       "llm_at": "2026-12-01T10:15:55.338Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -2251,7 +2366,7 @@
       "llm_at": "2026-12-01T10:15:55.430Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5.2,
       "journal_tier": 2
     },
@@ -2309,7 +2424,7 @@
       "llm_at": "2026-11-27T03:50:39.568Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5.8,
       "journal_tier": 2
     },
@@ -2369,7 +2484,7 @@
       "llm_at": "2026-11-29T02:43:25.788Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.1,
       "journal_tier": 2
     },
@@ -2429,7 +2544,7 @@
       "llm_at": "2026-12-01T10:15:56.305Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.nanoms.2025.03.004",
@@ -2486,7 +2601,7 @@
       "llm_at": "2026-12-01T10:15:57.482Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1149/2162-8777/aec66a",
@@ -2541,7 +2656,7 @@
       "llm_at": "2026-12-04T10:51:18.953Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.jallcom.2026.192667",
@@ -2598,7 +2713,7 @@
       "llm_at": "2026-11-25T04:38:24.625Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5.8,
       "journal_tier": 2
     },
@@ -2657,7 +2772,7 @@
       "llm_at": "2026-11-20T02:41:57.391Z",
       "pending_summary": false,
       "first_seen": "2026-11-20T02:41:31.477Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1109/jiot.2026.3735420",
@@ -2715,7 +2830,7 @@
       "llm_at": "2026-11-22T01:43:27.785Z",
       "pending_summary": false,
       "first_seen": "2026-11-20T02:41:31.477Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1364/optica.616733",
@@ -2773,7 +2888,7 @@
       "llm_at": "2026-12-02T17:05:57.866Z",
       "pending_summary": false,
       "first_seen": "2026-11-11T01:30:18.323Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.4,
       "journal_tier": 1
     },
@@ -2831,7 +2946,7 @@
       "llm_at": "2026-11-06T01:51:09.348Z",
       "pending_summary": false,
       "first_seen": "2026-11-06T01:50:52.967Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -2887,7 +3002,7 @@
       "llm_at": "2026-11-02T01:05:11.800Z",
       "pending_summary": false,
       "first_seen": "2026-11-02T01:04:18.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -2946,7 +3061,7 @@
       "llm_at": "2026-11-02T01:05:11.639Z",
       "pending_summary": false,
       "first_seen": "2026-11-02T01:04:18.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3005,7 +3120,7 @@
       "llm_at": "2026-10-29T01:19:25.596Z",
       "pending_summary": false,
       "first_seen": "2026-10-29T01:19:07.187Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3062,7 +3177,7 @@
       "llm_at": "2026-10-23T00:13:50.701Z",
       "pending_summary": false,
       "first_seen": "2026-10-22T00:16:35.339Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.cej.2026.183143",
@@ -3118,7 +3233,7 @@
       "llm_at": "2026-10-20T00:45:45.005Z",
       "pending_summary": false,
       "first_seen": "2026-10-20T00:45:30.263Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3176,7 +3291,7 @@
       "llm_at": "2026-10-13T17:49:42.531Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:48:09.761Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -3235,7 +3350,7 @@
       "llm_at": "2026-12-03T21:14:18.624Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:48:09.761Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.3,
       "journal_tier": 3
     },
@@ -3294,7 +3409,7 @@
       "llm_at": "2026-12-03T21:14:19.296Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 9.4,
       "journal_tier": 1
     },
@@ -3354,7 +3469,7 @@
       "llm_at": "2026-10-13T17:44:45.446Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3412,7 +3527,7 @@
       "llm_at": "2026-12-03T21:14:20.670Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 1.5,
       "journal_tier": 3
     },
@@ -3471,7 +3586,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.5,
       "journal_tier": 3
     },
@@ -3530,7 +3645,7 @@
       "llm_at": "2026-10-24T23:49:51.518Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -3588,7 +3703,7 @@
       "llm_at": "2026-10-13T17:44:46.859Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -3646,7 +3761,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 6,
       "journal_tier": 2
     },
@@ -3705,7 +3820,7 @@
       "llm_at": "2026-10-13T17:44:48.505Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13.3,
       "journal_tier": 1
     },
@@ -3763,7 +3878,7 @@
       "llm_at": "2026-10-13T17:44:48.383Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -3815,7 +3930,7 @@
       "llm_at": "2026-10-13T15:52:02.439Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -3874,7 +3989,7 @@
       "llm_at": "2026-10-13T15:52:12.972Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -3930,7 +4045,7 @@
       "llm_at": "2026-10-13T15:52:19.315Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -3988,7 +4103,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -4046,7 +4161,7 @@
       "llm_at": "2026-10-13T15:52:53.243Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -4102,7 +4217,7 @@
       "llm_at": "2026-10-14T04:43:46.271Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref"
       ],
@@ -4158,7 +4273,7 @@
       "llm_at": "2026-10-13T15:51:40.581Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref",
         "openalex"
@@ -4217,7 +4332,7 @@
       "llm_at": "2026-10-13T15:51:48.818Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "sources": [
         "crossref",
         "openalex"
@@ -4280,7 +4395,7 @@
       "llm_at": "2026-12-04T10:51:18.747Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1063/5.0347804",
@@ -4337,7 +4452,7 @@
       "llm_at": "2026-12-03T21:14:20.833Z",
       "pending_summary": false,
       "first_seen": "2026-12-03T21:13:36.540Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -4395,7 +4510,7 @@
       "llm_at": "2026-12-02T17:06:01.621Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 7.2,
       "journal_tier": 2
     },
@@ -4454,7 +4569,7 @@
       "llm_at": "2026-12-01T10:15:58.077Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -4514,7 +4629,7 @@
       "llm_at": "2026-12-01T10:15:57.817Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 16.3,
       "journal_tier": 1
     },
@@ -4573,7 +4688,7 @@
       "llm_at": "2026-12-02T17:06:00.242Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -4632,7 +4747,7 @@
       "llm_at": "2026-11-29T02:43:26.038Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -4691,7 +4806,7 @@
       "llm_at": "2026-12-02T17:06:01.344Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -4750,7 +4865,7 @@
       "llm_at": "2026-12-03T21:14:20.998Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.7,
       "journal_tier": 3
     },
@@ -4811,7 +4926,7 @@
       "llm_at": "2026-11-29T02:43:26.260Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 15.8,
       "journal_tier": 1
     },
@@ -4869,7 +4984,7 @@
       "llm_at": "2026-11-29T02:43:25.957Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1039/d6nr03637f",
@@ -4927,7 +5042,7 @@
       "llm_at": "2026-11-29T02:43:28.764Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 6.7,
       "journal_tier": 2
     },
@@ -4984,7 +5099,7 @@
       "llm_at": "2026-11-29T02:43:28.016Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 32.3,
       "journal_tier": 1
     },
@@ -5045,7 +5160,7 @@
       "llm_at": "2026-11-29T02:43:29.322Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 6.8,
       "journal_tier": 3
     },
@@ -5101,7 +5216,7 @@
       "llm_at": "2026-11-28T03:36:27.261Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.3390/photonics13121123",
@@ -5157,7 +5272,7 @@
       "llm_at": "2026-11-28T03:36:28.740Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.4028/p-v8zevb",
@@ -5209,7 +5324,7 @@
       "llm_at": "2026-11-22T01:43:28.260Z",
       "pending_summary": false,
       "first_seen": "2026-11-22T01:43:09.840Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1088/1361-648x/aebd56",
@@ -5266,7 +5381,7 @@
       "llm_at": "2026-11-28T03:36:29.775Z",
       "pending_summary": false,
       "first_seen": "2026-11-04T01:43:57.739Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3,
       "journal_tier": 3
     },
@@ -5324,7 +5439,7 @@
       "llm_at": "2026-12-01T10:15:54.037Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.2,
       "journal_tier": 3
     },
@@ -5383,7 +5498,7 @@
       "llm_at": "2026-12-02T17:06:02.458Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.8,
       "journal_tier": 2
     },
@@ -5442,7 +5557,7 @@
       "llm_at": "2026-11-28T03:36:31.556Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 10.7,
       "journal_tier": 2
     },
@@ -5502,7 +5617,7 @@
       "llm_at": "2026-11-27T03:50:39.656Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.9,
       "journal_tier": 3
     },
@@ -5562,7 +5677,7 @@
       "llm_at": "2026-11-27T03:50:42.964Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.4,
       "journal_tier": 3
     },
@@ -5623,7 +5738,7 @@
       "llm_at": "2026-11-29T02:43:29.471Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -5681,7 +5796,7 @@
       "llm_at": "2026-11-29T02:43:31.541Z",
       "pending_summary": false,
       "first_seen": "2026-11-19T02:51:33.170Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -5741,7 +5856,7 @@
       "llm_at": "2026-12-06T02:50:23.549Z",
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1039/d6mh02173e",
@@ -5799,7 +5914,7 @@
       "llm_at": "2026-11-28T03:36:32.707Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.nantod.2026.103244",
@@ -5854,7 +5969,7 @@
       "llm_at": "2026-11-27T03:50:40.683Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1021/acsami.6c15825",
@@ -5911,7 +6026,7 @@
       "llm_at": "2026-11-27T03:50:42.989Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -6026,7 +6141,7 @@
       "llm_at": "2026-11-27T03:50:45.582Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.mseb.2026.120033",
@@ -6084,7 +6199,7 @@
       "llm_at": "2026-11-26T03:49:28.196Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.9,
       "journal_tier": 3
     },
@@ -6201,7 +6316,7 @@
       "llm_at": "2026-11-26T03:49:31.439Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -6261,7 +6376,7 @@
       "llm_at": "2026-12-04T10:51:20.505Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -6320,7 +6435,7 @@
       "llm_at": "2026-11-25T04:38:30.411Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.35848/1347-4065/aebf3f",
@@ -6378,7 +6493,7 @@
       "llm_at": "2026-11-25T04:38:31.219Z",
       "pending_summary": false,
       "first_seen": "2026-11-07T01:20:06.089Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1016/j.optlastec.2026.117045",
@@ -6432,7 +6547,7 @@
       "llm_at": "2026-12-02T17:06:01.140Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 5,
       "journal_tier": 2
     },
@@ -6488,7 +6603,7 @@
       "llm_at": "2026-11-27T03:50:45.248Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1080/14786435.2026.2761979",
@@ -6545,7 +6660,7 @@
       "llm_at": "2026-11-25T04:38:32.072Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1021/acsaelm.6c01245",
@@ -6602,7 +6717,7 @@
       "llm_at": "2026-11-25T04:38:32.228Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 4.7,
       "journal_tier": 3
     },
@@ -6661,7 +6776,7 @@
       "llm_at": "2026-11-24T05:37:44.856Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -6718,7 +6833,7 @@
       "llm_at": "2026-12-03T21:14:21.601Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-06T02:50:00.363Z"
+      "last_updated": "2026-12-07T02:55:05.531Z"
     },
     {
       "id": "10.1063/5.0353167",
@@ -6774,7 +6889,7 @@
       "llm_at": "2026-11-24T05:37:47.636Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -6834,7 +6949,7 @@
       "llm_at": "2026-11-24T05:37:46.015Z",
       "pending_summary": false,
       "first_seen": "2026-11-24T05:37:10.355Z",
-      "last_updated": "2026-12-06T02:50:00.363Z",
+      "last_updated": "2026-12-07T02:55:05.531Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
