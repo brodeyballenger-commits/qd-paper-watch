@@ -11,6 +11,7 @@ import {
   MUST_READ,
   NON_RESEARCH_TITLE_PATTERNS,
   applyJournalMetrics,
+  cleanVenueDisplay,
   lookupJournal,
   nonResearchReason,
   normalizeVenue,
@@ -152,4 +153,17 @@ test('NON_RESEARCH_TITLE_PATTERNS：全部是正则对象', () => {
   for (const pattern of NON_RESEARCH_TITLE_PATTERNS) {
     assert.ok(pattern instanceof RegExp);
   }
+});
+
+test('cleanVenueDisplay：解码 HTML 实体、修重复斜杠拼接、去尾部句点', () => {
+  assert.equal(cleanVenueDisplay('ACS Applied Materials &amp; Interfaces'), 'ACS Applied Materials & Interfaces');
+  assert.equal(cleanVenueDisplay('Physical review. B./Physical review. B'), 'Physical Review B');
+  assert.equal(cleanVenueDisplay('FlexMat.'), 'FlexMat');
+  assert.equal(cleanVenueDisplay(null), null);
+});
+
+test('nonResearchReason：拦下 APS Physics 科普杂志与误命中公文', () => {
+  assert.equal(nonResearchReason({ doi: '10.1103/physics.19.155', title: 'Quantum Dots Emit Photons' }), 'manual');
+  assert.equal(nonResearchReason({ doi: '10.1103/physics.19.999', title: 'Focus: Something' }), 'magazine');
+  assert.equal(nonResearchReason({ doi: '10.26803/ijlter.25.9.23', title: 'Decision 2557/QD-BKHCN' }), 'manual');
 });

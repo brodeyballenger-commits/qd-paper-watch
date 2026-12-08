@@ -1,1153 +1,1559 @@
-    /**
-     * =========================================================================
-     * 全局配置区
-     * =========================================================================
-     * 数据全部来自本仓库的构建产物（GitHub Actions / 本机 npm run update 生成）：
-     *   data/papers.json —— 已经过六源合并、去重、见刊闸门、相关性过滤、AI 中文总结
-     *   data/meta.json   —— 统计、方向表、「本期必读」规则
-     * 页面不再直连 OpenAlex：公开检索接口没有相关性过滤，会把无关论文和垃圾日期一起拉进来。
-     */
-    const CONFIG = {
-      PAPERS_URL: 'data/papers.json',
-      META_URL: 'data/meta.json',
-      STORAGE_KEYS: {
-        THEME: 'qd_watch_theme',
-        STARRED: 'qd_watch_starred',
-        READ: 'qd_watch_read',
-        NOTES: 'qd_watch_notes'
+/* QD Paper Watch: 量子点发光器件已见刊文献工作台前端脚本
+   零外部依赖，兼容 GitHub Pages 与 standalone.html 单文件离线版。
+   保留既有 localStorage 键：qd_watch_theme / qd_watch_starred / qd_watch_read / qd_watch_notes */
+
+(function () {
+  'use strict';
+
+  const STORAGE_KEYS = {
+    theme: 'qd_watch_theme',
+    starred: 'qd_watch_starred',
+    read: 'qd_watch_read',
+    notes: 'qd_watch_notes',
+    overviewCollapsed: 'qd_watch_overview_collapsed',
+  };
+
+  const PAGE_SIZE = 30;
+
+  const DEFAULT_DIRECTIONS = [
+    { id: 'qled', label: '量子点发光二极管' },
+    { id: 'display', label: '显示与发光' },
+    { id: 'detection', label: '光电探测与光伏' },
+    { id: 'quantuminfo', label: '量子信息器件' },
+    { id: 'materials', label: '材料与合成' },
+  ];
+
+  const TOPIC_FILTERS = [
+    { id: 'all', label: '全部工艺', rx: null },
+    { id: 'tandem', label: 'Tandem 串联', rx: /\btandem\b|串联|连接层|interconnecting\s+layer|\bicl\b/i },
+    { id: 'htl', label: '空穴层 HTL', rx: /\bhtl\b|\bhil\b|hole\s+transport|hole\s+injection|\btfb\b|\bpvk\b|poly-tpd|空穴传输|空穴注入/i },
+    { id: 'etl', label: '电子层 ZnMgO/ETL', rx: /\betl\b|electron\s+transport|znmgo|\bzno\b|电子传输|氧化锌/i },
+    { id: 'stability', label: '寿命与稳定性', rx: /\bt95\b|\bt50\b|lifetime|operational\s+stability|degradation|shelf\s+life|稳定性|工作寿命|退化/i },
+    { id: 'perovskite', label: '钙钛矿 PeQLED', rx: /perovskite|peqled|pqd|cspb|fapb|钙钛矿/i },
+    { id: 'blue', label: '蓝光器件', rx: /\bblue\b|deep-blue|sky-blue|znse|蓝光|深蓝/i },
+    { id: 'rg', label: '红/绿光器件', rx: /\b(pure-?red|red|green)\b.*(led|qled|quantum|emiss)|红光|绿光|纯红/i },
+    { id: 'cd_free', label: '无镉 InP/ZnSe', rx: /cadmium-?free|cd-?free|\binp\b|znsete|znse\/zns|无镉|磷化铟/i },
+  ];
+
+  const NOTE_TEMPLATES = [
+    { label: '器件结构', text: '【器件结构】ITO / HIL / HTL / QD-EML / ETL / 阴极：\n' },
+    { label: '关键指标', text: '【性能指标】EQE max = % | L_max = cd/m² | V_on = V | T95@1000nit = h\n' },
+    { label: '界面/配体策略', text: '【界面/配体】核心改性策略与能级对齐效果：\n' },
+    { label: '实验启发', text: '【可借鉴点】与我们当前课题的结合点：\n' },
+  ];
+
+  const ICONS = {
+    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    starFill: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+    checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    dot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>',
+    quote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>',
+    fileText: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    chevronDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  };
+
+  // ==================== 状态容器 ====================
+  const state = {
+    papers: [],
+    meta: null,
+    directions: DEFAULT_DIRECTIONS,
+    directionMap: new Map(DEFAULT_DIRECTIONS.map((d) => [d.id, d.label])),
+
+    view: 'all', // all | starred | unread | read | noted
+    direction: 'all', // all | qled | display | detection | quantuminfo | materials
+    topic: 'all',
+    search: '',
+    sort: 'date-desc',
+    tier1Only: false,
+    highIfOnly: false,
+    highNoveltyOnly: false,
+    oaOnly: false,
+
+    visibleLimit: PAGE_SIZE,
+    overviewCollapsed: false,
+    openNotes: new Set(),
+    openAbstracts: new Set(),
+
+    starred: new Set(),
+    read: new Set(),
+    notes: {},
+    filteredCache: [],
+  };
+
+  // ==================== 工具函数 ====================
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function decodeVenue(raw) {
+    if (!raw) return '';
+    let s = String(raw)
+      .replace(/&amp;/gi, '&')
+      .replace(/&#38;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (/^physical\s+review\.\s*b\.?(?:\/physical\s+review\.\s*b\.?)?$/i.test(s)) {
+      return 'Physical Review B';
+    }
+    return s.replace(/\.+$/, '').trim();
+  }
+
+  function safeUrl(url) {
+    if (!url || typeof url !== 'string') return null;
+    const trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed) ? trimmed : null;
+  }
+
+  function todayIso() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function parseDateMs(str) {
+    if (!str) return 0;
+    const t = Date.parse(str);
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function formatShortDate(iso) {
+    if (!iso) return '—';
+    return String(iso).slice(0, 10);
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function loadJsonStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJsonStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {}
+  }
+
+  function showToast(message, isWarn) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (isWarn ? ' warn' : '');
+    el.textContent = message;
+    container.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 220);
+    }, 2400);
+  }
+
+  async function copyText(text, okMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
       }
+      showToast(okMsg || '已复制到剪贴板');
+    } catch (_) {
+      showToast('复制失败，请手动选中复制', true);
+    }
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // ==================== 数据归一化（前端兜底仅留正式见刊） ====================
+  function isStrictlyPublished(raw) {
+    if (!raw || typeof raw !== 'object') return false;
+    if (raw.published === false || raw.is_preprint === true) return false;
+    if (raw.source_type && raw.source_type !== 'journal') return false;
+    const venue = decodeVenue(raw.venue || raw.journal || '');
+    if (!venue) return false;
+    return true;
+  }
+
+  function normalizePaper(raw, index, today) {
+    const id = String(raw.id || raw.doi || `paper-${index}`);
+    const doi = raw.doi ? String(raw.doi).replace(/^https?:\/\/doi\.org\//i, '').trim() : '';
+    const doiUrl = safeUrl(raw.doi_url) || safeUrl(raw.url) || (doi ? `https://doi.org/${doi}` : null);
+    const pdfUrl = safeUrl(raw.pdf_url);
+    const venue = decodeVenue(raw.venue || raw.journal || '');
+
+    const rawPubDate = formatShortDate(raw.pub_date || raw.date || '');
+    const firstSeenDay = formatShortDate(raw.first_seen || '');
+    let sortDate = formatShortDate(raw.sort_date || rawPubDate);
+    let dateSuspect = Boolean(raw.date_suspect);
+
+    if (sortDate && sortDate !== '—' && sortDate > today) {
+      dateSuspect = true;
+      sortDate = firstSeenDay && firstSeenDay !== '—' ? firstSeenDay : today;
+    }
+    if (!sortDate || sortDate === '—') {
+      sortDate = rawPubDate !== '—' ? rawPubDate : (firstSeenDay !== '—' ? firstSeenDay : '1970-01-01');
+    }
+    if (rawPubDate && rawPubDate !== '—' && rawPubDate > today) {
+      dateSuspect = true;
+    }
+
+    const authors = Array.isArray(raw.authors)
+      ? raw.authors.map((a) => (typeof a === 'string' ? a.trim() : (a && a.name ? String(a.name).trim() : ''))).filter(Boolean)
+      : (typeof raw.authors === 'string' ? raw.authors.split(/,\s*/).filter(Boolean) : []);
+
+    const directions = Array.isArray(raw.directions) ? raw.directions.filter(Boolean) : [];
+    const keywordsZh = Array.isArray(raw.keywords_zh) ? raw.keywords_zh.filter(Boolean) : [];
+    const journalIf = typeof raw.journal_if === 'number' && Number.isFinite(raw.journal_if) ? raw.journal_if : null;
+    const journalTier = typeof raw.journal_tier === 'number' && Number.isFinite(raw.journal_tier) ? raw.journal_tier : null;
+    const noveltyScore = typeof raw.novelty_score === 'number' && Number.isFinite(raw.novelty_score) ? raw.novelty_score : null;
+    const citedBy = typeof raw.cited_by_count === 'number' ? raw.cited_by_count : (typeof raw.citations === 'number' ? raw.citations : 0);
+    const oaStatus = raw.oa_status || null;
+    const isOa = Boolean(pdfUrl) || (Boolean(oaStatus) && oaStatus !== 'closed');
+
+    const title = String(raw.title || 'Untitled').trim();
+    const titleZh = raw.title_zh ? String(raw.title_zh).trim() : '';
+    const innovationZh = raw.innovation_zh ? String(raw.innovation_zh).trim() : '';
+    const methodZh = raw.method_zh ? String(raw.method_zh).trim() : '';
+    const abstract = raw.abstract ? String(raw.abstract).trim() : '';
+
+    const searchText = [
+      title,
+      titleZh,
+      innovationZh,
+      methodZh,
+      keywordsZh.join(' '),
+      abstract,
+      authors.join(' '),
+      venue,
+      doi,
+    ].join('\n').toLowerCase();
+
+    const topicBlob = `${title}\n${titleZh}\n${innovationZh}\n${methodZh}\n${keywordsZh.join(' ')}\n${abstract}`;
+    const topics = new Set();
+    for (const tf of TOPIC_FILTERS) {
+      if (tf.rx && tf.rx.test(topicBlob)) topics.add(tf.id);
+    }
+
+    return {
+      id,
+      doi,
+      doiUrl,
+      pdfUrl,
+      title,
+      titleZh,
+      authors,
+      venue,
+      pubDate: rawPubDate !== '—' ? rawPubDate : sortDate,
+      sortDate,
+      sortMs: parseDateMs(sortDate),
+      dateSuspect,
+      citedBy,
+      oaStatus,
+      isOa,
+      directions,
+      isQled: directions.includes('qled'),
+      journalIf,
+      journalTier,
+      noveltyScore,
+      noveltyReason: raw.novelty_reason ? String(raw.novelty_reason).trim() : '',
+      innovationZh,
+      methodZh,
+      keywordsZh,
+      abstract,
+      sources: Array.isArray(raw.sources) ? raw.sources : [],
+      publishedSource: raw.published_source || null,
+      searchText,
+      topics,
+    };
+  }
+
+  function ingestData(rawPapers, rawMeta) {
+    const today = todayIso();
+    const allowPreprints = Boolean(rawMeta && rawMeta.include_preprints === true);
+    const list = Array.isArray(rawPapers) ? rawPapers : [];
+    const filtered = allowPreprints ? list : list.filter(isStrictlyPublished);
+
+    state.papers = filtered.map((p, idx) => normalizePaper(p, idx, today));
+    state.papers.sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+
+    state.meta = rawMeta || {
+      generated_at: new Date().toISOString(),
+      count: state.papers.length,
+      published_count: state.papers.length,
+      preprint_count: 0,
     };
 
-    // 领域细分主题定义与自动打标正则
-    const TOPIC_DEFINITIONS = [
-      { id: 'all', label: '全部文献', regex: null },
-      { id: 'qled', label: 'QLED 器件', regex: /\b(qled|qd-led|light-emitting diode|electroluminescen|eqe|external quantum efficiency)\b/i },
-      { id: 'tandem', label: '串联/Tandem', regex: /\b(tandem|stacked|charge generation layer|cgl|interconnecting layer)\b/i },
-      { id: 'htl', label: '空穴传输层 (HTL)', regex: /\b(htl|hole transport|ptaa|tfb|pvk|pedot|hole injection|hil|nio)\b/i },
-      { id: 'etl', label: '电子传输层 (ZnMgO/ETL)', regex: /\b(etl|electron transport|znmgo|zno|electron injection|charge balance)\b/i },
-      { id: 'stability', label: '稳定性/寿命', regex: /\b(stability|lifetime|t95|t50|operational|degradation|aging|shelf life)\b/i },
-      { id: 'peqled', label: '钙钛矿量子点 (PeQLED)', regex: /\b(perovskite|peqled|cspbbr3|cspbi3|cspbx3|metal halide)\b/i },
-      { id: 'top_journal', label: '顶刊精选', isTopJournalFilter: true }
+    if (state.meta.directions && Array.isArray(state.meta.directions) && state.meta.directions.length) {
+      state.directions = state.meta.directions;
+    } else {
+      state.directions = DEFAULT_DIRECTIONS;
+    }
+    state.directionMap = new Map(state.directions.map((d) => [d.id, d.label]));
+    state.visibleLimit = PAGE_SIZE;
+
+    renderAll();
+  }
+
+  // ==================== 主题切换 ====================
+  function isDarkTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
+  function updateThemeButtons() {
+    const dark = isDarkTheme();
+    const icon = dark ? ICONS.sun : ICONS.moon;
+    const label = dark ? '切换浅色模式' : '切换深色模式';
+    const sideInner = document.getElementById('theme-toggle-inner');
+    if (sideInner) {
+      sideInner.innerHTML = `${icon}<span class="nav-item-label">${label}</span>`;
+    }
+    const mobBtn = document.getElementById('mobile-theme-btn');
+    if (mobBtn) {
+      mobBtn.innerHTML = icon;
+      mobBtn.setAttribute('aria-label', label);
+    }
+  }
+
+  function toggleTheme() {
+    const nextDark = !isDarkTheme();
+    if (nextDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem(STORAGE_KEYS.theme, 'dark'); } catch (_) {}
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem(STORAGE_KEYS.theme, 'light'); } catch (_) {}
+    }
+    updateThemeButtons();
+  }
+
+  // ==================== 核心筛选逻辑 ====================
+  function matchesBaseFilters(p, ignore) {
+    if (!ignore.view) {
+      if (state.view === 'starred' && !state.starred.has(p.id)) return false;
+      if (state.view === 'unread' && state.read.has(p.id)) return false;
+      if (state.view === 'read' && !state.read.has(p.id)) return false;
+      if (state.view === 'noted' && !(state.notes[p.id] && state.notes[p.id].trim())) return false;
+    }
+
+    if (!ignore.direction && state.direction !== 'all') {
+      if (!p.directions.includes(state.direction)) return false;
+    }
+
+    if (!ignore.quality) {
+      if (state.tier1Only && p.journalTier !== 1) return false;
+      if (state.highIfOnly && !(p.journalIf !== null && p.journalIf >= 10)) return false;
+      if (state.highNoveltyOnly && !(p.noveltyScore !== null && p.noveltyScore >= 4)) return false;
+      if (state.oaOnly && !p.isOa) return false;
+    }
+
+    if (!ignore.topic && state.topic !== 'all') {
+      if (!p.topics.has(state.topic)) return false;
+    }
+
+    if (!ignore.search && state.search.trim()) {
+      const tokens = state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const noteText = (state.notes[p.id] || '').toLowerCase();
+      for (const tk of tokens) {
+        if (!p.searchText.includes(tk) && !noteText.includes(tk)) return false;
+      }
+    }
+
+    return true;
+  }
+
+  function computeFilteredPapers() {
+    const out = state.papers.filter((p) => matchesBaseFilters(p, {}));
+    const sortMode = state.sort;
+    out.sort((a, b) => {
+      if (sortMode === 'if-desc') {
+        const diff = (b.journalIf ?? -1) - (a.journalIf ?? -1);
+        if (diff !== 0) return diff;
+        return b.sortDate.localeCompare(a.sortDate);
+      }
+      if (sortMode === 'novelty-desc') {
+        const diff = (b.noveltyScore ?? -1) - (a.noveltyScore ?? -1);
+        if (diff !== 0) return diff;
+        const ifDiff = (b.journalIf ?? -1) - (a.journalIf ?? -1);
+        if (ifDiff !== 0) return ifDiff;
+        return b.sortDate.localeCompare(a.sortDate);
+      }
+      if (sortMode === 'cite-desc') {
+        const diff = b.citedBy - a.citedBy;
+        if (diff !== 0) return diff;
+        return b.sortDate.localeCompare(a.sortDate);
+      }
+      if (sortMode === 'date-asc') {
+        return a.sortDate.localeCompare(b.sortDate);
+      }
+      return b.sortDate.localeCompare(a.sortDate);
+    });
+    state.filteredCache = out;
+    return out;
+  }
+
+  // ==================== 本期必读计算 ====================
+  function getReferenceMs() {
+    const metaMs = state.meta && state.meta.generated_at ? Date.parse(state.meta.generated_at) : 0;
+    const latestPaperMs = state.papers.length ? state.papers[0].sortMs : 0;
+    return Math.max(metaMs || 0, latestPaperMs || 0) || Date.now();
+  }
+
+  function selectMustRead() {
+    const cfg = (state.meta && state.meta.must_read) || {
+      windowDays: 90,
+      topMinIf: 20,
+      fallbackMinIf: 15,
+      fallbackMinNovelty: 4,
+      limit: 6,
+    };
+    const refMs = getReferenceMs();
+    const cutoffMs = refMs - cfg.windowDays * 86400000;
+
+    const recent = state.papers.filter((p) => p.sortMs >= cutoffMs);
+    const tierTop = recent.filter((p) => p.journalIf !== null && p.journalIf >= cfg.topMinIf);
+    const tierFallback = recent.filter(
+      (p) => p.journalIf !== null && p.journalIf >= cfg.fallbackMinIf && p.journalIf < cfg.topMinIf && (p.noveltyScore ?? 0) >= cfg.fallbackMinNovelty
+    );
+
+    const byRank = (a, b) => {
+      if (a.isQled !== b.isQled) return a.isQled ? -1 : 1;
+      const ifDiff = (b.journalIf ?? 0) - (a.journalIf ?? 0);
+      if (ifDiff !== 0) return ifDiff;
+      return b.sortDate.localeCompare(a.sortDate);
+    };
+
+    const combined = [...tierTop.sort(byRank), ...tierFallback.sort(byRank)];
+    return { items: combined.slice(0, cfg.limit || 6), cfg };
+  }
+
+  // ==================== 渲染：侧边栏 ====================
+  function renderSidebar() {
+    const total = state.papers.length;
+    const starredCount = state.papers.filter((p) => state.starred.has(p.id)).length;
+    const readCount = state.papers.filter((p) => state.read.has(p.id)).length;
+    const unreadCount = total - readCount;
+    const notedCount = state.papers.filter((p) => state.notes[p.id] && state.notes[p.id].trim()).length;
+
+    const views = [
+      { id: 'all', label: '全部已见刊', icon: ICONS.layers, count: total },
+      { id: 'starred', label: '收藏待读', icon: ICONS.star, count: starredCount },
+      { id: 'unread', label: '未读队列', icon: ICONS.inbox, count: unreadCount },
+      { id: 'read', label: '已读归档', icon: ICONS.checkCircle, count: readCount },
+      { id: 'noted', label: '含个人笔记', icon: ICONS.note, count: notedCount },
     ];
 
-    // 顶刊白名单匹配正则
-    const TOP_JOURNAL_REGEX = /\b(nature|science|nature photonics|nature electronics|nature nanotechnology|nature communications|nature materials|science advances|advanced materials|advanced functional materials|nano letters|acs nano|joule|light: science & applications|angewandte chemie|journal of the american chemical society|matter)\b/i;
-
-    // ==================== 应用全局状态 ====================
-    const state = {
-      papers: [],
-      meta: {},
-      mustRead: {},
-      directions: [],
-      renderLimit: 60,
-      lastFilterSig: '',
-      searchQuery: '',
-      activeTopic: 'all',
-      statusFilter: 'all', // 'all' | 'starred' | 'unread' | 'read'
-      sortBy: 'date_desc', // 'date_desc' | 'citations_desc'
-      starredIds: new Set(),
-      readIds: new Set(),
-      notes: {},           // { [paperId]: string }
-      expandedAbstracts: new Set(),
-      openNotes: new Set(),
-      isLoading: false,
-      currentCitationPaper: null
-    };
-
-    // ==================== 安全存储工具函数 ====================
-    function loadFromStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (err) {
-        return fallback;
-      }
+    const viewEl = document.getElementById('view-nav-list');
+    if (viewEl) {
+      viewEl.innerHTML = views.map((v) => `
+        <button type="button" class="nav-item" data-view="${v.id}" aria-pressed="${state.view === v.id}">
+          <span class="nav-item-main">${v.icon}<span class="nav-item-label">${escapeHtml(v.label)}</span></span>
+          <span class="nav-count num">${v.count}</span>
+        </button>
+      `).join('');
     }
 
-    function saveToStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (err) {
-        console.warn('localStorage 写入受限:', err);
-      }
-    }
-
-    // HTML 转义防止 XSS
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // ==================== 主题初始化与切换 ====================
-    function initTheme() {
-      const savedTheme = loadFromStorage(CONFIG.STORAGE_KEYS.THEME, null);
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const useDark = savedTheme ? savedTheme === 'dark' : prefersDark;
-      document.documentElement.classList.toggle('dark', useDark);
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      saveToStorage(CONFIG.STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-      showToast(isDark ? '已切换至深色护眼模式' : '已切换至浅色学术模式');
-    }
-
-    // ==================== OpenAlex 数据解析与打标 ====================
-    /**
-     * 将 OpenAlex 的 abstract_inverted_index 还原为完整摘要文本
-     */
-    function reconstructAbstract(invertedIndex) {
-      if (!invertedIndex || typeof invertedIndex !== 'object') return '';
-      try {
-        const pairs = [];
-        for (const [word, positions] of Object.entries(invertedIndex)) {
-          if (Array.isArray(positions)) {
-            for (const pos of positions) {
-              pairs.push([pos, word]);
-            }
-          }
-        }
-        if (pairs.length === 0) return '';
-        pairs.sort((a, b) => a[0] - b[0]);
-        return pairs.map(p => p[1]).join(' ').replace(/\s+/g, ' ').trim();
-      } catch (e) {
-        return '';
-      }
-    }
-
-    /**
-     * 自动提取论文所属的量子点细分方向标签
-     */
-    function extractTags(paper) {
-      const text = `${paper.title || ''} ${paper.abstract || ''}`;
-      const tags = [];
-      for (const topic of TOPIC_DEFINITIONS) {
-        if (topic.id === 'all' || topic.isTopJournalFilter) continue;
-        if (topic.regex && topic.regex.test(text)) {
-          tags.push({ id: topic.id, label: topic.label });
-        }
-      }
-      return tags;
-    }
-
-    /**
-     * 判断是否为领域顶刊
-     */
-    function isTopJournal(journalName) {
-      if (!journalName) return false;
-      return TOP_JOURNAL_REGEX.test(journalName);
-    }
-
-    /**
-     * 缺摘要时模型会写一句套话（「数据库未收录摘要，建议直接查看原文。」）。
-     * 这不是总结，不能当创新点展示，也不能在卡片上重复三遍。
-     */
-    function isRealSummary(text) {
-      const s = (text || '').trim();
-      if (!s) return false;
-      return !/未收录摘要|建议直接查看原文|无法.{0,6}摘要|没有摘要|摘要未获取|无法获取摘要/.test(s);
-    }
-
-    /**
-     * 规范化单条文献对象（兼容 OpenAlex API 与自定义本地 papers.json）
-     */
-    function normalizePaper(raw, idx = 0) {
-      // 判断是否为 OpenAlex 原始结构
-      if (raw && (raw.display_name || raw.authorships || raw.primary_location)) {
-        const doiRaw = raw.doi || '';
-        const doiUrl = doiRaw
-          ? (doiRaw.startsWith('http') ? doiRaw : `https://doi.org/${doiRaw.replace(/^doi:/i, '')}`)
-          : (raw.primary_location?.landing_page_url || raw.id || '');
-        const authors = Array.isArray(raw.authorships)
-          ? raw.authorships.map(a => a.author?.display_name).filter(Boolean)
-          : [];
-        const journal = raw.primary_location?.source?.display_name || 'Preprint / Journal';
-        const date = raw.publication_date || (raw.publication_year ? `${raw.publication_year}-01-01` : '未知日期');
-        const abstract = reconstructAbstract(raw.abstract_inverted_index);
-
-        const paper = {
-          id: raw.id || doiUrl || `oa-${idx}`,
-          title: (raw.display_name || raw.title || 'Untitled Paper').replace(/<[^>]+>/g, ''),
-          authors: authors.length ? authors : ['Unknown Authors'],
-          journal,
-          date,
-          year: raw.publication_year || parseInt(date.slice(0, 4), 10) || new Date().getFullYear(),
-          doi: doiUrl,
-          citations: Number(raw.cited_by_count) || 0,
-          isOA: Boolean(raw.open_access?.is_oa),
-          oaUrl: raw.open_access?.oa_url || doiUrl,
-          abstract
-        };
-        paper.isTop = isTopJournal(paper.journal);
-        paper.tags = extractTags(paper);
-        return paper;
-      }
-
-      // 兼容自定义 JSON 结构
-      const doiStr = raw.doi || raw.url || raw.link || '';
-      const doiUrl = doiStr
-        ? (doiStr.startsWith('http') ? doiStr : `https://doi.org/${doiStr.replace(/^doi:/i, '')}`)
-        : '';
-      const dateStr = raw.date || raw.pub_date || raw.sort_date || raw.publication_date
-        || (raw.year ? `${raw.year}-01-01` : '未知日期');
-      const authorsArr = Array.isArray(raw.authors)
-        ? raw.authors
-        : (typeof raw.authors === 'string' ? raw.authors.split(/[,;]/).map(s => s.trim()).filter(Boolean) : ['Unknown Authors']);
-
-      const paper = {
-        id: raw.id || doiUrl || `local-${idx}-${(raw.title || '').slice(0, 12)}`,
-        title: raw.title || 'Untitled Paper',
-        authors: authorsArr,
-        journal: raw.journal || raw.venue || 'Academic Journal',
-        date: dateStr,
-        year: raw.year || parseInt(dateStr.slice(0, 4), 10) || new Date().getFullYear(),
-        doi: doiUrl,
-        citations: Number(raw.citations ?? raw.cited_by_count) || 0,
-        isOA: Boolean(raw.isOA || raw.open_access),
-        oaUrl: raw.oaUrl || doiUrl,
-        abstract: raw.abstract || ''
-      };
-      // 本项目 papers.json 独有的字段：中文标题、AI 总结、期刊指标、方向标签
-      paper.title_zh = raw.title_zh || '';
-      paper.innovation_zh = raw.innovation_zh || '';
-      paper.method_zh = raw.method_zh || '';
-      paper.keywords_zh = Array.isArray(raw.keywords_zh) ? raw.keywords_zh : [];
-      paper.journal_if = typeof raw.journal_if === 'number' ? raw.journal_if : null;
-      paper.journal_tier = raw.journal_tier || null;
-      paper.directions = Array.isArray(raw.directions) ? raw.directions : [];
-      paper.novelty_score = Number(raw.novelty_score) || 0;
-      paper.novelty_reason = raw.novelty_reason || '';
-      paper.is_preprint = Boolean(raw.is_preprint);
-      paper.sources = Array.isArray(raw.sources) ? raw.sources : [];
-      paper.pdf_url = raw.pdf_url || '';
-      paper.first_seen = raw.first_seen || '';
-      paper.sort_date = raw.sort_date || '';
-      paper.date_suspect = Boolean(raw.date_suspect);
-      paper.abstract_missing = Boolean(raw.abstract_missing);
-      paper.title_zh ? paper.titleZh = paper.title_zh : null;
-      // 期刊常把期号日期填到未来；这类记录按本站收录那天展示
-      paper.display_date = (raw.date_suspect && raw.sort_date)
-        ? raw.sort_date
-        : (raw.pub_date || raw.sort_date || dateStr);
-      paper.ai_summary = isRealSummary(paper.innovation_zh) ? paper.innovation_zh : '';
-      paper.ai_method = isRealSummary(paper.method_zh) && paper.method_zh !== paper.innovation_zh ? paper.method_zh : '';
-
-      paper.isTop = isTopJournal(paper.journal);
-      paper.tags = extractTags(paper);
-      return paper;
-    }
-
-    // ==================== 数据获取逻辑 ====================
-    function setLoading(loading) {
-      state.isLoading = loading;
-      document.getElementById('loadingSkeleton').classList.toggle('hidden', !loading);
-      document.getElementById('paperList').classList.toggle('hidden', loading);
-      if (loading) {
-        document.getElementById('emptyState').classList.add('hidden');
-      }
-    }
-
-    function updateDataSourceBadge(text, colorClass = 'bg-emerald-500') {
-      const badge = document.getElementById('dataSourceBadge');
-      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${colorClass} inline-block shrink-0"></span><span class="truncate">${escapeHtml(text)}</span>`;
-    }
-
-    /**
-     * 读取构建产物 data/papers.json 与 data/meta.json
-     * 这两个文件由本仓库的抓取管线生成，已做过相关性过滤与中文总结。
-     */
-    async function loadSiteData() {
-      setLoading(true);
-      updateDataSourceBadge('正在读取 data/papers.json...', 'bg-indigo-500 animate-pulse');
-      try {
-        // 单文件版（standalone.html）把数据内联成 window.__PAPERS__ / __META__，
-        // 这样双击打开、或直接用 file:// 打开都能出数据 —— fetch 在 file:// 下会被 CORS 拦住。
-        const inline = (typeof window !== 'undefined' && Array.isArray(window.__PAPERS__)) ? window.__PAPERS__ : null;
-        const inlineMeta = (typeof window !== 'undefined' && window.__META__) ? window.__META__ : {};
-        let list;
-        if (inline) {
-          list = inline;
-          state.meta = inlineMeta || {};
-        } else {
-          const [papersRes, metaRes] = await Promise.all([
-            fetch(CONFIG.PAPERS_URL, { cache: 'no-store' }),
-            fetch(CONFIG.META_URL, { cache: 'no-store' }).catch(() => null)
-          ]);
-          if (!papersRes.ok) throw new Error('HTTP ' + papersRes.status);
-          const json = await papersRes.json();
-          list = Array.isArray(json) ? json : (Array.isArray(json.papers) ? json.papers : json.results);
-          state.meta = {};
-          if (metaRes && metaRes.ok) {
-            try { state.meta = await metaRes.json(); } catch (e) { state.meta = {}; }
-          }
-        }
-        if (!Array.isArray(list) || list.length === 0) throw new Error('JSON 里没有文献数组');
-
-        state.mustRead = state.meta.must_read || {};
-        state.directions = Array.isArray(state.meta.directions) ? state.meta.directions : [];
-
-        state.papers = list.map((item, i) => normalizePaper(item, i));
-        const generated = state.meta.generated_at ? new Date(state.meta.generated_at) : null;
-        const stamp = generated
-          ? `${String(generated.getMonth() + 1).padStart(2, '0')}/${String(generated.getDate()).padStart(2, '0')} ${String(generated.getHours()).padStart(2, '0')}:${String(generated.getMinutes()).padStart(2, '0')}`
-          : '未知时间';
-        updateDataSourceBadge(
-          (inline ? '单文件版 · ' : '本地构建数据 · ') + state.papers.length + ' 篇 · 更新于 ' + stamp,
-          'bg-emerald-500'
-        );
-        setLoading(false);
-        renderAll();
-        return true;
-      } catch (err) {
-        console.error('读取 data/papers.json 失败:', err);
-        setLoading(false);
-        state.papers = [];
-        renderAll();
-        const isFile = typeof location !== 'undefined' && location.protocol === 'file:';
-        updateDataSourceBadge(isFile ? '本地文件模式读不到数据，请打开 standalone.html' : '未找到 data/papers.json，请先运行 npm run update', 'bg-rose-500');
-        showToast(
-          isFile
-            ? '你现在是直接双击打开的 index.html，浏览器不允许它读同目录的 JSON。请改开 standalone.html，或用「打开网站.cmd」启动本地预览。'
-            : '没有读到 data/papers.json，页面暂时无内容可展示',
-          'warning'
-        );
-        return false;
-      }
-    }
-
-    /**
-     * 通过文件选择器导入本地 JSON
-     */
-    function handleLocalFileUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.papers) ? parsed.papers : parsed.results);
-          if (!Array.isArray(list) || list.length === 0) {
-            throw new Error('未在 JSON 中找到文献数组');
-          }
-          state.papers = list.map((item, i) => normalizePaper(item, i));
-          state.mustRead = {};
-          updateDataSourceBadge(`已导入 ${file.name} (${state.papers.length} 篇)`, 'bg-indigo-500');
-          showToast(`成功导入 ${state.papers.length} 篇文献`);
-          renderAll();
-        } catch (err) {
-          showToast('JSON 文件解析失败，请检查文件格式', 'warning');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    // ==================== 本期必读 ====================
-    /**
-     * 「本期必读」的归栏日期。
-     * 期刊爱把期号日期填到未来（12-01、2027-01-01），直接拿它当锚点会把窗口整体推前，
-     * 所以未来日期一律退回本站首次收录那天。
-     */
-    function entryDate(paper) {
-      const today = new Date();
-      const todayKey = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
-      const sortKey = paper.sort_date || paper.date || '';
-      if (!sortKey || sortKey === '未知日期') return paper.first_seen || '';
-      if (sortKey > todayKey) return paper.first_seen || sortKey;
-      return sortKey;
-    }
-
-    /**
-     * 必读窗口的锚点取账本里最新的 first_seen，而不是浏览器当天：
-     * 隔几天不开页面时，用当天当锚点会让整栏变空。
-     */
-    function mustReadCutoff() {
-      const mr = state.mustRead || {};
-      const days = mr.windowDays || 90;
-      let anchor = '';
+    const dirEl = document.getElementById('direction-nav-list');
+    if (dirEl) {
+      const dirCounts = new Map();
       for (const p of state.papers) {
-        const d = p.first_seen || p.sort_date || '';
-        if (d && d > anchor) anchor = d;
-      }
-      if (!anchor) return '';
-      const t = new Date(anchor + 'T00:00:00Z');
-      if (isNaN(t.getTime())) return '';
-      t.setUTCDate(t.getUTCDate() - days);
-      return t.toISOString().slice(0, 10);
-    }
-
-    function mustReadWhy(paper) {
-      const raw = isRealSummary(paper.innovation_zh) ? paper.innovation_zh.trim() : '';
-      if (raw) {
-        const s = raw.length > 120 ? raw.slice(0, 120).replace(/[，。、；：,.;:]+$/, '') + '…' : raw;
-        return s;
-      }
-      return '';
-    }
-
-    function renderMustRead() {
-      const section = document.getElementById('mustReadSection');
-      const listEl = document.getElementById('mustReadList');
-      const noteEl = document.getElementById('mustReadNote');
-      if (!section || !listEl) return;
-
-      const mr = state.mustRead || {};
-      const topMinIf = mr.topMinIf || 20;
-      const fallbackMinIf = mr.fallbackMinIf || 15;
-      const fallbackMinNovelty = mr.fallbackMinNovelty || 4;
-      const limit = mr.limit || 6;
-      const cutoff = mustReadCutoff();
-
-      const recent = cutoff ? state.papers.filter(p => entryDate(p) >= cutoff) : state.papers.slice();
-      const top = recent
-        .filter(p => p.journal_tier === 1 && typeof p.journal_if === 'number' && p.journal_if >= topMinIf)
-        .sort((a, b) => (b.journal_if - a.journal_if) || (b.novelty_score - a.novelty_score)
-          || String(entryDate(b)).localeCompare(String(entryDate(a))));
-      const chosen = top.slice(0, limit);
-      const usedFallback = chosen.length < limit;
-      if (chosen.length < limit) {
-        const picked = new Set(chosen.map(p => p.id));
-        const pool = recent
-          .filter(p => !picked.has(p.id) && p.journal_tier === 1
-            && typeof p.journal_if === 'number' && p.journal_if >= fallbackMinIf
-            && p.novelty_score >= fallbackMinNovelty)
-          .sort((a, b) => (b.novelty_score - a.novelty_score) || (b.journal_if - a.journal_if)
-            || String(entryDate(b)).localeCompare(String(entryDate(a))));
-        for (const p of pool) {
-          if (chosen.length >= limit) break;
-          chosen.push(p);
+        for (const d of p.directions) {
+          dirCounts.set(d, (dirCounts.get(d) || 0) + 1);
         }
       }
-
-      if (chosen.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-      section.classList.remove('hidden');
-
-      const fillCount = chosen.length - top.slice(0, limit).length;
-      const windowDays = mr.windowDays || 90;
-      const bits = [];
-      bits.push(`近 ${windowDays} 天 · 一区且 IF ≥ ${topMinIf} 的顶刊 ${top.slice(0, limit).length} 篇优先`);
-      if (fillCount > 0) bits.push(`已用「一区 · IF ≥ ${fallbackMinIf} · 创新度 ≥ ${fallbackMinNovelty}」补足 ${fillCount} 篇`);
-      bits.push('不受下方筛选影响');
-      noteEl.textContent = bits.join(' · ');
-
-      listEl.innerHTML = chosen.map((p, i) => {
-        const isTop = i < top.slice(0, limit).length;
-        const cap = isTop ? '顶刊' : '一区 · ' + (p.novelty_score || 0) + '/5';
-        const capClass = isTop ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500';
-        const ifText = typeof p.journal_if === 'number' ? (Math.round(p.journal_if * 10) / 10).toFixed(1) : '—';
-        const why = mustReadWhy(p);
-        const title = p.title_zh || p.title;
-        return `<li class="flex gap-3 px-4 py-3 transition-colors hover:bg-white/70 dark:hover:bg-slate-800/50">
-          <span class="w-6 shrink-0 pt-0.5 text-[11px] font-mono font-semibold text-indigo-400 dark:text-indigo-400/80">${String(i + 1).padStart(2, '0')}</span>
-          <div class="min-w-0 flex-1">
-            <a href="${escapeHtml(p.doi || '#')}" target="_blank" rel="noopener" class="block text-sm font-semibold leading-snug text-slate-900 dark:text-white hover:text-indigo-700 dark:hover:text-indigo-300 line-clamp-2">${escapeHtml(title)}</a>
-            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-1">${escapeHtml(p.title)}</p>
-            ${why ? `<p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">${escapeHtml(why)}</p>` : ''}
-          </div>
-          <div class="w-24 shrink-0 text-right">
-            <div class="font-mono text-base font-semibold text-indigo-600 dark:text-indigo-400">${escapeHtml(ifText)}</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(p.journal)}</div>
-            <div class="text-[11px] ${capClass}">${escapeHtml(cap)}</div>
-          </div>
-        </li>`;
-      }).join('');
-      if (window.lucide) lucide.createIcons();
+      const dirItems = [
+        { id: 'all', label: '全部研究方向', count: total },
+        ...state.directions.map((d) => ({ id: d.id, label: d.label, count: dirCounts.get(d.id) || 0 })),
+      ];
+      dirEl.innerHTML = dirItems.map((d) => `
+        <button type="button" class="nav-item" data-direction="${escapeHtml(d.id)}" aria-pressed="${state.direction === d.id}">
+          <span class="nav-item-main">${ICONS.dot}<span class="nav-item-label">${escapeHtml(d.label)}</span></span>
+          <span class="nav-count num">${d.count}</span>
+        </button>
+      `).join('');
     }
 
-    // ==================== 筛选与排序引擎 ====================
-    function getFilteredPapers() {
-      const q = state.searchQuery.trim().toLowerCase();
+    // 质量门槛计数（基于当前视图和方向）
+    const scope = state.papers.filter((p) => matchesBaseFilters(p, { quality: true, topic: true, search: true }));
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+    setText('count-tier1-filter', scope.filter((p) => p.journalTier === 1).length);
+    setText('count-high-if', scope.filter((p) => p.journalIf !== null && p.journalIf >= 10).length);
+    setText('count-high-novelty', scope.filter((p) => p.noveltyScore !== null && p.noveltyScore >= 4).length);
+    setText('count-oa', scope.filter((p) => p.isOa).length);
 
-      let list = state.papers.filter(paper => {
-        // 1. 阅读状态筛选
-        if (state.statusFilter === 'starred' && !state.starredIds.has(paper.id)) return false;
-        if (state.statusFilter === 'read' && !state.readIds.has(paper.id)) return false;
-        if (state.statusFilter === 'unread' && state.readIds.has(paper.id)) return false;
+    const setChecked = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+    setChecked('filter-tier1', state.tier1Only);
+    setChecked('filter-high-if', state.highIfOnly);
+    setChecked('filter-high-novelty', state.highNoveltyOnly);
+    setChecked('filter-oa', state.oaOnly);
+  }
 
-        // 2. 细分主题筛选
-        if (state.activeTopic !== 'all') {
-          if (state.activeTopic === 'top_journal') {
-            if (!paper.isTop) return false;
-          } else {
-            const hasTag = paper.tags.some(t => t.id === state.activeTopic);
-            if (!hasTag) return false;
-          }
-        }
+  // ==================== 渲染：顶部摘要与 KPI 条 ====================
+  function renderHeaderAndKpi() {
+    const total = state.papers.length;
+    const qledCount = state.papers.filter((p) => p.isQled).length;
+    const tier1Count = state.papers.filter((p) => p.journalTier === 1).length;
+    const readCount = state.papers.filter((p) => state.read.has(p.id)).length;
+    const readPct = total ? Math.round((readCount / total) * 100) : 0;
+    const qledShare = total ? Math.round((qledCount / total) * 100) : 0;
+    const tier1Share = total ? Math.round((tier1Count / total) * 100) : 0;
+    const { items: mustReads } = selectMustRead();
 
-        // 3. 关键词模糊匹配（标题、作者、期刊、摘要、个人笔记）
-        if (q) {
-          const noteText = (state.notes[paper.id] || '').toLowerCase();
-          const haystack = [
-            paper.title,
-            paper.authors.join(' '),
-            paper.journal,
-            paper.abstract,
-            noteText
-          ].join(' ').toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
-
-        return true;
-      });
-
-      // 4. 排序
-      list.sort((a, b) => {
-        if (state.sortBy === 'citations_desc') {
-          return (b.citations - a.citations) || (b.date || '').localeCompare(a.date || '');
-        }
-        return (b.date || '').localeCompare(a.date || '');
-      });
-
-      return list;
-    }
-
-    // ==================== 渲染函数 ====================
-    function renderAll() {
-      renderMustRead();
-      const sig = state.searchQuery + '|' + state.activeTopic + '|' + state.statusFilter + '|' + state.sortBy;
-      if (sig !== state.lastFilterSig) {
-        state.lastFilterSig = sig;
-        state.renderLimit = 60;
-      }
-      renderStats();
-      renderTopicPills();
-      renderStatusButtons();
-      renderPaperList();
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function renderStats() {
-      const total = state.papers.length;
-      const filteredCount = getFilteredPapers().length;
-      const starredInCurrent = state.papers.filter(p => state.starredIds.has(p.id)).length;
-      const readInCurrent = state.papers.filter(p => state.readIds.has(p.id)).length;
-      const topJournalCount = state.papers.filter(p => p.isTop).length;
-      const readPct = total > 0 ? Math.round((readInCurrent / total) * 100) : 0;
-
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statFilteredHint').textContent = filteredCount !== total ? `篇（当前显示 ${filteredCount}）` : '篇';
-      document.getElementById('statStarred').textContent = starredInCurrent;
-      document.getElementById('statRead').textContent = readInCurrent;
-      document.getElementById('statReadPct').textContent = `${readPct}%`;
-      document.getElementById('statReadBar').style.width = `${readPct}%`;
-      document.getElementById('statTopJournal').textContent = topJournalCount;
-    }
-
-    function renderTopicPills() {
-      const container = document.getElementById('topicPillsContainer');
-      container.innerHTML = TOPIC_DEFINITIONS.map(topic => {
-        const isActive = state.activeTopic === topic.id;
-        // 统计每个主题在当前库中的数量
-        let count = state.papers.length;
-        if (topic.id === 'top_journal') {
-          count = state.papers.filter(p => p.isTop).length;
-        } else if (topic.id !== 'all') {
-          count = state.papers.filter(p => p.tags.some(t => t.id === topic.id)).length;
-        }
-
-        const activeClasses = 'bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500 dark:border-indigo-500 shadow-xs';
-        const idleClasses = 'bg-slate-50 text-slate-600 border-slate-200/80 hover:bg-slate-100 hover:text-slate-900 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700/80 dark:hover:bg-slate-800';
-
-        return `
-          <button type="button" data-topic="${topic.id}" class="topic-pill-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${isActive ? activeClasses : idleClasses}">
-            <span>${escapeHtml(topic.label)}</span>
-            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}">${count}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderStatusButtons() {
-      document.querySelectorAll('.status-filter-btn').forEach(btn => {
-        const isActive = btn.dataset.status === state.statusFilter;
-        btn.className = `status-filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-          isActive
-            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
-            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-        }`;
-      });
-    }
-
-    function formatAuthors(authors) {
-      if (!authors || authors.length === 0) return 'Unknown Authors';
-      if (authors.length <= 4) return authors.join(', ');
-      return `${authors.slice(0, 4).join(', ')} et al. (${authors.length} 位作者)`;
-    }
-
-    function renderPaperList() {
-      const listEl = document.getElementById('paperList');
-      const emptyEl = document.getElementById('emptyState');
-      const filtered = getFilteredPapers();
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '';
-        if (!state.isLoading) emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-      const shown = filtered.slice(0, state.renderLimit);
-      listEl.innerHTML = shown.map(paper => {
-        const isStarred = state.starredIds.has(paper.id);
-        const isRead = state.readIds.has(paper.id);
-        const noteContent = state.notes[paper.id] || '';
-        const hasNote = noteContent.trim().length > 0;
-        const isAbstractExpanded = state.expandedAbstracts.has(paper.id);
-        const isNoteOpen = state.openNotes.has(paper.id);
-        const safeId = escapeHtml(paper.id);
-
-        const journalBadgeClass = paper.isTop
-          ? 'bg-violet-50 text-violet-700 border-violet-200/80 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800/70'
-          : 'bg-slate-100 text-slate-700 border-slate-200/70 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
-
-        const abstractHtml = paper.abstract
-          ? `<div class="mt-3 text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 ${isAbstractExpanded ? '' : 'line-clamp-3'}">${escapeHtml(paper.abstract)}</div>
-             <button type="button" data-action="toggle-abstract" data-id="${safeId}" class="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
-               <span>${isAbstractExpanded ? '收起摘要' : '展开完整摘要'}</span>
-               <i data-lucide="${isAbstractExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
-             </button>`
-          : `<p class="mt-3 text-xs text-slate-400 dark:text-slate-500 italic">暂无公开摘要，可点击标题前往 DOI 原文查看。</p>`;
-
-        const aiHtml = (paper.ai_summary || paper.ai_method || (paper.keywords_zh || []).length)
-          ? `<div class="mt-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/25 border border-indigo-100/70 dark:border-indigo-900/40 px-3 py-2.5">
-               ${paper.ai_summary ? `<p class="text-[11px] font-semibold text-indigo-500 dark:text-indigo-400">创新点</p>
-               <p class="mt-0.5 text-xs sm:text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">${escapeHtml(paper.ai_summary)}</p>` : ''}
-               ${paper.ai_method ? `<p class="mt-2 text-[11px] font-semibold text-slate-400 dark:text-slate-500">方法</p>
-               <p class="mt-0.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(paper.ai_method)}</p>` : ''}
-               ${(paper.keywords_zh || []).length ? `<p class="mt-2 text-[11px] text-slate-400 dark:text-slate-500">关键词 · ${escapeHtml((paper.keywords_zh || []).join(' / '))}</p>` : ''}
-             </div>`
-          : '';
-
-        const tagsHtml = paper.tags.length > 0
-          ? `<div class="mt-3 flex flex-wrap gap-1.5">
-               ${paper.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50/70 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/50">${escapeHtml(t.label)}</span>`).join('')}
-             </div>`
-          : '';
-
-        return `
-          <article class="group bg-white dark:bg-slate-900 rounded-2xl border ${isStarred ? 'border-amber-300/80 dark:border-amber-700/60' : 'border-slate-200/80 dark:border-slate-800'} p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-indigo-200 dark:hover:border-slate-700 transition-all duration-200 ${isRead ? 'opacity-80' : ''}">
-            <!-- 顶部元数据行 -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${journalBadgeClass}">
-                  ${paper.isTop ? '<i data-lucide="sparkles" class="w-3 h-3"></i>' : ''}
-                  <span>${escapeHtml(paper.journal)}</span>
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
-                  <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
-                  <span>${escapeHtml(paper.display_date || paper.date)}</span>
-                </span>
-                <span class="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400" title="被引用次数">
-                  <i data-lucide="quote" class="w-3.5 h-3.5 text-slate-400"></i>
-                  <span>${paper.citations} 引用</span>
-                </span>
-                ${paper.isOA ? `
-                  <a href="${escapeHtml(paper.oaUrl || paper.doi)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 hover:bg-emerald-100 transition-colors">
-                    <i data-lucide="unlock" class="w-3 h-3"></i>
-                    <span>Open Access</span>
-                  </a>
-                ` : ''}
-              </div>
-
-              ${isRead ? `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                  <i data-lucide="check" class="w-3 h-3"></i>
-                  <span>已读</span>
-                </span>
-              ` : ''}
-            </div>
-
-            <!-- 论文标题：AI 译好的中文标题在上，英文原标题在下 -->
-            <h2 class="text-base sm:text-[17px] font-bold leading-snug text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-              ${paper.doi
-                ? `<a href="${escapeHtml(paper.doi)}" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-2">${escapeHtml(paper.title_zh || paper.title)}</a>`
-                : escapeHtml(paper.title_zh || paper.title)
-              }
-            </h2>
-            ${paper.title_zh ? `<p class="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">${escapeHtml(paper.title)}</p>` : ''}
-
-            <!-- 作者列表 -->
-            <p class="mt-1.5 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
-              ${escapeHtml(formatAuthors(paper.authors))}
-            </p>
-
-            ${aiHtml}
-
-            <!-- 自动提取的细分领域标签 -->
-            ${tagsHtml}
-
-            <!-- 可展开摘要 -->
-            ${abstractHtml}
-
-            <!-- 底部科研操作栏 -->
-            <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <!-- 收藏待读 -->
-                <button type="button" data-action="toggle-star" data-id="${safeId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                  isStarred
-                    ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800'
-                    : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700/80 dark:hover:bg-slate-800'
-                }">
-                  <i data-lucide="star" class="w-3.5 h-3.5 ${isStarred ? 'fill-amber-400 text-amber-500' : ''}"></i>
-                  <span>${isStarred ? '已收藏' : '收藏待读'}</span>
-                </button>
-
-                <!-- 标记已读 -->
-                <button type="button" data-action="toggle-read" data-id="${safeId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                  isRead
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
-                    : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700/80 dark:hover:bg-slate-800'
-                }">
-                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                  <span>${isRead ? '已读' : '标记已读'}</span>
-                </button>
-
-                <!-- 一键引用 -->
-                <button type="button" data-action="open-citation" data-id="${safeId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700/80 dark:hover:bg-slate-800 transition-colors cursor-pointer">
-                  <i data-lucide="quote" class="w-3.5 h-3.5"></i>
-                  <span>引用</span>
-                </button>
-
-                <!-- 科研笔记 -->
-                <button type="button" data-action="toggle-note" data-id="${safeId}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
-                  isNoteOpen || hasNote
-                    ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800'
-                    : 'bg-white text-slate-600 border-slate-200/80 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700/80 dark:hover:bg-slate-800'
-                }">
-                  <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
-                  <span>笔记</span>
-                  ${hasNote ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>' : ''}
-                </button>
-              </div>
-
-              <!-- 原文链接 -->
-              ${paper.doi ? `
-                <a href="${escapeHtml(paper.doi)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
-                  <span>DOI 原文</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-              ` : ''}
-            </div>
-
-            <!-- 可展开个人科研笔记区 -->
-            ${isNoteOpen ? `
-              <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <i data-lucide="pen-line" class="w-3.5 h-3.5 text-indigo-500"></i>
-                    个人科研笔记（自动保存至浏览器本地）
-                  </span>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" data-action="insert-template" data-id="${safeId}" data-tpl="器件结构: ITO / PEDOT:PSS / TFB / QDs / ZnMgO / Al\n" class="px-2 py-0.5 rounded-md text-[11px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer">+ 器件结构</button>
-                    <button type="button" data-action="insert-template" data-id="${safeId}" data-tpl="核心指标: EQE = %, Lmax = cd/m², T95@1000nit = h\n" class="px-2 py-0.5 rounded-md text-[11px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer">+ EQE/寿命</button>
-                    <button type="button" data-action="insert-template" data-id="${safeId}" data-tpl="核心创新点: \n" class="px-2 py-0.5 rounded-md text-[11px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer">+ 创新点</button>
-                  </div>
-                </div>
-                <textarea
-                  data-note-input="${safeId}"
-                  rows="3"
-                  placeholder="记录这篇文献的器件结构、最高 EQE、亮度、T95 寿命或可借鉴的界面钝化思路..."
-                  class="w-full p-3 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-y"
-                >${escapeHtml(noteContent)}</textarea>
-                <div class="flex items-center justify-between text-[11px] text-slate-400">
-                  <span id="noteStatus-${safeId.replace(/[^a-zA-Z0-9_-]/g, '_')}">实时本地保存中</span>
-                  <span>支持在顶部搜索栏中直接检索笔记内容</span>
-                </div>
-              </div>
-            ` : ''}
-          </article>
-        `;
-      }).join('') + (filtered.length > shown.length
-        ? `<div class="pt-1 pb-2 text-center">
-             <button type="button" data-action="load-more" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer">
-               <i data-lucide="chevron-down" class="w-4 h-4"></i>
-               <span>再显示 60 篇（还有 ${filtered.length - shown.length} 篇）</span>
-             </button>
-           </div>`
-        : '');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    // ==================== 引用格式化生成器 ====================
-    function generateCitations(paper) {
-      const authors = paper.authors && paper.authors.length ? paper.authors : ['Unknown'];
-      const year = paper.year || (paper.date ? paper.date.slice(0, 4) : '2026');
-      const doiClean = (paper.doi || '').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
-
-      // 1. GB/T 7714 格式
-      const gbtAuthors = authors.length > 3
-        ? `${authors.slice(0, 3).join(', ')}, 等`
-        : authors.join(', ');
-      const gbt = `${gbtAuthors}. ${paper.title}[J]. ${paper.journal}, ${year}.${doiClean ? ` DOI: ${doiClean}.` : ''}`;
-
-      // 2. ACS / Nature 风格
-      const acsAuthors = authors.length > 5
-        ? `${authors.slice(0, 5).join('; ')}; et al.`
-        : authors.join('; ');
-      const acs = `${acsAuthors} ${paper.title}. ${paper.journal} ${year}.${doiClean ? ` https://doi.org/${doiClean}` : ''}`;
-
-      // 3. BibTeX 格式
-      const firstAuthorLast = (authors[0].split(/\s+/).pop() || 'author').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      const firstWord = (paper.title.split(/\s+/)[0] || 'qd').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      const citeKey = `${firstAuthorLast}${year}${firstWord}`;
-      const bibtex = `@article{${citeKey},
-  title     = {${paper.title}},
-  author    = {${authors.join(' and ')}},
-  journal   = {${paper.journal}},
-  year      = {${year}},${doiClean ? `\n  doi       = {${doiClean}},` : ''}${paper.doi ? `\n  url       = {${paper.doi}}` : ''}
-}`;
-
-      return { gbt, acs, bibtex };
-    }
-
-    function openCitationModal(paperId) {
-      const paper = state.papers.find(p => p.id === paperId);
-      if (!paper) return;
-      state.currentCitationPaper = paper;
-      const { gbt, acs, bibtex } = generateCitations(paper);
-
-      document.getElementById('citationModalTitle').textContent = paper.title;
-      document.getElementById('citeGbtText').textContent = gbt;
-      document.getElementById('citeAcsText').textContent = acs;
-      document.getElementById('citeBibtexText').textContent = bibtex;
-
-      document.getElementById('citationModal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    // ==================== 剪贴板复制（兼容 iFrame 与 HTTPS） ====================
-    function copyTextToClipboard(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.top = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.select();
-      let success = false;
-      try {
-        success = document.execCommand('copy');
-      } catch (err) {
-        success = false;
-      }
-      document.body.removeChild(textarea);
-
-      if (success) {
-        showToast('引用格式已复制到剪贴板');
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('引用格式已复制到剪贴板'))
-          .catch(() => showToast('复制失败，请手动选中文本复制', 'warning'));
+    const findingEl = document.getElementById('page-finding');
+    if (findingEl) {
+      if (total === 0) {
+        findingEl.textContent = '当前文献库为空，请检查 data/papers.json 或点击左下角导入本地数据。';
       } else {
-        showToast('复制失败，请手动选中文本复制', 'warning');
+        findingEl.innerHTML = `当前已核验收录 <strong>${total}</strong> 篇正式发表期刊论文（预印本 0 篇），其中 QLED 发光二极管 <strong>${qledCount}</strong> 篇、中科院一区 <strong>${tier1Count}</strong> 篇；近 90 天精选本期必读 <strong>${mustReads.length}</strong> 篇。`;
       }
     }
 
-    // ==================== 导出中心（Markdown & BibTeX） ====================
-    function openExportModal() {
-      const starredCount = state.papers.filter(p => state.starredIds.has(p.id)).length;
-      const filteredCount = getFilteredPapers().length;
-      const allCount = state.papers.length;
-
-      document.getElementById('exportCountStarred').textContent = `${starredCount} 篇`;
-      document.getElementById('exportCountFiltered').textContent = `${filteredCount} 篇`;
-      document.getElementById('exportCountAll').textContent = `${allCount} 篇`;
-
-      // 如果收藏为 0，默认帮用户选中「当前筛选结果」提升体验
-      const radios = document.querySelectorAll('input[name="exportScope"]');
-      radios.forEach(r => {
-        if (starredCount === 0 && r.value === 'filtered') r.checked = true;
-        if (starredCount > 0 && r.value === 'starred') r.checked = true;
-      });
-
-      document.getElementById('exportModal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
+    const stampEl = document.getElementById('freshness-stamp');
+    if (stampEl && state.meta && state.meta.generated_at) {
+      stampEl.textContent = `更新于 ${formatDateTime(state.meta.generated_at)}`;
     }
 
-    function getPapersForExport() {
-      const scope = document.querySelector('input[name="exportScope"]:checked')?.value || 'filtered';
-      if (scope === 'starred') return state.papers.filter(p => state.starredIds.has(p.id));
-      if (scope === 'filtered') return getFilteredPapers();
-      return state.papers;
-    }
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+    setText('kpi-total', total);
+    setText('kpi-preprint-note', '0 预印本');
+    setText('kpi-qled', qledCount);
+    setText('kpi-qled-share', `占 ${qledShare}%`);
+    setText('kpi-tier1', tier1Count);
+    setText('kpi-tier1-share', `占 ${tier1Share}%`);
+    setText('kpi-read', readCount);
+    setText('kpi-read-total', `/ ${total} 已读`);
+    setText('kpi-read-pct', `${readPct}%`);
 
-    function triggerFileDownload(filename, content, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
+    const bar = document.getElementById('kpi-progress-bar');
+    if (bar) bar.style.width = `${readPct}%`;
+  }
 
-    function exportAsMarkdown() {
-      const papers = getPapersForExport();
-      if (papers.length === 0) {
-        showToast('当前选择的导出范围为空，请先收藏文献或切换导出范围', 'warning');
-        return;
+  // ==================== 渲染：本期必读 + 12周发表节奏 SVG + Top 5 期刊 ====================
+  function renderOverview() {
+    const section = document.getElementById('overview-section');
+    const toggleBtn = document.getElementById('toggle-overview-btn');
+    if (section) section.classList.toggle('hidden', state.overviewCollapsed);
+    if (toggleBtn) {
+      toggleBtn.textContent = state.overviewCollapsed ? '展开概览' : '收起概览';
+      toggleBtn.setAttribute('aria-expanded', String(!state.overviewCollapsed));
+    }
+    if (state.overviewCollapsed) return;
+
+    // 1. 本期必读
+    const { items, cfg } = selectMustRead();
+    const ruleEl = document.getElementById('must-read-rule');
+    if (ruleEl) {
+      ruleEl.textContent = `近 ${cfg.windowDays} 天 · IF ≥ ${cfg.topMinIf}（或 IF ≥ ${cfg.fallbackMinIf} 且高创新）· 优先 QLED`;
+    }
+    const listEl = document.getElementById('must-read-list');
+    if (listEl) {
+      if (!items.length) {
+        listEl.innerHTML = '<li class="panel-meta" style="padding:12px 0">近 90 天暂无满足顶刊门槛的新论文。</li>';
+      } else {
+        listEl.innerHTML = items.map((p, i) => {
+          const displayTitle = p.titleZh || p.title;
+          const isPlaceholderSummary = !p.innovationZh || /数据库未收录摘要/.test(p.innovationZh);
+          const summary = isPlaceholderSummary ? p.title : p.innovationZh;
+          const link = p.doiUrl || '#';
+          const tierStr = p.journalTier ? `中科院${['', '一', '二', '三', '四'][p.journalTier] || p.journalTier}区` : '';
+          return `
+            <li class="must-read-item">
+              <span class="mr-rank num">${i + 1}</span>
+              <div class="mr-body">
+                <a class="mr-title line-clamp-1" href="${escapeHtml(link)}" target="_blank" rel="noopener" title="${escapeHtml(displayTitle)}">${escapeHtml(displayTitle)}</a>
+                <p class="mr-why line-clamp-2">${escapeHtml(summary)}</p>
+              </div>
+              <div class="mr-metric">
+                <div class="mr-if num"><span class="mr-if-label">IF</span>${p.journalIf !== null ? p.journalIf.toFixed(1) : '—'}</div>
+                <div class="mr-journal" title="${escapeHtml(p.venue)}">${escapeHtml(p.venue)}</div>
+                <div class="mr-cap num">${escapeHtml(tierStr)}${tierStr ? ' · ' : ''}${escapeHtml(p.sortDate.slice(5))}</div>
+              </div>
+            </li>
+          `;
+        }).join('');
       }
-      const includeNotes = document.getElementById('exportIncludeNotes').checked;
-      const dateStamp = new Date().toISOString().slice(0, 10);
-
-      let md = `# QD Paper Watch 文献追踪导出\n\n`;
-      md += `- **导出日期**：${dateStamp}\n`;
-      md += `- **文献数量**：${papers.length} 篇\n\n---\n\n`;
-
-      papers.forEach((p, idx) => {
-        const note = (state.notes[p.id] || '').trim();
-        const tagsStr = p.tags.map(t => `\`${t.label}\``).join(' ');
-        md += `## ${idx + 1}. ${p.title}\n\n`;
-        md += `- **期刊**：${p.journal} | **发表日期**：${p.date} | **引用**：${p.citations}\n`;
-        md += `- **作者**：${p.authors.join(', ')}\n`;
-        if (p.doi) md += `- **DOI**：${p.doi}\n`;
-        if (tagsStr) md += `- **标签**：${tagsStr}\n`;
-        if (p.abstract) md += `\n> **摘要**：${p.abstract}\n`;
-        if (includeNotes && note) {
-          md += `\n### 个人科研笔记\n${note}\n`;
-        }
-        md += `\n---\n\n`;
-      });
-
-      triggerFileDownload(`qd-papers-${dateStamp}.md`, md, 'text/markdown;charset=utf-8');
-      document.getElementById('exportModal').classList.add('hidden');
-      showToast(`已导出 ${papers.length} 篇文献至 Markdown 文件`);
     }
 
-    function exportAsBibtex() {
-      const papers = getPapersForExport();
-      if (papers.length === 0) {
-        showToast('当前选择的导出范围为空，请先收藏文献或切换导出范围', 'warning');
-        return;
-      }
-      const dateStamp = new Date().toISOString().slice(0, 10);
-      const bibContent = papers.map(p => generateCitations(p).bibtex).join('\n\n');
-      triggerFileDownload(`qd-papers-${dateStamp}.bib`, bibContent, 'application/x-bibtex;charset=utf-8');
-      document.getElementById('exportModal').classList.add('hidden');
-      showToast(`已导出 ${papers.length} 篇文献至 BibTeX 文件`);
-    }
+    // 2. 近 12 周发表节奏柱状图（原生 SVG）
+    renderCadenceChart();
 
-    // ==================== Toast 轻提示 ====================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const iconName = type === 'warning' ? 'alert-circle' : 'check-circle-2';
-      const accentClass = type === 'warning'
-        ? 'border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200'
-        : 'border-emerald-300 dark:border-emerald-700 text-slate-800 dark:text-slate-100';
-      const iconColor = type === 'warning' ? 'text-amber-500' : 'text-emerald-500';
+    // 3. Top 5 高频收录期刊
+    renderTopJournals();
+  }
 
-      toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border ${accentClass} shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0`;
-      toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i><span>${escapeHtml(message)}</span>`;
+  function renderCadenceChart() {
+    const container = document.getElementById('cadence-chart');
+    if (!container) return;
 
-      container.appendChild(toast);
-      if (window.lucide) lucide.createIcons();
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 2600);
-    }
-
-    // ==================== 事件监听绑定 ====================
-    function bindEvents() {
-      // 主题切换
-      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-
-      // 同步/导入面板折叠
-      const syncPanel = document.getElementById('syncPanel');
-      document.getElementById('toggleSyncPanelBtn').addEventListener('click', () => {
-        syncPanel.classList.toggle('hidden');
-      });
-      document.getElementById('closeSyncPanelBtn').addEventListener('click', () => {
-        syncPanel.classList.add('hidden');
-      });
-
-      // 数据重载
-      document.getElementById('reloadDataBtn').addEventListener('click', () => loadSiteData());
-
-      // 本地 JSON 上传
-      document.getElementById('localJsonFileInput').addEventListener('change', handleLocalFileUpload);
-
-      // 本地实时过滤搜索
-      const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-        renderAll();
-      });
-      clearSearchBtn.addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        renderAll();
-      });
-
-      // 状态筛选按钮
-      document.querySelectorAll('.status-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.statusFilter = btn.dataset.status;
-          renderAll();
-        });
-      });
-
-      // 排序选择
-      document.getElementById('sortSelect').addEventListener('change', (e) => {
-        state.sortBy = e.target.value;
-        renderAll();
-      });
-
-      // 主题胶囊事件委托
-      document.getElementById('topicPillsContainer').addEventListener('click', (e) => {
-        const btn = e.target.closest('.topic-pill-btn');
-        if (!btn) return;
-        state.activeTopic = btn.dataset.topic;
-        renderAll();
-      });
-
-      // 重置所有筛选
-      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        state.searchQuery = '';
-        state.activeTopic = 'all';
-        state.statusFilter = 'all';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        renderAll();
-      });
-
-      // 文献卡片内部操作事件委托
-      const paperList = document.getElementById('paperList');
-      paperList.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action]');
-        if (!btn) return;
-        const action = btn.dataset.action;
-        const id = btn.dataset.id;
-
-        if (action === 'load-more') {
-          state.renderLimit += 60;
-          renderPaperList();
-          if (window.lucide) lucide.createIcons();
-          return;
-        }
-
-        if (action === 'toggle-star') {
-          if (state.starredIds.has(id)) {
-            state.starredIds.delete(id);
-          } else {
-            state.starredIds.add(id);
-            showToast('已加入收藏待读');
-          }
-          saveToStorage(CONFIG.STORAGE_KEYS.STARRED, Array.from(state.starredIds));
-          renderAll();
-        } else if (action === 'toggle-read') {
-          if (state.readIds.has(id)) {
-            state.readIds.delete(id);
-          } else {
-            state.readIds.add(id);
-          }
-          saveToStorage(CONFIG.STORAGE_KEYS.READ, Array.from(state.readIds));
-          renderAll();
-        } else if (action === 'toggle-abstract') {
-          if (state.expandedAbstracts.has(id)) {
-            state.expandedAbstracts.delete(id);
-          } else {
-            state.expandedAbstracts.add(id);
-          }
-          renderPaperList();
-          if (window.lucide) lucide.createIcons();
-        } else if (action === 'toggle-note') {
-          if (state.openNotes.has(id)) {
-            state.openNotes.delete(id);
-          } else {
-            state.openNotes.add(id);
-          }
-          renderPaperList();
-          if (window.lucide) lucide.createIcons();
-        } else if (action === 'open-citation') {
-          openCitationModal(id);
-        } else if (action === 'insert-template') {
-          const tpl = btn.dataset.tpl || '';
-          const current = state.notes[id] || '';
-          state.notes[id] = current ? `${current.trimEnd()}\n${tpl}` : tpl;
-          saveToStorage(CONFIG.STORAGE_KEYS.NOTES, state.notes);
-          renderPaperList();
-          if (window.lucide) lucide.createIcons();
-        }
-      });
-
-      // 个人笔记输入实时自动保存
-      paperList.addEventListener('input', (e) => {
-        const textarea = e.target.closest('textarea[data-note-input]');
-        if (!textarea) return;
-        const id = textarea.dataset.noteInput;
-        state.notes[id] = textarea.value;
-        saveToStorage(CONFIG.STORAGE_KEYS.NOTES, state.notes);
-        const statusEl = document.getElementById(`noteStatus-${id.replace(/[^a-zA-Z0-9_-]/g, '_')}`);
-        if (statusEl) {
-          const timeStr = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          statusEl.textContent = `已自动保存 (${timeStr})`;
-        }
-      });
-
-      // 引用模态框事件
-      const citationModal = document.getElementById('citationModal');
-      document.getElementById('closeCitationModalBtn').addEventListener('click', () => citationModal.classList.add('hidden'));
-      citationModal.addEventListener('click', (e) => {
-        if (e.target === citationModal) citationModal.classList.add('hidden');
-      });
-      document.querySelectorAll('.copy-cite-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetEl = document.getElementById(btn.dataset.copyTarget);
-          if (targetEl) copyTextToClipboard(targetEl.textContent);
-        });
-      });
-
-      // 导出中心模态框事件
-      const exportModal = document.getElementById('exportModal');
-      document.getElementById('openExportBtn').addEventListener('click', openExportModal);
-      document.getElementById('closeExportModalBtn').addEventListener('click', () => exportModal.classList.add('hidden'));
-      exportModal.addEventListener('click', (e) => {
-        if (e.target === exportModal) exportModal.classList.add('hidden');
-      });
-      document.getElementById('downloadMarkdownBtn').addEventListener('click', exportAsMarkdown);
-      document.getElementById('downloadBibtexBtn').addEventListener('click', exportAsBibtex);
-
-      // ESC 快捷键关闭模态框
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          citationModal.classList.add('hidden');
-          exportModal.classList.add('hidden');
-        }
-      });
-    }
-
-    // ==================== 应用启动入口 ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-
-      // 从 localStorage 恢复用户的收藏、已读和笔记状态
-      state.starredIds = new Set(loadFromStorage(CONFIG.STORAGE_KEYS.STARRED, []));
-      state.readIds = new Set(loadFromStorage(CONFIG.STORAGE_KEYS.READ, []));
-      state.notes = loadFromStorage(CONFIG.STORAGE_KEYS.NOTES, {});
-
-      bindEvents();
-      if (window.lucide) lucide.createIcons();
-
-      // 启动数据读取
-      loadSiteData();
+    const weeks = 12;
+    const refMs = getReferenceMs();
+    const dayMs = 86400000;
+    const weekMs = 7 * dayMs;
+    const buckets = Array.from({ length: weeks }, (_, idx) => {
+      const endMs = refMs - (weeks - 1 - idx) * weekMs;
+      const startMs = endMs - weekMs;
+      const d = new Date(endMs);
+      const label = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+      return { startMs, endMs, label, qled: 0, other: 0 };
     });
+
+    for (const p of state.papers) {
+      if (!p.sortMs) continue;
+      for (const b of buckets) {
+        if (p.sortMs > b.startMs && p.sortMs <= b.endMs) {
+          if (p.isQled) b.qled += 1;
+          else b.other += 1;
+          break;
+        }
+      }
+    }
+
+    const maxVal = Math.max(4, ...buckets.map((b) => b.qled + b.other));
+    const yTop = Math.ceil(maxVal / 5) * 5;
+    const W = 320;
+    const H = 130;
+    const padL = 26;
+    const padR = 6;
+    const padT = 10;
+    const padB = 24;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const step = plotW / weeks;
+    const barW = Math.max(10, Math.floor(step * 0.58));
+
+    const yTicks = [0, Math.round(yTop / 2), yTop];
+    const gridLines = yTicks.map((val) => {
+      const y = padT + plotH - (val / yTop) * plotH;
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--chart-grid)" stroke-width="1"/>
+        <text x="${padL - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--faint)" font-size="11" font-family="var(--font)">${val}</text>
+      `;
+    }).join('');
+
+    const bars = buckets.map((b, i) => {
+      const total = b.qled + b.other;
+      const cx = padL + i * step + (step - barW) / 2;
+      const otherH = (b.other / yTop) * plotH;
+      const qledH = (b.qled / yTop) * plotH;
+      const totalH = otherH + qledH;
+      const yQled = padT + plotH - qledH;
+      const yOther = padT + plotH - totalH;
+      const tip = `截至 ${b.label}（7天）：共 ${total} 篇（QLED ${b.qled} 篇，其他 QD ${b.other} 篇）`;
+      const showTick = i === 0 || i === 5 || i === weeks - 1;
+      return `
+        <g>
+          <title>${escapeHtml(tip)}</title>
+          ${b.other > 0 ? `<rect x="${cx.toFixed(1)}" y="${yOther.toFixed(1)}" width="${barW}" height="${Math.max(1, otherH).toFixed(1)}" rx="1.5" fill="var(--chart-muted)"/>` : ''}
+          ${b.qled > 0 ? `<rect x="${cx.toFixed(1)}" y="${yQled.toFixed(1)}" width="${barW}" height="${Math.max(1, qledH).toFixed(1)}" rx="1.5" fill="var(--chart-main)"/>` : ''}
+          ${showTick ? `<text x="${(cx + barW / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="var(--faint)" font-size="11" font-family="var(--font)">${b.label}</text>` : ''}
+        </g>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" height="130" preserveAspectRatio="xMidYMid meet">
+        ${gridLines}
+        ${bars}
+      </svg>
+    `;
+  }
+
+  function renderTopJournals() {
+    const container = document.getElementById('top-journals-list');
+    if (!container) return;
+
+    const counts = new Map();
+    for (const p of state.papers) {
+      if (!p.venue) continue;
+      counts.set(p.venue, (counts.get(p.venue) || 0) + 1);
+    }
+    const top5 = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 5);
+
+    if (!top5.length) {
+      container.innerHTML = '<div class="panel-meta">暂无期刊统计</div>';
+      return;
+    }
+
+    const maxC = top5[0][1] || 1;
+    container.innerHTML = top5.map(([venue, count]) => {
+      const pct = Math.max(8, Math.round((count / maxC) * 100));
+      return `
+        <button type="button" class="venue-bar-row" data-venue-filter="${escapeHtml(venue)}" title="筛选期刊：${escapeHtml(venue)}">
+          <div style="min-width:0">
+            <div class="venue-bar-name">${escapeHtml(venue)}</div>
+            <div class="venue-bar-track"><div class="venue-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          <span class="venue-bar-count num">${count}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  // ==================== 渲染：工艺标签条 ====================
+  function renderTopicRow() {
+    const row = document.getElementById('topic-row');
+    if (!row) return;
+    const baseScope = state.papers.filter((p) => matchesBaseFilters(p, { topic: true }));
+    row.innerHTML = TOPIC_FILTERS.map((tf) => {
+      const count = tf.id === 'all' ? baseScope.length : baseScope.filter((p) => p.topics.has(tf.id)).length;
+      return `
+        <button type="button" class="topic-chip" data-topic="${tf.id}" aria-pressed="${state.topic === tf.id}">
+          <span>${escapeHtml(tf.label)}</span>
+          <span class="topic-chip-count num">${count}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  // ==================== 渲染：状态条与已激活筛选条件 ====================
+  function renderStatusBar(filtered) {
+    const summaryEl = document.getElementById('list-summary');
+    const activeEl = document.getElementById('active-filters');
+    const showing = Math.min(filtered.length, state.visibleLimit);
+
+    if (summaryEl) {
+      summaryEl.textContent = filtered.length === state.papers.length
+        ? `共 ${filtered.length} 篇已正式见刊论文（当前显示前 ${showing} 篇）`
+        : `筛选命中 ${filtered.length} / ${state.papers.length} 篇（显示前 ${showing} 篇）`;
+    }
+
+    if (!activeEl) return;
+    const chips = [];
+    if (state.view !== 'all') {
+      const map = { starred: '收藏待读', unread: '未读队列', read: '已读归档', noted: '含个人笔记' };
+      chips.push(`视图：${map[state.view] || state.view}`);
+    }
+    if (state.direction !== 'all') {
+      chips.push(`方向：${state.directionMap.get(state.direction) || state.direction}`);
+    }
+    if (state.topic !== 'all') {
+      const tf = TOPIC_FILTERS.find((t) => t.id === state.topic);
+      chips.push(`工艺：${tf ? tf.label : state.topic}`);
+    }
+    if (state.tier1Only) chips.push('中科院一区');
+    if (state.highIfOnly) chips.push('IF ≥ 10');
+    if (state.highNoveltyOnly) chips.push('高创新 4–5 分');
+    if (state.oaOnly) chips.push('Open Access');
+    if (state.search.trim()) chips.push(`检索：“${state.search.trim()}”`);
+
+    if (!chips.length) {
+      activeEl.innerHTML = '';
+      return;
+    }
+    activeEl.innerHTML = chips.map((c) => `<span class="active-tag">${escapeHtml(c)}</span>`).join('')
+      + '<button type="button" id="reset-filters-btn" class="reset-link">清空筛选</button>';
+  }
+
+  // ==================== 渲染：单张论文卡片 ====================
+  function renderPaperCard(p) {
+    const isStarred = state.starred.has(p.id);
+    const isRead = state.read.has(p.id);
+    const noteText = state.notes[p.id] || '';
+    const hasNote = Boolean(noteText.trim());
+    const isNoteOpen = state.openNotes.has(p.id);
+    const hasAi = Boolean(p.innovationZh || p.methodZh || p.keywordsZh.length);
+    const isAbstractOpen = state.openAbstracts.has(p.id);
+
+    const tierLabel = p.journalTier === 1 ? '中科院一区'
+      : (p.journalTier === 2 ? '中科院二区'
+        : (p.journalTier === 3 ? '中科院三区'
+          : (p.journalTier === 4 ? '中科院四区' : '')));
+    const tierClass = p.journalTier === 1 ? 'tier1' : (p.journalTier === 2 ? 'tier2' : '');
+
+    const authorStr = p.authors.length
+      ? (p.authors.length > 6 ? `${p.authors.slice(0, 6).join(', ')} et al.` : p.authors.join(', '))
+      : '作者信息见原文';
+
+    const titleHref = p.doiUrl || '#';
+    const primaryTitle = p.titleZh || p.title;
+    const secondaryTitle = p.titleZh ? p.title : '';
+
+    const dirBadges = p.directions.map((id) => {
+      const lbl = state.directionMap.get(id) || id;
+      return `<span class="dir-badge${id === 'qled' ? ' qled' : ''}">${escapeHtml(lbl)}</span>`;
+    }).join('');
+
+    const kwHtml = p.keywordsZh.length
+      ? `<div class="kw-row">${p.keywordsZh.slice(0, 6).map((kw) => `<button type="button" class="kw-tag" data-kw="${escapeHtml(kw)}" title="点击检索：${escapeHtml(kw)}">${escapeHtml(kw)}</button>`).join('')}</div>`
+      : '';
+
+    const aiBoxHtml = hasAi ? `
+      <div class="ai-box">
+        ${p.innovationZh ? `<div class="ai-row"><span class="ai-label">创新</span><span class="ai-text">${escapeHtml(p.innovationZh)}</span></div>` : ''}
+        ${p.methodZh ? `<div class="ai-row"><span class="ai-label muted">方法</span><span class="ai-text secondary">${escapeHtml(p.methodZh)}</span></div>` : ''}
+        ${kwHtml}
+      </div>
+    ` : '';
+
+    const abstractHtml = p.abstract ? (
+      isAbstractOpen
+        ? `<div class="abstract-block">${escapeHtml(p.abstract)}</div>`
+        : (!hasAi ? `<div class="abstract-block line-clamp-3">${escapeHtml(p.abstract)}</div>` : '')
+    ) : '';
+
+    const noteDrawerHtml = isNoteOpen ? `
+      <div class="note-box">
+        <div class="note-head">
+          <span class="note-title">个人科研笔记（自动保存至浏览器本地）</span>
+          <div class="note-tpls">
+            ${NOTE_TEMPLATES.map((tpl, idx) => `<button type="button" class="note-tpl-btn" data-action="insert-tpl" data-id="${escapeHtml(p.id)}" data-tpl="${idx}">+ ${escapeHtml(tpl.label)}</button>`).join('')}
+          </div>
+        </div>
+        <textarea class="note-textarea" data-note-id="${escapeHtml(p.id)}" placeholder="记录器件结构、EQE/T95 性能、可借鉴的配体或工艺细节…">${escapeHtml(noteText)}</textarea>
+        <div class="note-foot">
+          <span>本地存储键：qd_watch_notes</span>
+          <span>支持在顶部搜索框直接检索笔记内容</span>
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <article class="paper-card${isStarred ? ' is-starred' : ''}${isRead ? ' is-read' : ''}" data-paper-id="${escapeHtml(p.id)}">
+        <div class="paper-meta-top">
+          <div class="meta-left">
+            <button type="button" class="pill journal" style="border:0;cursor:pointer" data-venue-filter="${escapeHtml(p.venue)}" title="点击筛选该期刊：${escapeHtml(p.venue)}">${escapeHtml(p.venue)}</button>
+            ${tierLabel ? `<span class="pill ${tierClass}">${tierLabel}</span>` : ''}
+            ${p.journalIf !== null ? `<span class="pill if-badge num">IF ${p.journalIf.toFixed(1)}</span>` : ''}
+            ${p.noveltyScore !== null && p.noveltyScore >= 4 ? `<span class="pill novelty num" title="${escapeHtml(p.noveltyReason || 'AI 评估高创新')}">创新 ${p.noveltyScore}/5</span>` : ''}
+            ${p.isOa ? '<span class="pill oa">OA</span>' : ''}
+            ${p.dateSuspect ? `<span class="pill early" title="期刊已在线正式发表，排期卷号为 ${escapeHtml(p.pubDate)}，列表按上线收录日期排序">提前上线·已见刊</span>` : ''}
+          </div>
+          <div class="meta-right num">
+            <span>${escapeHtml(p.sortDate)}</span>
+            ${p.citedBy > 0 ? `<span class="meta-sep">·</span><span>被引 ${p.citedBy}</span>` : ''}
+          </div>
+        </div>
+
+        <h3 class="paper-title">
+          <a href="${escapeHtml(titleHref)}" target="_blank" rel="noopener">${escapeHtml(primaryTitle)}</a>
+        </h3>
+        ${secondaryTitle ? `<div class="paper-title-en">${escapeHtml(secondaryTitle)}</div>` : ''}
+        <div class="paper-authors">${escapeHtml(authorStr)}</div>
+
+        ${aiBoxHtml}
+        ${dirBadges ? `<div class="tag-line">${dirBadges}</div>` : ''}
+        ${abstractHtml}
+
+        <div class="card-actions">
+          <div class="action-group">
+            <button type="button" class="act-btn${isStarred ? ' active-star' : ''}" data-action="star" data-id="${escapeHtml(p.id)}" aria-pressed="${isStarred}">
+              ${isStarred ? ICONS.starFill : ICONS.star}<span>${isStarred ? '已收藏' : '收藏'}</span>
+            </button>
+            <button type="button" class="act-btn${isRead ? ' active-read' : ''}" data-action="read" data-id="${escapeHtml(p.id)}" aria-pressed="${isRead}">
+              ${ICONS.checkCircle}<span>${isRead ? '已读' : '标记已读'}</span>
+            </button>
+            ${p.abstract ? `
+              <button type="button" class="act-btn" data-action="abstract" data-id="${escapeHtml(p.id)}" aria-expanded="${isAbstractOpen}">
+                ${ICONS.chevronDown}<span>${isAbstractOpen ? '收起摘要' : '英文摘要'}</span>
+              </button>
+            ` : ''}
+            <button type="button" class="act-btn${hasNote ? ' active-note' : ''}" data-action="note" data-id="${escapeHtml(p.id)}" aria-expanded="${isNoteOpen}">
+              ${ICONS.note}<span>${hasNote ? '已有笔记' : '笔记'}</span>
+            </button>
+            <button type="button" class="act-btn" data-action="cite" data-id="${escapeHtml(p.id)}">
+              ${ICONS.quote}<span>引用</span>
+            </button>
+          </div>
+          <div class="link-group">
+            ${p.pdfUrl ? `<a class="ext-link" href="${escapeHtml(p.pdfUrl)}" target="_blank" rel="noopener">${ICONS.fileText}<span>PDF 全文</span></a>` : ''}
+            ${p.doiUrl ? `<a class="ext-link" href="${escapeHtml(p.doiUrl)}" target="_blank" rel="noopener">${ICONS.external}<span>DOI 原文</span></a>` : ''}
+          </div>
+        </div>
+
+        ${noteDrawerHtml}
+      </article>
+    `;
+  }
+
+  function renderPaperList() {
+    const skeleton = document.getElementById('loading-skeleton');
+    const listEl = document.getElementById('paper-list');
+    const emptyEl = document.getElementById('empty-state');
+    const moreWrap = document.getElementById('load-more-wrap');
+    const moreBtn = document.getElementById('load-more-btn');
+
+    if (skeleton) skeleton.classList.add('hidden');
+
+    const filtered = computeFilteredPapers();
+    renderStatusBar(filtered);
+
+    if (!filtered.length) {
+      if (listEl) {
+        listEl.innerHTML = '';
+        listEl.classList.add('hidden');
+      }
+      if (moreWrap) moreWrap.classList.add('hidden');
+      if (emptyEl) emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    if (emptyEl) emptyEl.classList.add('hidden');
+    if (listEl) {
+      listEl.classList.remove('hidden');
+      const slice = filtered.slice(0, state.visibleLimit);
+      listEl.innerHTML = slice.map(renderPaperCard).join('');
+    }
+
+    if (moreWrap && moreBtn) {
+      const remaining = filtered.length - state.visibleLimit;
+      if (remaining > 0) {
+        moreWrap.classList.remove('hidden');
+        moreBtn.textContent = `加载更多（剩余 ${remaining} 篇）`;
+      } else {
+        moreWrap.classList.add('hidden');
+      }
+    }
+  }
+
+  function renderAll() {
+    renderSidebar();
+    renderHeaderAndKpi();
+    renderOverview();
+    renderTopicRow();
+    renderPaperList();
+  }
+
+  // ==================== 引用格式生成 ====================
+  function buildCitations(p) {
+    const year = (p.pubDate || p.sortDate || '').slice(0, 4) || '2026';
+    const cleanAuthors = p.authors.filter((a) => !/^et\s+al\.?$/i.test(a));
+    const gbtAuthors = cleanAuthors.length > 3
+      ? `${cleanAuthors.slice(0, 3).join(', ')}, et al.`
+      : (cleanAuthors.join(', ') || 'Anonymous');
+    const acsAuthors = cleanAuthors.length > 5
+      ? `${cleanAuthors.slice(0, 5).join('; ')}; et al.`
+      : (cleanAuthors.join('; ') || 'Anonymous');
+    const bibAuthors = cleanAuthors.join(' and ') || 'Anonymous';
+
+    const gbt = `${gbtAuthors}. ${p.title}[J]. ${p.venue}, ${year}.${p.doi ? ` DOI: ${p.doi}.` : ''}`;
+    const acs = `${acsAuthors}. ${p.title}. ${p.venue} ${year}.${p.doi ? ` https://doi.org/${p.doi}` : ''}`;
+
+    const firstWord = (cleanAuthors[0] || 'paper').split(/\s+/).pop().replace(/[^a-zA-Z0-9]/g, '') || 'qd';
+    const titleSlug = p.title.split(/\s+/)[0].replace(/[^a-zA-Z0-9]/g, '') || 'work';
+    const key = `${firstWord}${year}${titleSlug}`.toLowerCase();
+
+    const bib = [
+      `@article{${key},`,
+      `  title = {${p.title}},`,
+      `  author = {${bibAuthors}},`,
+      `  journal = {${p.venue}},`,
+      `  year = {${year}},`,
+      p.doi ? `  doi = {${p.doi}},` : null,
+      p.doiUrl ? `  url = {${p.doiUrl}}` : null,
+      `}`,
+    ].filter(Boolean).join('\n');
+
+    return { gbt, acs, bib };
+  }
+
+  function openCiteModal(paperId) {
+    const p = state.papers.find((x) => x.id === paperId);
+    if (!p) return;
+    const { gbt, acs, bib } = buildCitations(p);
+    document.getElementById('cite-modal-sub').textContent = `${p.venue} · ${p.sortDate}`;
+    document.getElementById('cite-gbt').textContent = gbt;
+    document.getElementById('cite-acs').textContent = acs;
+    document.getElementById('cite-bib').textContent = bib;
+    openModal('cite-modal');
+  }
+
+  // ==================== 导出文献 ====================
+  function openExportModal() {
+    const starredCount = state.papers.filter((p) => state.starred.has(p.id)).length;
+    document.getElementById('export-count-starred').textContent = `${starredCount} 篇`;
+    document.getElementById('export-count-filtered').textContent = `${state.filteredCache.length} 篇`;
+    document.getElementById('export-count-all').textContent = `${state.papers.length} 篇`;
+    openModal('export-modal');
+  }
+
+  function getExportTargetPapers() {
+    const checked = document.querySelector('input[name="export-scope"]:checked');
+    const scope = checked ? checked.value : 'filtered';
+    if (scope === 'starred') return state.papers.filter((p) => state.starred.has(p.id));
+    if (scope === 'all') return state.papers;
+    return state.filteredCache;
+  }
+
+  function doExport(format) {
+    const list = getExportTargetPapers();
+    if (!list.length) {
+      showToast('当前导出范围内没有论文', true);
+      return;
+    }
+    const includeNotes = document.getElementById('export-include-notes').checked;
+    const stamp = todayIso();
+
+    if (format === 'bib') {
+      const content = list.map((p) => buildCitations(p).bib).join('\n\n') + '\n';
+      downloadFile(`qd-papers-${stamp}.bib`, content, 'application/x-bibtex;charset=utf-8');
+      showToast(`已导出 ${list.length} 篇 BibTeX`);
+      closeModal('export-modal');
+      return;
+    }
+
+    if (format === 'csv') {
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['见刊日期', '期刊', '中科院分区', '影响因子', 'AI创新分', '中文标题', '英文标题', '作者', 'DOI', '方向', 'AI创新点', '个人笔记'];
+      const rows = list.map((p) => [
+        p.sortDate,
+        p.venue,
+        p.journalTier ? `${p.journalTier}区` : '',
+        p.journalIf !== null ? p.journalIf.toFixed(1) : '',
+        p.noveltyScore !== null ? p.noveltyScore : '',
+        p.titleZh,
+        p.title,
+        p.authors.join('; '),
+        p.doi,
+        p.directions.map((d) => state.directionMap.get(d) || d).join('; '),
+        includeNotes ? p.innovationZh : '',
+        includeNotes ? (state.notes[p.id] || '') : '',
+      ].map(esc).join(','));
+      const csv = '\uFEFF' + [header.map(esc).join(','), ...rows].join('\n');
+      downloadFile(`qd-papers-${stamp}.csv`, csv, 'text/csv;charset=utf-8');
+      showToast(`已导出 ${list.length} 篇 CSV 表格`);
+      closeModal('export-modal');
+      return;
+    }
+
+    // Markdown
+    const lines = [
+      `# QD Paper Watch 文献清单（${stamp}）`,
+      '',
+      `> 共导出 **${list.length}** 篇已正式见刊论文（同行评审期刊）。`,
+      '',
+    ];
+    list.forEach((p, idx) => {
+      const metaBits = [
+        p.venue,
+        p.journalTier ? `中科院${p.journalTier}区` : null,
+        p.journalIf !== null ? `IF ${p.journalIf.toFixed(1)}` : null,
+        p.sortDate,
+      ].filter(Boolean).join(' · ');
+      lines.push(`## ${idx + 1}. ${p.titleZh || p.title}`);
+      if (p.titleZh) lines.push(`- **英文标题**：${p.title}`);
+      lines.push(`- **期刊与日期**：${metaBits}`);
+      lines.push(`- **作者**：${p.authors.join(', ') || '见原文'}`);
+      if (p.doiUrl) lines.push(`- **DOI**：${p.doiUrl}`);
+      if (includeNotes && p.innovationZh) lines.push(`- **AI 创新提炼**：${p.innovationZh}`);
+      if (includeNotes && p.methodZh) lines.push(`- **研究方法**：${p.methodZh}`);
+      if (includeNotes && state.notes[p.id] && state.notes[p.id].trim()) {
+        lines.push(`- **个人科研笔记**：\n\n  ${state.notes[p.id].trim().replace(/\n/g, '\n  ')}`);
+      }
+      lines.push('');
+    });
+    downloadFile(`qd-papers-${stamp}.md`, lines.join('\n'), 'text/markdown;charset=utf-8');
+    showToast(`已导出 ${list.length} 篇 Markdown`);
+    closeModal('export-modal');
+  }
+
+  // ==================== 数据源与个人备份模态框 ====================
+  function openSourceModal() {
+    const wrap = document.getElementById('source-stats-wrap');
+    const stats = (state.meta && Array.isArray(state.meta.source_stats)) ? state.meta.source_stats : [];
+    const pubCount = state.papers.length;
+    const updated = state.meta && state.meta.generated_at ? formatDateTime(state.meta.generated_at) : '未知';
+
+    if (wrap) {
+      const rows = stats.map((s) => `
+        <tr>
+          <td><strong>${escapeHtml(s.source)}</strong></td>
+          <td>${s.ok ? '正常' : '异常'}</td>
+          <td class="n num">${s.count ?? 0}</td>
+          <td class="n num">${s.dropped ?? 0}</td>
+        </tr>
+      `).join('');
+
+      wrap.innerHTML = `
+        <div class="panel-meta" style="margin-bottom:8px">当前已核验正式见刊论文 <strong class="num">${pubCount}</strong> 篇（预印本 0 篇）· 数据生成于 <span class="num">${escapeHtml(updated)}</span></div>
+        ${stats.length ? `
+          <table class="source-table">
+            <thead>
+              <tr><th>文献数据源</th><th>状态</th><th class="n">最近拉取</th><th class="n">预印本过滤</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        ` : ''}
+      `;
+    }
+    openModal('source-modal');
+  }
+
+  function exportPersonalBackup() {
+    const payload = {
+      schema: 'qd-paper-watch-backup-v1',
+      exported_at: new Date().toISOString(),
+      starred: [...state.starred],
+      read: [...state.read],
+      notes: state.notes,
+    };
+    downloadFile(`qd-watch-backup-${todayIso()}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+    showToast('已导出个人收藏与笔记备份');
+  }
+
+  function handleBackupImport(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        if (Array.isArray(data.starred)) {
+          data.starred.forEach((id) => state.starred.add(String(id)));
+          saveJsonStorage(STORAGE_KEYS.starred, [...state.starred]);
+        }
+        if (Array.isArray(data.read)) {
+          data.read.forEach((id) => state.read.add(String(id)));
+          saveJsonStorage(STORAGE_KEYS.read, [...state.read]);
+        }
+        if (data.notes && typeof data.notes === 'object') {
+          Object.assign(state.notes, data.notes);
+          saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+        }
+        renderAll();
+        closeModal('source-modal');
+        showToast('个人收藏与笔记已合并恢复');
+      } catch (_) {
+        showToast('备份文件格式无法解析', true);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function handleLocalPapersUpload(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || '{}'));
+        const papers = Array.isArray(data) ? data : (Array.isArray(data.papers) ? data.papers : null);
+        if (!papers) throw new Error('invalid');
+        ingestData(papers, { generated_at: data.generated_at || new Date().toISOString() });
+        closeModal('source-modal');
+        showToast(`已载入本地数据（过滤后 ${state.papers.length} 篇已见刊论文）`);
+      } catch (_) {
+        showToast('JSON 格式不合法，请上传 papers.json', true);
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  // ==================== 模态框与移动端侧边栏控制 ====================
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('hidden');
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  }
+
+  function closeAllModals() {
+    ['cite-modal', 'export-modal', 'source-modal'].forEach(closeModal);
+  }
+
+  function setMobileSidebar(open) {
+    const sidebar = document.getElementById('app-sidebar');
+    const scrim = document.getElementById('sidebar-scrim');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (sidebar) sidebar.classList.toggle('open', open);
+    if (scrim) scrim.classList.toggle('hidden', !open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function resetAllFilters() {
+    state.view = 'all';
+    state.direction = 'all';
+    state.topic = 'all';
+    state.search = '';
+    state.tier1Only = false;
+    state.highIfOnly = false;
+    state.highNoveltyOnly = false;
+    state.oaOnly = false;
+    state.visibleLimit = PAGE_SIZE;
+
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) searchInput.value = '';
+    updateSearchClearUi();
+    renderAll();
+  }
+
+  function applySearchQuery(query) {
+    state.search = query;
+    state.visibleLimit = PAGE_SIZE;
+    const input = document.getElementById('search-input');
+    if (input) input.value = query;
+    updateSearchClearUi();
+    renderTopicRow();
+    renderPaperList();
+  }
+
+  function updateSearchClearUi() {
+    const hasVal = Boolean(state.search.trim());
+    const clearBtn = document.getElementById('search-clear-btn');
+    const kbd = document.getElementById('search-kbd');
+    if (clearBtn) clearBtn.classList.toggle('hidden', !hasVal);
+    if (kbd) kbd.classList.toggle('hidden', hasVal);
+  }
+
+  // ==================== 远端数据加载 ====================
+  async function loadRemoteData() {
+    if (Array.isArray(window.__PAPERS__)) {
+      ingestData(window.__PAPERS__, window.__META__ || null);
+      return;
+    }
+    try {
+      const [papersRes, metaRes] = await Promise.all([
+        fetch('data/papers.json', { cache: 'no-cache' }),
+        fetch('data/meta.json', { cache: 'no-cache' }).catch(() => null),
+      ]);
+      if (!papersRes.ok) throw new Error(`HTTP ${papersRes.status}`);
+      const papersJson = await papersRes.json();
+      const metaJson = metaRes && metaRes.ok ? await metaRes.json() : null;
+      const list = Array.isArray(papersJson) ? papersJson : (papersJson.papers || []);
+      ingestData(list, metaJson || { generated_at: papersJson.generated_at });
+    } catch (err) {
+      const skel = document.getElementById('loading-skeleton');
+      if (skel) skel.classList.add('hidden');
+      const empty = document.getElementById('empty-state');
+      const hint = document.getElementById('empty-hint');
+      if (hint) hint.textContent = '未能加载 data/papers.json（本地直接双击 index.html 时浏览器会拦截 fetch，请改用 standalone.html 或点击左侧“数据源与备份”导入 JSON）。';
+      if (empty) empty.classList.remove('hidden');
+      console.error('Failed to load papers:', err);
+    }
+  }
+
+  // ==================== 事件绑定 ====================
+  function bindEvents() {
+    // 主题切换
+    document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+    document.getElementById('mobile-theme-btn').addEventListener('click', toggleTheme);
+
+    // 移动端导航抽屉
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => setMobileSidebar(true));
+    document.getElementById('sidebar-close-btn').addEventListener('click', () => setMobileSidebar(false));
+    document.getElementById('sidebar-scrim').addEventListener('click', () => setMobileSidebar(false));
+
+    // 侧边栏视图与方向点击（事件委托）
+    document.getElementById('view-nav-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-view]');
+      if (!btn) return;
+      state.view = btn.dataset.view;
+      state.visibleLimit = PAGE_SIZE;
+      setMobileSidebar(false);
+      renderSidebar();
+      renderTopicRow();
+      renderPaperList();
+    });
+
+    document.getElementById('direction-nav-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-direction]');
+      if (!btn) return;
+      state.direction = btn.dataset.direction;
+      state.visibleLimit = PAGE_SIZE;
+      setMobileSidebar(false);
+      renderSidebar();
+      renderTopicRow();
+      renderPaperList();
+    });
+
+    // 质量门槛勾选
+    const bindQuality = (id, key) => {
+      document.getElementById(id).addEventListener('change', (e) => {
+        state[key] = e.target.checked;
+        state.visibleLimit = PAGE_SIZE;
+        renderTopicRow();
+        renderPaperList();
+      });
+    };
+    bindQuality('filter-tier1', 'tier1Only');
+    bindQuality('filter-high-if', 'highIfOnly');
+    bindQuality('filter-high-novelty', 'highNoveltyOnly');
+    bindQuality('filter-oa', 'oaOnly');
+
+    // KPI 快捷交互
+    document.getElementById('kpi-total-btn').addEventListener('click', resetAllFilters);
+    document.getElementById('kpi-qled-btn').addEventListener('click', () => {
+      state.direction = state.direction === 'qled' ? 'all' : 'qled';
+      state.visibleLimit = PAGE_SIZE;
+      renderSidebar();
+      renderTopicRow();
+      renderPaperList();
+    });
+    document.getElementById('kpi-tier1-btn').addEventListener('click', () => {
+      state.tier1Only = !state.tier1Only;
+      state.visibleLimit = PAGE_SIZE;
+      renderSidebar();
+      renderTopicRow();
+      renderPaperList();
+    });
+    document.getElementById('kpi-progress-btn').addEventListener('click', () => {
+      state.view = state.view === 'unread' ? 'all' : 'unread';
+      state.visibleLimit = PAGE_SIZE;
+      renderSidebar();
+      renderTopicRow();
+      renderPaperList();
+    });
+
+    // 概览区折叠
+    document.getElementById('toggle-overview-btn').addEventListener('click', () => {
+      state.overviewCollapsed = !state.overviewCollapsed;
+      try { localStorage.setItem(STORAGE_KEYS.overviewCollapsed, state.overviewCollapsed ? '1' : '0'); } catch (_) {}
+      renderOverview();
+    });
+
+    // 搜索框与排序
+    let searchTimer = null;
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      updateSearchClearUi();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.visibleLimit = PAGE_SIZE;
+        renderTopicRow();
+        renderPaperList();
+      }, 150);
+    });
+
+    document.getElementById('search-clear-btn').addEventListener('click', () => {
+      applySearchQuery('');
+      searchInput.focus();
+    });
+
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      state.visibleLimit = PAGE_SIZE;
+      renderPaperList();
+    });
+
+    // 工艺快捷标签
+    document.getElementById('topic-row').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-topic]');
+      if (!btn) return;
+      state.topic = btn.dataset.topic;
+      state.visibleLimit = PAGE_SIZE;
+      renderTopicRow();
+      renderPaperList();
+    });
+
+    // Top 5 期刊条点击筛选
+    document.getElementById('top-journals-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-venue-filter]');
+      if (!btn) return;
+      applySearchQuery(btn.dataset.venueFilter);
+      document.getElementById('search-input').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // 清空筛选 & 空状态重置
+    document.getElementById('active-filters').addEventListener('click', (e) => {
+      if (e.target.closest('#reset-filters-btn')) resetAllFilters();
+    });
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+    // 加载更多
+    document.getElementById('load-more-btn').addEventListener('click', () => {
+      state.visibleLimit += PAGE_SIZE;
+      renderPaperList();
+    });
+
+    // 论文列表卡片交互（事件委托）
+    const listEl = document.getElementById('paper-list');
+    listEl.addEventListener('click', (e) => {
+      const kwBtn = e.target.closest('[data-kw]');
+      if (kwBtn) {
+        applySearchQuery(kwBtn.dataset.kw);
+        return;
+      }
+
+      const venueBtn = e.target.closest('[data-venue-filter]');
+      if (venueBtn) {
+        applySearchQuery(venueBtn.dataset.venueFilter);
+        return;
+      }
+
+      const actBtn = e.target.closest('[data-action]');
+      if (!actBtn) return;
+      const action = actBtn.dataset.action;
+      const id = actBtn.dataset.id;
+
+      if (action === 'star') {
+        if (state.starred.has(id)) state.starred.delete(id);
+        else state.starred.add(id);
+        saveJsonStorage(STORAGE_KEYS.starred, [...state.starred]);
+        renderSidebar();
+        renderPaperList();
+      } else if (action === 'read') {
+        if (state.read.has(id)) state.read.delete(id);
+        else state.read.add(id);
+        saveJsonStorage(STORAGE_KEYS.read, [...state.read]);
+        renderSidebar();
+        renderHeaderAndKpi();
+        renderPaperList();
+      } else if (action === 'abstract') {
+        if (state.openAbstracts.has(id)) state.openAbstracts.delete(id);
+        else state.openAbstracts.add(id);
+        renderPaperList();
+      } else if (action === 'note') {
+        if (state.openNotes.has(id)) state.openNotes.delete(id);
+        else state.openNotes.add(id);
+        renderPaperList();
+      } else if (action === 'cite') {
+        openCiteModal(id);
+      } else if (action === 'insert-tpl') {
+        const tpl = NOTE_TEMPLATES[Number(actBtn.dataset.tpl)];
+        if (!tpl) return;
+        const cur = state.notes[id] || '';
+        state.notes[id] = cur ? `${cur.trimEnd()}\n${tpl.text}` : tpl.text;
+        saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+        renderSidebar();
+        renderPaperList();
+        const ta = listEl.querySelector(`textarea[data-note-id="${CSS.escape(id)}"]`);
+        if (ta) {
+          ta.focus();
+          ta.selectionStart = ta.selectionEnd = ta.value.length;
+        }
+      }
+    });
+
+    // 笔记自动保存
+    let noteTimer = null;
+    listEl.addEventListener('input', (e) => {
+      const ta = e.target.closest('textarea[data-note-id]');
+      if (!ta) return;
+      const id = ta.dataset.noteId;
+      state.notes[id] = ta.value;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        if (!state.notes[id] || !state.notes[id].trim()) delete state.notes[id];
+        saveJsonStorage(STORAGE_KEYS.notes, state.notes);
+        renderSidebar();
+      }, 260);
+    });
+
+    // 模态框入口
+    document.getElementById('header-export-btn').addEventListener('click', openExportModal);
+    document.getElementById('sidebar-export-btn').addEventListener('click', () => {
+      setMobileSidebar(false);
+      openExportModal();
+    });
+    document.getElementById('open-source-btn').addEventListener('click', () => {
+      setMobileSidebar(false);
+      openSourceModal();
+    });
+
+    // 模态框关闭与点击背景关闭
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) bd.classList.add('hidden');
+      });
+    });
+
+    // 复制引用
+    document.querySelectorAll('.copy-cite-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target) copyText(target.textContent, '引用格式已复制');
+      });
+    });
+
+    // 导出动作
+    document.getElementById('do-export-md').addEventListener('click', () => doExport('md'));
+    document.getElementById('do-export-bib').addEventListener('click', () => doExport('bib'));
+    document.getElementById('do-export-csv').addEventListener('click', () => doExport('csv'));
+
+    // 数据源与备份动作
+    document.getElementById('reload-remote-btn').addEventListener('click', () => {
+      window.__PAPERS__ = undefined;
+      closeModal('source-modal');
+      loadRemoteData().then(() => showToast('已重新加载最新文献数据'));
+    });
+    document.getElementById('upload-papers-input').addEventListener('change', (e) => {
+      handleLocalPapersUpload(e.target.files[0]);
+      e.target.value = '';
+    });
+    document.getElementById('backup-export-btn').addEventListener('click', exportPersonalBackup);
+    document.getElementById('backup-import-input').addEventListener('change', (e) => {
+      handleBackupImport(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // 全局快捷键：/ 聚焦搜索，Escape 关闭弹窗与移动菜单
+    document.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      const isEditing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (e.key === '/' && !isEditing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape') {
+        closeAllModals();
+        setMobileSidebar(false);
+      }
+    });
+  }
+
+  // ==================== 启动初始化 ====================
+  function init() {
+    state.starred = new Set(loadJsonStorage(STORAGE_KEYS.starred, []));
+    state.read = new Set(loadJsonStorage(STORAGE_KEYS.read, []));
+    const loadedNotes = loadJsonStorage(STORAGE_KEYS.notes, {});
+    state.notes = loadedNotes && typeof loadedNotes === 'object' ? loadedNotes : {};
+    try {
+      state.overviewCollapsed = localStorage.getItem(STORAGE_KEYS.overviewCollapsed) === '1';
+    } catch (_) {}
+
+    updateThemeButtons();
+    bindEvents();
+    loadRemoteData();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

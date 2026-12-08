@@ -6,6 +6,7 @@
 import { PAGE_SIZE, REQUEST_DELAY_MS, TOPIC_IDS } from './config.mjs';
 import { restoreAbstract } from './abstract.mjs';
 import { fetchWithRetry } from './http.mjs';
+import { cleanVenueDisplay } from './journal-metrics.mjs';
 import { doiUrl, isoDate, normalizeDoi, sleep, stripMarkup } from './util.mjs';
 
 const SELECT = [
@@ -80,7 +81,7 @@ export function mapWork(work) {
     doi_url: doiUrl(doi),
     title: stripMarkup(work?.title || ''),
     authors,
-    venue: src?.display_name ?? null,
+    venue: cleanVenueDisplay(src?.display_name ?? null),
     issn_l: src?.issn_l ?? null,
     publisher: src?.host_organization_name ?? null,
     source_type: src?.type ?? null,

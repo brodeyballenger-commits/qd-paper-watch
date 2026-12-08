@@ -6,6 +6,8 @@ import {
   isPublishedWork,
   applyPublishedGate,
   applyPublishedFieldsToLedger,
+  unpublishedLedgerReason,
+  pruneUnpublishedPapers,
 } from '../src/published.mjs';
 
 test('hasPreprintDoi 认得预印本仓储的 DOI 前缀', () => {
@@ -101,4 +103,43 @@ test('applyPublishedFieldsToLedger 给存量记录补字段，且幂等', () => 
   assert.equal(papers[3].published_source, 'semanticscholar');
 
   assert.equal(applyPublishedFieldsToLedger(papers), 0);
+});
+
+test('hasPreprintDoi 拦截 ResearchGate / ChemRxiv / Research Square / /pdf 等非正式期刊 DOI', () => {
+  assert.equal(hasPreprintDoi('10.13140/rg.2.2.26988.94082'), true);
+  assert.equal(hasPreprintDoi('10.21203/rs.3.rs-123456/v1'), true);
+  assert.equal(hasPreprintDoi('10.26434/chemrxiv-2026-abc'), true);
+  assert.equal(hasPreprintDoi('10.1051/epjconf/202638002019/pdf'), true);
+  assert.equal(hasPreprintDoi('10.82444/warw.33543361'), true);
+  assert.equal(hasPreprintDoi('10.5445/ir/1000195555'), true);
+});
+
+test('isPublishedWork：即使 raw.published=true 也拦下预印本 DOI / 仓储 venue / repository source_type', () => {
+  assert.equal(
+    isPublishedWork({ doi: '10.13140/rg.2.2.26988.94082', published: true, venue: null }).reason,
+    'preprint-doi',
+  );
+  assert.equal(
+    isPublishedWork({ doi: '10.1000/x', published: true, venue: 'University of Warwick' }).reason,
+    'preprint-venue',
+  );
+  assert.equal(
+    isPublishedWork({ doi: '10.1000/y', published: true, venue: 'Some Journal', source_type: 'repository' }).reason,
+    'no-journal-evidence',
+  );
+});
+
+test('pruneUnpublishedPapers 彻底清理存量未发表/仓储/无期刊名条目', () => {
+  const papers = [
+    { doi: '10.1038/s41566-026-00001-1', venue: 'Nature Photonics', source_type: 'journal', published: true, is_preprint: false },
+    { doi: '10.5281/zenodo.23183491', venue: 'Zenodo (CERN)', source_type: 'repository', published: false, is_preprint: true },
+    { doi: '10.13140/rg.2.2.26988.94082', venue: null, source_type: null, published: true, is_preprint: false },
+    { doi: '10.1051/epjconf/202638002019/pdf', venue: 'Springer Link (Chiba)', source_type: 'repository', published: false, is_preprint: true },
+    { doi: '10.26565/2312-4334-2026-3-53', venue: 'DOAJ (DOAJ: Directory)', source_type: 'repository', published: false, is_preprint: true },
+  ];
+  const { kept, removed } = pruneUnpublishedPapers(papers);
+  assert.equal(kept.length, 1);
+  assert.equal(kept[0].doi, '10.1038/s41566-026-00001-1');
+  assert.equal(removed.length, 4);
+  assert.equal(unpublishedLedgerReason(kept[0]), null);
 });

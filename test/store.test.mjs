@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-import { isFutureDate, loadJson, makeRecord, mergeRecords, saveJsonAtomic } from '../src/store.mjs';
+import { isFutureDate, loadJson, makeRecord, mergeRecords, normalizeLedgerDates, saveJsonAtomic } from '../src/store.mjs';
 
 const NOW = '2026-10-13T00:00:00.000Z';
 const LATER = '2026-10-20T00:00:00.000Z';
@@ -215,4 +215,16 @@ test('saveJsonAtomic 写出的文件可以被 loadJson 读回，且不残留临�
   const files = await fs.readdir(dir);
   assert.deepEqual(files, ['papers.json']);
   await fs.rm(dir, { recursive: true, force: true });
+});
+
+test('normalizeLedgerDates 将未来卷期 pub_date 的 sort_date 校准为 first_seen', () => {
+  const papers = [
+    { doi: '10.1016/a', pub_date: '2027-01-01', sort_date: '2027-01-01', date_suspect: false, first_seen: '2026-10-13T00:00:00Z' },
+    { doi: '10.1016/b', pub_date: '2026-12-01', sort_date: '2026-12-01', date_suspect: false, first_seen: '2026-12-02T00:00:00Z' },
+  ];
+  const fixed = normalizeLedgerDates(papers, '2026-12-09T00:00:00Z');
+  assert.equal(fixed, 1);
+  assert.equal(papers[0].date_suspect, true);
+  assert.equal(papers[0].sort_date, '2026-10-13');
+  assert.equal(papers[1].sort_date, '2026-12-01');
 });

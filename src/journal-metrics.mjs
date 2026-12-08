@@ -45,9 +45,12 @@ export const JOURNAL_METRICS = {
   'small methods': { impactFactor: 10.7, tier: 2 },
   'small structures': { impactFactor: 8.6, tier: 2 },
   'materials today': { impactFactor: 24.2, tier: 1 },
+  'materials today advances': { impactFactor: 8.1, tier: 2 },
   'materials today chemistry': { impactFactor: 7.0, tier: 2 },
   'materials today nano': { impactFactor: 3.9, tier: 3 },
   'materials today communications': { impactFactor: 3.8, tier: 3 },
+  'materials horizons': { impactFactor: 12.2, tier: 1 },
+  'materials chemistry frontiers': { impactFactor: 6.0, tier: 2 },
   'materials futures': { impactFactor: 10.5, tier: 2 },
   'materials & design': { impactFactor: 7.6, tier: 1 },
   'materials research bulletin': { impactFactor: 5.3, tier: 2 },
@@ -57,13 +60,21 @@ export const JOURNAL_METRICS = {
   'materials letters': { impactFactor: 2.7, tier: 3 },
   'materials': { impactFactor: 3.1, tier: 3 },
   'journal of materials chemistry c': { impactFactor: 6.4, tier: 2 },
+  'journal of materials science': { impactFactor: 3.5, tier: 3 },
   'journal of materials science materials in electronics': { impactFactor: 2.8, tier: 3 },
+  'journal of science advanced materials and devices': { impactFactor: 6.7, tier: 2 },
   'journal of alloys and compounds': { impactFactor: 5.8, tier: 2 },
   'journal of colloid and interface science': { impactFactor: 9.4, tier: 1 },
   'ceramics international': { impactFactor: 5.2, tier: 2 },
   'applied surface science': { impactFactor: 6.3, tier: 2 },
+  'surfaces and interfaces': { impactFactor: 5.7, tier: 2 },
+  'nano today': { impactFactor: 13.2, tier: 1 },
+  'nano research': { impactFactor: 9.5, tier: 1 },
+  'nano materials science': { impactFactor: 12.6, tier: 1 },
+  'nanoscale horizons': { impactFactor: 8.0, tier: 1 },
   'nanoscale': { impactFactor: 6.7, tier: 2 },
   'nanophotonics': { impactFactor: 6.5, tier: 2 },
+  'discover nano': { impactFactor: 5.5, tier: 2 },
   'nanomaterials': { impactFactor: 4.4, tier: 3 },
   'nanotechnology': { impactFactor: 2.9, tier: 3 },
   'micro and nanostructures': { impactFactor: 5.2, tier: 2 },
@@ -75,11 +86,17 @@ export const JOURNAL_METRICS = {
   'acs applied materials & interfaces': { impactFactor: 8.3, tier: 2 },
   'acs applied electronic materials': { impactFactor: 4.7, tier: 3 },
   'chemistry of materials': { impactFactor: 7.2, tier: 2 },
+  'langmuir': { impactFactor: 3.7, tier: 2 },
+  'industrial & engineering chemistry research': { impactFactor: 3.8, tier: 3 },
   'the journal of physical chemistry letters': { impactFactor: 4.8, tier: 2 },
   'the journal of physical chemistry c': { impactFactor: 3.3, tier: 3 },
   'journal of the american chemical society': { impactFactor: 14.4, tier: 1 },
   'angewandte chemie international edition': { impactFactor: 16.1, tier: 1 },
   'accounts of chemical research': { impactFactor: 16.4, tier: 1 },
+  'ccs chemistry': { impactFactor: 9.4, tier: 1 },
+  'scientia sinica chimica': { impactFactor: 2.8, tier: 3 },
+  'engineering': { impactFactor: 10.1, tier: 1 },
+  'npj flexible electronics': { impactFactor: 12.3, tier: 1 },
   'inorganic chemistry': { impactFactor: 4.3, tier: 2 },
   'chemical communications': { impactFactor: 4.9, tier: 2 },
   'chemical engineering journal': { impactFactor: 13.3, tier: 1 },
@@ -89,6 +106,7 @@ export const JOURNAL_METRICS = {
   'cell reports physical science': { impactFactor: 7.9, tier: 2 },
   'nano energy': { impactFactor: 17.1, tier: 1 },
   'acs energy letters': { impactFactor: 19.3, tier: 1 },
+  'solar energy': { impactFactor: 6.0, tier: 2 },
   'solar energy materials and solar cells': { impactFactor: 6.3, tier: 2 },
   'energy technology': { impactFactor: 3.8, tier: 3 },
   'international journal of extreme manufacturing': { impactFactor: 16.1, tier: 1 },
@@ -96,18 +114,22 @@ export const JOURNAL_METRICS = {
   // ---------- 光学 / 光电子 ----------
   'light science & applications': { impactFactor: 20.6, tier: 1 },
   'elight': { impactFactor: 27.2, tier: 1 },
+  'advanced photonics': { impactFactor: 20.6, tier: 1 },
   'laser & photonics review': { impactFactor: 9.8, tier: 1 },
   'laser & photonics reviews': { impactFactor: 9.8, tier: 1 },
   'optica': { impactFactor: 8.4, tier: 1 },
   'photonics research': { impactFactor: 7.6, tier: 1 },
   'advanced photonics nexus': { impactFactor: 6.0, tier: 2 },
+  'advanced photonics research': { impactFactor: 3.7, tier: 2 },
   'acs photonics': { impactFactor: 6.5, tier: 2 },
   'optics express': { impactFactor: 3.8, tier: 2 },
+  'optics letters': { impactFactor: 3.1, tier: 2 },
   'optics communications': { impactFactor: 2.2, tier: 3 },
   'optics & laser technology': { impactFactor: 5.0, tier: 2 },
   'optical materials': { impactFactor: 3.8, tier: 3 },
   'optical and quantum electronics': { impactFactor: 3.0, tier: 3 },
   'optik': { impactFactor: 3.0, tier: 3 },
+  'photonics': { impactFactor: 2.1, tier: 3 },
   'journal of luminescence': { impactFactor: 3.3, tier: 3 },
   'journal of lightwave technology': { impactFactor: 4.1, tier: 3 },
   'infrared physics & technology': { impactFactor: 3.2, tier: 3 },
@@ -115,13 +137,20 @@ export const JOURNAL_METRICS = {
   'journal of modern optics': { impactFactor: 1.3, tier: 3 },
   'laser physics': { impactFactor: 1.3, tier: 3 },
   'applied physics express': { impactFactor: 2.3, tier: 3 },
+  'japanese journal of applied physics': { impactFactor: 1.5, tier: 3 },
   'ieee photonics technology letters': { impactFactor: 2.3, tier: 3 },
   'ieee journal of selected topics in quantum electronics': { impactFactor: 4.3, tier: 2 },
   'ieee electron device letters': { impactFactor: 4.1, tier: 2 },
+  'ieee sensors journal': { impactFactor: 4.3, tier: 2 },
+  'ieee journal of photovoltaics': { impactFactor: 2.9, tier: 3 },
 
   // ---------- 物理 / 器件 ----------
   'physical review letters': { impactFactor: 8.1, tier: 1 },
+  'physical review b': { impactFactor: 3.7, tier: 2 },
   'physical review. b': { impactFactor: 3.7, tier: 2 },
+  'physical review applied': { impactFactor: 3.8, tier: 2 },
+  'physical review research': { impactFactor: 3.6, tier: 2 },
+  'physical review a': { impactFactor: 2.6, tier: 3 },
   'prx quantum': { impactFactor: 9.7, tier: 1 },
   'quantum science and technology': { impactFactor: 6.7, tier: 2 },
   'applied physics letters': { impactFactor: 3.5, tier: 2 },
@@ -134,6 +163,7 @@ export const JOURNAL_METRICS = {
   'physica e low-dimensional systems and nanostructures': { impactFactor: 2.9, tier: 3 },
   'physica scripta': { impactFactor: 2.9, tier: 3 },
   'physics letters a': { impactFactor: 2.3, tier: 3 },
+  'vacuum': { impactFactor: 3.8, tier: 3 },
   'chinese physics b': { impactFactor: 1.7, tier: 3 },
   'chinese journal of physics': { impactFactor: 4.6, tier: 2 },
   'journal of semiconductors': { impactFactor: 4.0, tier: 3 },
@@ -144,6 +174,7 @@ export const JOURNAL_METRICS = {
   // ---------- 生物 / 分析（只用于给偶发跨领域条目定级，不是本站主线） ----------
   'analytical chemistry': { impactFactor: 6.7, tier: 1 },
   'biosensors and bioelectronics': { impactFactor: 10.7, tier: 1 },
+  'talanta': { impactFactor: 5.6, tier: 1 },
   'analytica chimica acta': { impactFactor: 5.7, tier: 2 },
   'microchemical journal': { impactFactor: 4.9, tier: 2 },
   'spectrochimica acta part a molecular and biomolecular spectroscopy': { impactFactor: 4.3, tier: 2 },
@@ -152,6 +183,10 @@ export const JOURNAL_METRICS = {
   // ---------- 其余在账本里出现过、但不在主线的刊物 ----------
   // 收录它们只是为了让卡片能显示 IF；IF 低 + 非一区，不会进入必读栏。
   'scientific reports': { impactFactor: 3.8, tier: 3 },
+  'molecules': { impactFactor: 4.2, tier: 2 },
+  'biosensors': { impactFactor: 4.9, tier: 2 },
+  'micromachines': { impactFactor: 3.0, tier: 3 },
+  'applied sciences': { impactFactor: 2.5, tier: 3 },
   'korean journal of chemical engineering': { impactFactor: 2.5, tier: 3 },
   'chemical physics impact': { impactFactor: 4.5, tier: 3 },
   'journal of information display': { impactFactor: 2.0, tier: 3 },
@@ -163,6 +198,35 @@ export const JOURNAL_METRICS = {
   'viruses': { impactFactor: 3.8, tier: 3 },
   'chemosensors': { impactFactor: 3.8, tier: 3 },
 };
+
+/** 清洗用于展示的期刊名：解码 HTML 实体（&amp; → &）、修复重复拼接、去掉尾部句点 */
+export function cleanVenueDisplay(venue) {
+  if (!venue || typeof venue !== 'string') return venue ?? null;
+  const ENTITIES = {
+    '&amp;': '&',
+    '&lt;': '<',
+    '&gt;': '>',
+    '&quot;': '"',
+    '&#39;': "'",
+    '&apos;': "'",
+    '&nbsp;': ' ',
+  };
+  let s = venue
+    .replace(/&[a-z#0-9]+;/gi, (entity) => ENTITIES[entity.toLowerCase()] ?? entity)
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // 修复 "Physical review. B./Physical review. B" 这类斜杠重复拼接
+  if (s.includes('/')) {
+    const parts = s.split('/').map((p) => p.trim()).filter(Boolean);
+    if (parts.length === 2 && normalizeVenue(parts[0]) === normalizeVenue(parts[1])) {
+      s = parts[1];
+    }
+  }
+  if (/^physical review\.?\s*b\.?$/i.test(s)) return 'Physical Review B';
+  s = s.replace(/\.+$/, '').trim();
+  return s || null;
+}
 
 /** 把刊名归一化：解码 HTML 实体、转小写、连字符归一、冒号折成空格、压缩空白、去掉尾部标点 */
 export function normalizeVenue(venue) {
@@ -249,15 +313,25 @@ export const MANUAL_EXCLUDE_DOIS = [
   '10.1038/s41565-026-02285-z',
   // Nature Nanotechnology, 2026-09-14 —— 对上面那篇可拉伸 QD 显示的 News & Views
   '10.1038/s41565-026-02278-y',
+  // APS Physics Magazine, 2026 —— 科普新闻短讯，非同行评审研究论文
+  '10.1103/physics.19.155',
+  // 越南高校 AI 诚信法规分析，因公文号 Decision 2557/QD-BKHCN 误命中 QD 缩写
+  '10.26803/ijlter.25.9.23',
+];
+
+/** 非研究性杂志/科普快讯的 DOI 前缀（如 APS Physics Magazine） */
+export const NON_RESEARCH_DOI_PREFIXES = [
+  '10.1103/physics.',
 ];
 
 /**
  * 判断一条记录是否不属于研究性论文。
- * @returns {'manual' | 'title' | null} 命中原因，null 表示是正常论文
+ * @returns {'manual' | 'magazine' | 'title' | null} 命中原因，null 表示是正常论文
  */
 export function nonResearchReason(record) {
   const doi = String(record?.doi ?? '').toLowerCase().trim();
   if (doi && MANUAL_EXCLUDE_DOIS.includes(doi)) return 'manual';
+  if (doi && NON_RESEARCH_DOI_PREFIXES.some((p) => doi.startsWith(p))) return 'magazine';
 
   const title = String(record?.title ?? '').trim();
   if (!title) return null;

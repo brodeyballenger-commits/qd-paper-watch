@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
   "generated_at": "2026-12-08T07:18:42.903Z",
-  "count": 572,
+  "count": 561,
   "window_days": 14,
   "directions": [
     {
@@ -91,8 +91,8 @@
     }
   ],
   "include_preprints": false,
-  "published_count": 564,
-  "preprint_count": 8,
+  "published_count": 561,
+  "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
     "windowDays": 90,

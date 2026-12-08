@@ -127,11 +127,16 @@ export function mergeRecords(existing, incoming, { now }) {
 
     if (prev) {
       const abstractChanged = (prev.abstract_hash ?? null) !== (rec.abstract_hash ?? null);
+      const firstSeenDate = String(prev.first_seen ?? now).slice(0, 10);
+      const suspect = Boolean(prev.date_suspect || rec.date_suspect);
       const merged = {
         ...prev,
         ...rec,
         first_seen: prev.first_seen, // 首次发现时间不可变
         last_updated: now,
+        date_suspect: suspect,
+        // 未来期号（提前上线）论文固定按首次发现日期排序，不再每次重跑被推回今日榜首
+        sort_date: suspect ? firstSeenDate : (rec.sort_date ?? prev.sort_date),
         directions: [...new Set([...(prev.directions ?? []), ...(rec.directions ?? [])])],
         // 多源发现的痕迹只增不减；只要任一来源证明它已见刊，就算已见刊
         sources: [...new Set([...(prev.sources ?? []), ...(rec.sources ?? [])])],
@@ -195,4 +200,29 @@ export function mergeRecords(existing, incoming, { now }) {
   });
 
   return { papers, stats };
+}
+
+/**
+ * 校准存量账本中「提前上线 / 未来卷期」的排序日期：
+ * 若 pub_date 晚于参考日期 today（如 2027-01-01），标记 date_suspect = true
+ * 并把 sort_date 锚定到 first_seen 日期，防止未来卷期长期霸占列表顶部。
+ */
+export function normalizeLedgerDates(papers, now = new Date()) {
+  const today = new Date(now).toISOString().slice(0, 10);
+  let fixed = 0;
+  for (const p of Array.isArray(papers) ? papers : []) {
+    const pubDate = p?.pub_date ? String(p.pub_date).slice(0, 10) : '';
+    const firstSeen = p?.first_seen ? String(p.first_seen).slice(0, 10) : today;
+    if (pubDate && pubDate > today) {
+      if (!p.date_suspect || p.sort_date !== firstSeen) {
+        p.date_suspect = true;
+        p.sort_date = firstSeen;
+        fixed += 1;
+      }
+    } else if (p.date_suspect && p.sort_date && p.sort_date > today) {
+      p.sort_date = firstSeen;
+      fixed += 1;
+    }
+  }
+  return fixed;
 }

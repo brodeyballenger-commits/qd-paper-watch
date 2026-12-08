@@ -14,6 +14,7 @@
 import { CROSSREF_DELAY_MS, MAX_SOURCE_PAGES, SOURCE_PAGE_ROWS, SOURCE_QUERIES } from './config.mjs';
 import { normalizeCrossrefAbstract } from './abstract.mjs';
 import { fetchWithRetry } from './http.mjs';
+import { cleanVenueDisplay } from './journal-metrics.mjs';
 import { doiUrl, normalizeDoi, sleep, stripMarkup } from './util.mjs';
 
 /** 实测可用的 select 集合（不要加 subtype / link） */
@@ -70,7 +71,7 @@ export function mapCrossrefItem(item) {
     doi_url: doiUrl(doi),
     title: stripMarkup(Array.isArray(item?.title) ? item.title[0] ?? '' : item?.title ?? ''),
     authors,
-    venue: Array.isArray(item?.['container-title']) ? item['container-title'][0] ?? null : null,
+    venue: cleanVenueDisplay(Array.isArray(item?.['container-title']) ? item['container-title'][0] ?? null : null),
     issn_l: Array.isArray(item?.ISSN) ? item.ISSN[0] ?? null : null,
     publisher: item?.publisher ?? null,
     source_type: 'journal',

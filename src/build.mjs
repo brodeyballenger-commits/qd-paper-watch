@@ -21,13 +21,13 @@ import {
 } from './config.mjs';
 import { backfillAbstracts } from './abstract-backfill.mjs';
 import { loadEnv } from './env.mjs';
-import { applyJournalMetrics, nonResearchReason } from './journal-metrics.mjs';
+import { applyJournalMetrics, cleanVenueDisplay, nonResearchReason } from './journal-metrics.mjs';
 import { summarizePapers } from './llm.mjs';
-import { applyPublishedFieldsToLedger, applyPublishedGate, isPublishedWork } from './published.mjs';
+import { applyPublishedFieldsToLedger, applyPublishedGate, isPublishedWork, pruneUnpublishedPapers } from './published.mjs';
 import { evaluateRelevance, isPreprint, isQledDevice } from './relevance.mjs';
 import { renderSite } from './render.mjs';
 import { dedupeCandidates, fetchAllSources, filterByWindow, resolveSources } from './sources.mjs';
-import { loadJson, makeRecord, mergeRecords, saveJsonAtomic } from './store.mjs';
+import { loadJson, makeRecord, mergeRecords, normalizeLedgerDates, saveJsonAtomic } from './store.mjs';
 import { daysBefore } from './util.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -185,6 +185,28 @@ async function main() {
   // 存量自愈：老记录（多源改造之前）补 sources / published，幂等
   const healed = applyPublishedFieldsToLedger(papers);
   if (healed) console.log(`   存量补标：${healed} 篇补上来源/见刊字段`);
+
+  // 清洗期刊显示名（解码 &amp;、去重复斜杠拼接与尾部句点）并校准未来期号排序日期
+  for (const p of papers) {
+    if (p.venue) p.venue = cleanVenueDisplay(p.venue);
+  }
+  const datesFixed = normalizeLedgerDates(papers, now);
+  if (datesFixed) console.log(`   日期校准：${datesFixed} 篇提前上线（未来卷期）论文按首次收录日期排序`);
+
+  // ---------- 4.3 存量见刊清理：默认只留已正式在期刊发表的论文 ----------
+  let unpublishedPruned = 0;
+  if (!args.includePreprints) {
+    const cleaned = pruneUnpublishedPapers(papers);
+    if (cleaned.removed.length > 0) {
+      unpublishedPruned = cleaned.removed.length;
+      papers.length = 0;
+      papers.push(...cleaned.kept);
+      console.log(`   清理存量未发表/预印本/仓储条目：${unpublishedPruned} 篇`);
+      for (const item of cleaned.removed.slice(0, 10)) {
+        console.log(`      · [${item.reason}] ${item.paper.doi ?? '?'} | ${item.paper.venue ?? '(无期刊)'}`);
+      }
+    }
+  }
 
   // ---------- 4.4 剔除非研究性条目（评论 / 勘误 / 编者按） ----------
   // 这类条目在 OpenAlex 和 Crossref 里都只是普通的 journal-article，没有任何结构化标记，

@@ -11,10 +11,11 @@
 
 import { PREPRINT_DOI_PREFIXES, PREPRINT_SOURCE_HINTS } from './config.mjs';
 
-/** DOI 本身暴露了它来自预印本仓储（arXiv 自己的 DOI、Zenodo、SSRN、bioRxiv…） */
+/** DOI 自身是预印本/仓储/会议集前缀，或尾部畸形地拼了 /pdf */
 export function hasPreprintDoi(doi) {
-  const d = String(doi ?? '').toLowerCase();
+  const d = String(doi ?? '').toLowerCase().trim();
   if (!d) return false;
+  if (/\/pdf$/i.test(d)) return true;
   return PREPRINT_DOI_PREFIXES.some((p) => d.startsWith(p));
 }
 
@@ -65,16 +66,19 @@ export function isPublishedWork(raw) {
     return { published: false, published_source: null, reason: 'no-doi' };
   }
 
-  // 来源自己已经解析出期刊版本（例如 arXiv → Semantic Scholar 拿到了期刊 DOI）
-  if (raw.published === true) {
-    return { published: true, published_source: publishedLabel(raw), reason: null };
-  }
-
   if (hasPreprintDoi(raw.doi)) {
     return { published: false, published_source: null, reason: 'preprint-doi' };
   }
   if (hasPreprintVenue(raw.venue)) {
     return { published: false, published_source: null, reason: 'preprint-venue' };
+  }
+  if (raw.source_type && raw.source_type !== 'journal') {
+    return { published: false, published_source: null, reason: 'no-journal-evidence' };
+  }
+
+  // 来源自己已经解析出期刊版本（例如 arXiv → Semantic Scholar 拿到了期刊 DOI）
+  if (raw.published === true) {
+    return { published: true, published_source: publishedLabel(raw), reason: null };
   }
 
   const sources = sourceSet(raw);
@@ -170,4 +174,38 @@ export function applyPublishedFieldsToLedger(papers) {
   }
 
   return changed;
+}
+
+/**
+ * 判断存量账本中的一条记录是否满足「已正式在同行评审期刊发表」的硬标准。
+ * 返回 null 表示合规；否则返回拒绝原因，供清理存量遗留预印本/仓储条目。
+ */
+export function unpublishedLedgerReason(record) {
+  if (!record || !record.doi) return 'no-doi';
+  if (record.is_preprint === true || record.published === false) return 'preprint-flag';
+  if (hasPreprintDoi(record.doi)) return 'preprint-doi';
+  if (!record.venue || !String(record.venue).trim()) return 'no-venue';
+  if (hasPreprintVenue(record.venue)) return 'preprint-venue';
+  if (record.source_type && record.source_type !== 'journal') return 'non-journal-source';
+  return null;
+}
+
+/**
+ * 清理存量账本中所有未正式见刊（预印本、机构仓储、无期刊名、会议集 /pdf 等）的记录。
+ * @returns {{ kept: object[], removed: Array<{ paper: object, reason: string }> }}
+ */
+export function pruneUnpublishedPapers(papers) {
+  const kept = [];
+  const removed = [];
+  for (const p of Array.isArray(papers) ? papers : []) {
+    const reason = unpublishedLedgerReason(p);
+    if (reason) {
+      removed.push({ paper: p, reason });
+    } else {
+      if (p.published !== true) p.published = true;
+      if (p.is_preprint !== false) p.is_preprint = false;
+      kept.push(p);
+    }
+  }
+  return { kept, removed };
 }

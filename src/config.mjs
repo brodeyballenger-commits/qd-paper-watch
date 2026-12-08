@@ -103,8 +103,11 @@ export const MAX_SOURCE_PAGES = 3;
 export const SOURCE_PAGE_ROWS = 100;
 
 /**
- * 预印本 / 仓储的 DOI 前缀：即使某篇被标成 journal-article，只要 DOI 是这些前缀也不收。
- * 10.48550 是 arXiv 自己发的 DOI，10.5281 是 Zenodo，10.2139 是 SSRN，10.1101 是 bioRxiv/medRxiv。
+ * 预印本 / 仓储 / 会议集的 DOI 前缀：即使某篇被标成 journal-article，只要 DOI 是这些前缀也不收。
+ * 10.48550 arXiv, 10.5281 Zenodo, 10.2139 SSRN, 10.1101 bioRxiv/medRxiv, 10.31219 OSF,
+ * 10.13140 ResearchGate, 10.21203 Research Square, 10.26434 ChemRxiv, 10.20944 Preprints.org,
+ * 10.22541 Authorea, 10.36227 TechRxiv, 10.31224 engrXiv, 10.33774 Cambridge Open Engage,
+ * 10.6084 Figshare, 10.5445/ir/ KITopen, 10.82444/warw. Warwick repo, 10.1051/epjconf EPJ Conf.
  */
 export const PREPRINT_DOI_PREFIXES = [
   '10.48550/arxiv.',
@@ -112,6 +115,19 @@ export const PREPRINT_DOI_PREFIXES = [
   '10.2139/ssrn.',
   '10.1101/',
   '10.31219/osf.io',
+  '10.13140/rg.',
+  '10.21203/rs.',
+  '10.26434/chemrxiv',
+  '10.20944/preprints',
+  '10.22541/au.',
+  '10.36227/techrxiv',
+  '10.31224/',
+  '10.33774/coe',
+  '10.6084/m9.figshare',
+  '10.5445/ir/',
+  '10.82444/warw.',
+  '10.1051/epjconf',
+  '10.1117/12.',
 ];
 
 /** LLM */
@@ -246,8 +262,11 @@ export const DIRECTIONS = [
 
 export const DIRECTION_IDS = DIRECTIONS.map((d) => d.id);
 
-/** 名字里带这些的「期刊」其实是预印本/仓储，打上 preprint 标记 */
+/** 名字里带这些的「期刊」其实是预印本/仓储/会议集，打上 preprint 标记并拦在见刊闸门外 */
 export const PREPRINT_SOURCE_HINTS = [
   'arxiv', 'zenodo', 'research square', 'researchsquare', 'ssrn', 'biorxiv',
   'medrxiv', 'chemrxiv', 'preprints.org', 'osf', 'pubmed', 'repository',
+  'researchgate', 'authorea', 'techrxiv', 'engrxiv', 'figshare',
+  'doaj (', 'kitopen', 'university of ', 'epj web of conferences',
+  'proceedings of ', 'springer link (',
 ];

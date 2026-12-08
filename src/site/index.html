@@ -1,428 +1,425 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="antialiased">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QD Paper Watch · 量子点文献追踪站</title>
-
-  <!-- Google Fonts: Inter & Noto Sans SC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QD Paper Watch · 量子点发光器件已见刊文献工作台</title>
+  <meta name="description" content="追踪 QLED 量子点发光二极管与量子点光电器件最新正式发表期刊论文，提供中科院分区、影响因子、AI 科研提炼与本地文献管理。">
   <script>
-    // 配置 Tailwind 主题与深色模式策略
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          }
+    (function () {
+      try {
+        var saved = localStorage.getItem('qd_watch_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
-      }
-    };
+      } catch (_) {}
+    })();
   </script>
-
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="bg-[#F8FAFC] text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-200 selection:bg-indigo-100 selection:text-indigo-900 dark:selection:bg-indigo-900/60 dark:selection:text-indigo-100">
-
-  <!-- ==================== 顶部极简导航栏 ==================== -->
-  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- 左侧品牌标识 -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 p-[1px] shadow-sm shrink-0">
-          <div class="w-full h-full rounded-[11px] bg-white dark:bg-slate-900 flex items-center justify-center">
-            <!-- 量子点发光核壳结构极简 SVG 图标 -->
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="9" class="stroke-indigo-500/30 dark:stroke-indigo-400/30" stroke-width="1.5" stroke-dasharray="3 2" />
-              <circle cx="12" cy="12" r="5.5" class="stroke-indigo-600 dark:stroke-indigo-400" stroke-width="1.75" />
-              <circle cx="12" cy="12" r="2.2" class="fill-emerald-500" />
-            </svg>
-          </div>
-        </div>
-        <div class="truncate">
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">QD Paper Watch</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60">
-              量子点文献追踪站
-            </span>
-          </div>
-          <p id="dataSourceBadge" class="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
-            <span>正在初始化文献源...</span>
-          </p>
-        </div>
-      </div>
-
-      <!-- 右侧操作按钮组 -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- 展开/收起同步与导入面板 -->
-        <button id="toggleSyncPanelBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100/80 hover:bg-slate-200/70 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700 transition-colors cursor-pointer">
-          <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-          <span class="hidden sm:inline">检索 / 导入</span>
-        </button>
-
-        <!-- 导出中心 -->
-        <button id="openExportBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 shadow-sm transition-colors cursor-pointer">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">导出文献</span>
-        </button>
-
-        <!-- 浅色/深色主题切换 -->
-        <button id="themeToggleBtn" type="button" aria-label="切换深浅色主题" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors cursor-pointer">
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-        </button>
-      </div>
+<body>
+  <!-- 移动端顶栏（桌面隐藏） -->
+  <header class="mobile-bar">
+    <div class="mobile-bar-left">
+      <button type="button" id="mobile-menu-btn" class="btn icon-only ghost" aria-label="打开筛选导航" aria-controls="app-sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="mobile-brand">QD Paper Watch</span>
     </div>
+    <button type="button" id="mobile-theme-btn" class="btn icon-only ghost" aria-label="切换深浅色主题"></button>
   </header>
 
-  <!-- ==================== 主内容容器 ==================== -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+  <div id="sidebar-scrim" class="sidebar-scrim hidden" aria-hidden="true"></div>
 
-    <!-- 1. 紧凑型 KPI 统计栏 -->
-    <section aria-label="文献统计概览" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">当前文献库</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="statTotal" class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">0</span>
-            <span id="statFilteredHint" class="text-xs text-slate-400 dark:text-slate-500">篇</span>
+  <div class="app-shell">
+    <!-- 左侧工作台导航与筛选栏 -->
+    <aside id="app-sidebar" class="sidebar" aria-label="文献导航与筛选">
+      <div class="brand-head">
+        <div class="brand-identity">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+              <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.6" opacity="0.35"/>
+              <circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="14" cy="14" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">QD Paper Watch</div>
+            <div class="brand-sub"><span class="live-dot" aria-hidden="true"></span><span>仅收已见刊论文</span></div>
           </div>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
-          <i data-lucide="library" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">收藏待读</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="statStarred" class="text-2xl font-bold tracking-tight text-amber-600 dark:text-amber-400">0</span>
-            <span class="text-xs text-slate-400 dark:text-slate-500">篇星标</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-500">
-          <i data-lucide="star" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">阅读进度</p>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span id="statRead" class="text-2xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">0</span>
-              <span id="statReadPct" class="text-xs text-slate-400 dark:text-slate-500">0%</span>
-            </div>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-          </div>
-        </div>
-        <div class="mt-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
-          <div id="statReadBar" class="bg-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">顶刊精选</p>
-          <div class="mt-1 flex items-baseline gap-1.5">
-            <span id="statTopJournal" class="text-2xl font-bold tracking-tight text-violet-600 dark:text-violet-400">0</span>
-            <span class="text-xs text-slate-400 dark:text-slate-500">Nature/AM 等</span>
-          </div>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/50 flex items-center justify-center text-violet-600 dark:text-violet-400">
-          <i data-lucide="award" class="w-5 h-5"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1.5 本期必读 -->
-    <section id="mustReadSection" class="hidden bg-gradient-to-br from-indigo-50/70 via-white to-white dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 shadow-sm overflow-hidden" aria-label="本期必读">
-      <div class="flex flex-wrap items-baseline justify-between gap-2 px-4 pt-4 pb-3 border-b border-indigo-100/80 dark:border-indigo-900/50">
-        <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-          <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
-          本期必读
-        </h2>
-        <p id="mustReadNote" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
-      </div>
-      <ol id="mustReadList" class="divide-y divide-indigo-100/80 dark:divide-indigo-900/50"></ol>
-    </section>
-
-    <!-- 2. 数据源说明与本地 JSON 导入面板 -->
-    <section id="syncPanel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/70 p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <div>
-          <h2 class="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="globe" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-            数据源与本地导入
-          </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            本页读取 GitHub Actions（或本机 <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">npm run update</code>）生成的 <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">data/papers.json</code>，不直连任何数据库。
-          </p>
-        </div>
-        <button id="closeSyncPanelBtn" type="button" class="self-end sm:self-auto text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" id="sidebar-close-btn" class="btn icon-only ghost sidebar-close" aria-label="关闭导航">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
-      <!-- 本地构建数据操作 -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <p class="text-xs text-slate-500 dark:text-slate-400">
-          页面只展示 <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">data/papers.json</code>：这份数据已经过六源合并、去重、见刊闸门、相关性过滤与 AI 中文总结。
-        </p>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="reloadDataBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
-            <i data-lucide="file-json" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-            <span>重新读取 data/papers.json</span>
-          </button>
-          <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
-            <span>上传本地 JSON</span>
-            <input id="localJsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+      <!-- 工作视图 -->
+      <nav class="nav-group" aria-label="阅读视图">
+        <div class="nav-group-title">工作视图</div>
+        <div id="view-nav-list" class="nav-list"></div>
+      </nav>
+
+      <!-- 研究方向 -->
+      <nav class="nav-group" aria-label="研究方向">
+        <div class="nav-group-title">研究方向</div>
+        <div id="direction-nav-list" class="nav-list"></div>
+      </nav>
+
+      <!-- 质量门槛 -->
+      <section class="nav-group" aria-label="质量筛选">
+        <div class="nav-group-title">质量门槛</div>
+        <div class="quality-list">
+          <label class="quality-toggle">
+            <span class="quality-toggle-left">
+              <input type="checkbox" id="filter-tier1">
+              <span>中科院一区</span>
+            </span>
+            <span id="count-tier1-filter" class="nav-count num">0</span>
+          </label>
+          <label class="quality-toggle">
+            <span class="quality-toggle-left">
+              <input type="checkbox" id="filter-high-if">
+              <span>影响因子 ≥ 10</span>
+            </span>
+            <span id="count-high-if" class="nav-count num">0</span>
+          </label>
+          <label class="quality-toggle">
+            <span class="quality-toggle-left">
+              <input type="checkbox" id="filter-high-novelty">
+              <span>高创新（4–5 分）</span>
+            </span>
+            <span id="count-high-novelty" class="nav-count num">0</span>
+          </label>
+          <label class="quality-toggle">
+            <span class="quality-toggle-left">
+              <input type="checkbox" id="filter-oa">
+              <span>仅看 Open Access</span>
+            </span>
+            <span id="count-oa" class="nav-count num">0</span>
           </label>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3. 智能搜索、领域快捷标签与状态筛选栏 -->
-    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm space-y-3.5">
-      <!-- 第一行：本地实时搜索 + 状态筛选 + 排序 -->
-      <div class="flex flex-col lg:flex-row gap-3">
-        <!-- 实时关键词过滤 -->
-        <div class="relative flex-1">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="实时筛选标题、作者、期刊、摘要或个人笔记（如 EQE, ZnMgO, Nature）..."
-            class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
-          />
-          <button id="clearSearchBtn" type="button" aria-label="清空搜索" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <!-- 阅读状态切换 + 排序选择 -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 w-full sm:w-auto justify-between sm:justify-start">
-            <button type="button" data-status="all" class="status-filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">全部</button>
-            <button type="button" data-status="starred" class="status-filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">收藏待读</button>
-            <button type="button" data-status="unread" class="status-filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">未读</button>
-            <button type="button" data-status="read" class="status-filter-btn flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">已读</button>
-          </div>
-
-          <div class="relative w-full sm:w-auto">
-            <select id="sortSelect" aria-label="排序方式" class="w-full sm:w-auto appearance-none pl-3.5 pr-9 py-2.5 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer">
-              <option value="date_desc">按最新发表排序</option>
-              <option value="citations_desc">按最多引用排序</option>
-            </select>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- 第二行：量子点细分方向快捷筛选胶囊 -->
-      <div id="topicPillsContainer" class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
-        <!-- 由 JS 动态渲染 -->
-      </div>
-    </section>
-
-    <!-- 4. 加载骨架屏 -->
-    <section id="loadingSkeleton" class="hidden space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 animate-pulse space-y-3">
-        <div class="flex gap-2">
-          <div class="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
-          <div class="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
-        </div>
-        <div class="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
-        <div class="h-4 w-1/2 bg-slate-100 dark:bg-slate-800/70 rounded-lg"></div>
-        <div class="h-12 w-full bg-slate-100 dark:bg-slate-800/60 rounded-xl"></div>
-      </div>
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 animate-pulse space-y-3">
-        <div class="flex gap-2">
-          <div class="h-5 w-32 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
-          <div class="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
-        </div>
-        <div class="h-6 w-4/5 bg-slate-200 dark:bg-slate-800 rounded-lg"></div>
-        <div class="h-4 w-2/5 bg-slate-100 dark:bg-slate-800/70 rounded-lg"></div>
-        <div class="h-12 w-full bg-slate-100 dark:bg-slate-800/60 rounded-xl"></div>
-      </div>
-    </section>
-
-    <!-- 5. 文献卡片列表容器 -->
-    <section id="paperList" class="space-y-4" aria-live="polite">
-      <!-- 文献卡片由 JS 动态渲染 -->
-    </section>
-
-    <!-- 6. 空状态提示 -->
-    <section id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-3">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
-        <i data-lucide="search-x" class="w-6 h-6"></i>
-      </div>
-      <h3 class="text-base font-semibold text-slate-800 dark:text-slate-200">未找到匹配的文献</h3>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-        请尝试清空搜索关键词、切换研究方向标签，或点击顶部「检索 / 导入」拉取其他主题的实时论文。
-      </p>
-      <button id="resetFiltersBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer">
-        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-        <span>重置所有筛选条件</span>
-      </button>
-    </section>
-
-  </main>
-
-  <!-- 页脚 -->
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400 dark:text-slate-500">
-    <p>QD Paper Watch · 专为量子点与光电器件研究者打造的轻量级文献追踪工作台 · 数据源自 OpenAlex / 本地 JSON</p>
-        <p class="text-[11px] text-slate-400 dark:text-slate-500">
-        数据源
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://api.openalex.org" target="_blank" rel="noopener">OpenAlex</a>
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://www.crossref.org" target="_blank" rel="noopener">Crossref</a>
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://api.semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar</a>
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a>
-        · 在别处查
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://scholar.google.com" target="_blank" rel="noopener">Google 学术</a>
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://www.x-mol.com" target="_blank" rel="noopener">X-MOL</a>
-        <a class="underline hover:text-slate-600 dark:hover:text-slate-300" href="https://xueshu.baidu.com" target="_blank" rel="noopener">百度学术</a>
-      </p>
-  </footer>
-
-  <!-- ==================== 模态框 1：一键引用复制 ==================== -->
-  <div id="citationModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <i data-lucide="quote" class="w-4 h-4"></i>
-          </div>
-          <div class="truncate">
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">导出文献引用格式</h3>
-            <p id="citationModalTitle" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
-          </div>
-        </div>
-        <button id="closeCitationModalBtn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
+      <!-- 底部工具 -->
+      <div class="sidebar-footer">
+        <button type="button" id="open-source-btn" class="nav-item">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span class="nav-item-label">数据源与备份</span>
+          </span>
+        </button>
+        <button type="button" id="sidebar-export-btn" class="nav-item">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="nav-item-label">导出文献</span>
+          </span>
+        </button>
+        <button type="button" id="theme-toggle-btn" class="nav-item">
+          <span class="nav-item-main" id="theme-toggle-inner"></span>
         </button>
       </div>
+    </aside>
 
-      <div class="p-5 overflow-y-auto space-y-4">
-        <!-- GB/T 7714 -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">GB/T 7714（中文学位论文 / 国标常用）</span>
-            <button type="button" data-copy-target="citeGbtText" class="copy-cite-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>复制</span>
+    <!-- 右侧主工作画布 -->
+    <div class="canvas-wrap">
+      <main class="work-sheet">
+        <!-- 顶部标题与核心结论 -->
+        <header class="page-head">
+          <div class="page-title-block">
+            <div class="page-title-row">
+              <h1>量子点器件前沿追踪</h1>
+              <span id="verified-badge" class="verified-chip">100% 正式见刊</span>
+            </div>
+            <p id="page-finding" class="page-finding">正在加载已正式见刊的量子点器件文献库…</p>
+          </div>
+          <div class="page-actions">
+            <span id="freshness-stamp" class="freshness-stamp num"></span>
+            <button type="button" id="toggle-overview-btn" class="btn ghost" aria-expanded="true">收起概览</button>
+            <button type="button" id="header-export-btn" class="btn primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>导出文献</span>
             </button>
           </div>
-          <pre id="citeGbtText" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words font-sans leading-relaxed"></pre>
+        </header>
+
+        <!-- 合并细线 KPI 统计条 -->
+        <section class="kpi-strip" aria-label="文献库核心指标">
+          <button type="button" id="kpi-total-btn" class="kpi-cell lead clickable" title="查看全部已见刊论文">
+            <div class="kpi-label">
+              <span>已见刊总篇数</span>
+              <span id="kpi-preprint-note" class="num">0 预印本</span>
+            </div>
+            <div class="kpi-val-row">
+              <span id="kpi-total" class="kpi-val num">—</span>
+              <span class="kpi-unit">篇同行评审</span>
+            </div>
+          </button>
+
+          <button type="button" id="kpi-qled-btn" class="kpi-cell clickable" title="快速聚焦量子点发光二极管（QLED）方向">
+            <div class="kpi-label">
+              <span>QLED 发光器件</span>
+              <span id="kpi-qled-share" class="num">—</span>
+            </div>
+            <div class="kpi-val-row">
+              <span id="kpi-qled" class="kpi-val num">—</span>
+              <span class="kpi-unit">篇核心文献</span>
+            </div>
+          </button>
+
+          <button type="button" id="kpi-tier1-btn" class="kpi-cell clickable" title="快速筛选中科院一区期刊论文">
+            <div class="kpi-label">
+              <span>中科院一区</span>
+              <span id="kpi-tier1-share" class="num">—</span>
+            </div>
+            <div class="kpi-val-row">
+              <span id="kpi-tier1" class="kpi-val num">—</span>
+              <span class="kpi-unit">篇顶刊论文</span>
+            </div>
+          </button>
+
+          <button type="button" id="kpi-progress-btn" class="kpi-cell clickable" title="查看未读队列">
+            <div class="kpi-label">
+              <span>阅读进度</span>
+              <span id="kpi-read-pct" class="num">0%</span>
+            </div>
+            <div class="kpi-val-row">
+              <span id="kpi-read" class="kpi-val num">0</span>
+              <span id="kpi-read-total" class="kpi-unit num">/ 0 已读</span>
+            </div>
+            <div class="kpi-progress" aria-hidden="true">
+              <div id="kpi-progress-bar" class="kpi-progress-bar" style="width:0%"></div>
+            </div>
+          </button>
+        </section>
+
+        <!-- 概览双列区：8列本期必读 + 4列发表节奏与高频期刊 -->
+        <section id="overview-section" class="overview-grid" aria-label="精选与发表趋势">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">本期必读</h2>
+              <span id="must-read-rule" class="panel-meta num">近 90 天高影响因子正式见刊</span>
+            </div>
+            <ol id="must-read-list" class="must-read-list"></ol>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">近 12 周发表节奏</h2>
+              <div class="chart-legend" aria-hidden="true">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-main)"></span>QLED</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-muted)"></span>其他 QD</span>
+              </div>
+            </div>
+            <div id="cadence-chart" class="chart-box" role="img" aria-label="近 12 周已见刊论文数量趋势图"></div>
+            <div class="top-journals-block">
+              <div class="sub-block-title">
+                <span>高频收录期刊</span>
+                <span>点击筛选</span>
+              </div>
+              <div id="top-journals-list" class="venue-bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 检索与工艺标签工具栏 -->
+        <section class="toolbar-panel" aria-label="检索与排序">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="search-input" class="search-input" placeholder="检索中英文标题、AI 创新点、关键词、期刊、作者、DOI 或笔记…" autocomplete="off" aria-label="检索文献">
+              <kbd id="search-kbd" class="search-kbd">/</kbd>
+              <button type="button" id="search-clear-btn" class="search-clear hidden" aria-label="清空检索词">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <div class="toolbar-controls">
+              <label for="sort-select" class="sr-only">排序方式</label>
+              <select id="sort-select" class="select-control">
+                <option value="date-desc">按见刊时间（最新优先）</option>
+                <option value="if-desc">按影响因子（由高到低）</option>
+                <option value="novelty-desc">按 AI 创新评分（由高到低）</option>
+                <option value="cite-desc">按被引次数（由高到低）</option>
+                <option value="date-asc">按见刊时间（最早优先）</option>
+              </select>
+            </div>
+          </div>
+          <div id="topic-row" class="topic-row" role="group" aria-label="QLED 工艺与材料体系快捷筛选"></div>
+        </section>
+
+        <!-- 列表统计与激活筛选条 -->
+        <div class="list-status-bar">
+          <div id="list-summary" class="num">正在准备文献列表…</div>
+          <div id="active-filters" class="active-filters"></div>
         </div>
 
-        <!-- ACS / Nature -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">ACS / Nature 英文期刊格式</span>
-            <button type="button" data-copy-target="citeAcsText" class="copy-cite-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>复制</span>
-            </button>
-          </div>
-          <pre id="citeAcsText" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words font-sans leading-relaxed"></pre>
+        <!-- 加载骨架 -->
+        <div id="loading-skeleton" class="skeleton-list" aria-hidden="true">
+          <div class="skeleton-card"><div class="skel-line" style="width:36%"></div><div class="skel-line" style="width:84%;height:18px"></div><div class="skel-line" style="width:94%"></div></div>
+          <div class="skeleton-card"><div class="skel-line" style="width:30%"></div><div class="skel-line" style="width:76%;height:18px"></div><div class="skel-line" style="width:88%"></div></div>
+          <div class="skeleton-card"><div class="skel-line" style="width:42%"></div><div class="skel-line" style="width:80%;height:18px"></div><div class="skel-line" style="width:91%"></div></div>
         </div>
 
-        <!-- BibTeX -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">BibTeX（LaTeX / Zotero / JabRef）</span>
-            <button type="button" data-copy-target="citeBibtexText" class="copy-cite-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors cursor-pointer">
-              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-              <span>复制</span>
-            </button>
+        <!-- 论文列表容器 -->
+        <section id="paper-list" class="paper-list hidden" aria-label="已见刊文献列表"></section>
+
+        <!-- 加载更多 -->
+        <div id="load-more-wrap" class="load-more-wrap hidden">
+          <button type="button" id="load-more-btn" class="btn">加载更多论文</button>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="empty-state" class="empty-box hidden">
+          <h3>没有找到符合当前条件的已见刊文献</h3>
+          <p id="empty-hint">你可以放宽质量门槛、切换研究方向，或清空检索关键词重新浏览。</p>
+          <button type="button" id="empty-reset-btn" class="btn">重置全部筛选</button>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="site-footer">
+          <div id="footer-meta">QD Paper Watch · 仅收录经同行评审的正式见刊期刊论文，所有收藏与笔记仅保存在你的浏览器本地。</div>
+          <div class="footer-links">
+            <a href="data/papers.json" target="_blank" rel="noopener">papers.json</a>
+            <span>·</span>
+            <a href="standalone.html" target="_blank" rel="noopener">离线单文件版</a>
           </div>
-          <pre id="citeBibtexText" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-all font-mono leading-relaxed"></pre>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- 模态框 1：标准引用格式 -->
+  <div id="cite-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cite-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="cite-modal-title" class="modal-title">复制标准文献引用</h3>
+          <div id="cite-modal-sub" class="modal-sub"></div>
+        </div>
+        <button type="button" class="btn icon-only ghost modal-close" data-close-modal="cite-modal" aria-label="关闭弹窗">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="cite-block">
+          <div class="cite-block-head">
+            <span class="cite-label">GB/T 7714（中文学位论文 / 国标格式）</span>
+            <button type="button" class="btn sm copy-cite-btn" data-target="cite-gbt">复制</button>
+          </div>
+          <pre id="cite-gbt" class="cite-pre"></pre>
+        </div>
+        <div class="cite-block">
+          <div class="cite-block-head">
+            <span class="cite-label">ACS / Nature 期刊格式</span>
+            <button type="button" class="btn sm copy-cite-btn" data-target="cite-acs">复制</button>
+          </div>
+          <pre id="cite-acs" class="cite-pre"></pre>
+        </div>
+        <div class="cite-block">
+          <div class="cite-block-head">
+            <span class="cite-label">BibTeX（LaTeX / Zotero / EndNote）</span>
+            <button type="button" class="btn sm copy-cite-btn" data-target="cite-bib">复制</button>
+          </div>
+          <pre id="cite-bib" class="cite-pre mono"></pre>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 模态框 2：批量导出中心 ==================== -->
-  <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <i data-lucide="folder-output" class="w-4 h-4"></i>
-          </div>
-          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">文献与笔记导出中心</h3>
+  <!-- 模态框 2：导出文献 -->
+  <div id="export-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <div>
+          <h3 id="export-modal-title" class="modal-title">导出文献清单</h3>
+          <div class="modal-sub">支持 Markdown 科研综述、BibTeX 与 Excel 表格</div>
         </div>
-        <button id="closeExportModalBtn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button type="button" class="btn icon-only ghost modal-close" data-close-modal="export-modal" aria-label="关闭弹窗">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-
-      <div class="p-5 space-y-4">
-        <div class="space-y-2">
-          <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">选择导出范围</label>
-          <div class="grid grid-cols-1 gap-2">
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
-              <div class="flex items-center gap-2.5">
-                <input type="radio" name="exportScope" value="starred" checked class="text-indigo-600 focus:ring-indigo-500" />
-                <span class="text-sm text-slate-800 dark:text-slate-200">仅导出收藏待读 (Starred)</span>
-              </div>
-              <span id="exportCountStarred" class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">0 篇</span>
-            </label>
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
-              <div class="flex items-center gap-2.5">
-                <input type="radio" name="exportScope" value="filtered" class="text-indigo-600 focus:ring-indigo-500" />
-                <span class="text-sm text-slate-800 dark:text-slate-200">当前筛选结果</span>
-              </div>
-              <span id="exportCountFiltered" class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">0 篇</span>
-            </label>
-            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
-              <div class="flex items-center gap-2.5">
-                <input type="radio" name="exportScope" value="all" class="text-indigo-600 focus:ring-indigo-500" />
-                <span class="text-sm text-slate-800 dark:text-slate-200">当前库全部文献</span>
-              </div>
-              <span id="exportCountAll" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 篇</span>
-            </label>
-          </div>
+      <div class="modal-body">
+        <div class="scope-list">
+          <label class="scope-option">
+            <span class="scope-option-left">
+              <input type="radio" name="export-scope" value="starred">
+              <span>仅导出已收藏文献</span>
+            </span>
+            <span id="export-count-starred" class="nav-count num">0 篇</span>
+          </label>
+          <label class="scope-option">
+            <span class="scope-option-left">
+              <input type="radio" name="export-scope" value="filtered" checked>
+              <span>当前筛选结果</span>
+            </span>
+            <span id="export-count-filtered" class="nav-count num">0 篇</span>
+          </label>
+          <label class="scope-option">
+            <span class="scope-option-left">
+              <input type="radio" name="export-scope" value="all">
+              <span>全部已见刊文献</span>
+            </span>
+            <span id="export-count-all" class="nav-count num">0 篇</span>
+          </label>
         </div>
 
-        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer">
-          <input id="exportIncludeNotes" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
-          <span class="text-xs text-slate-700 dark:text-slate-300">导出 Markdown 时附带个人科研笔记（器件结构/EQE 等）</span>
+        <label class="quality-toggle" style="padding:4px 2px">
+          <span class="quality-toggle-left">
+            <input type="checkbox" id="export-include-notes" checked>
+            <span>导出时附带个人科研笔记与 AI 创新点提炼</span>
+          </span>
         </label>
 
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <button id="downloadMarkdownBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors cursor-pointer">
-            <i data-lucide="file-text" class="w-4 h-4"></i>
-            <span>Markdown (.md)</span>
-          </button>
-          <button id="downloadBibtexBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
-            <i data-lucide="book-marked" class="w-4 h-4"></i>
-            <span>BibTeX (.bib)</span>
-          </button>
+        <div class="export-btn-grid">
+          <button type="button" id="do-export-md" class="btn primary">Markdown (.md)</button>
+          <button type="button" id="do-export-bib" class="btn">BibTeX (.bib)</button>
+          <button type="button" id="do-export-csv" class="btn">Excel (.csv)</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 悬浮 Toast 提示 ==================== -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- 模态框 3：数据源状态与本地数据备份 -->
+  <div id="source-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="source-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="source-modal-title" class="modal-title">数据源核查与本地备份</h3>
+          <div id="source-modal-sub" class="modal-sub">所有条目均经 Crossref / OpenAlex 正式发表期刊核验</div>
+        </div>
+        <button type="button" class="btn icon-only ghost modal-close" data-close-modal="source-modal" aria-label="关闭弹窗">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="source-stats-wrap"></div>
 
-  <!-- ==================== 核心交互与业务逻辑 ==================== -->
-  <link rel="stylesheet" href="assets/style.css">
+        <div class="cite-block">
+          <div class="cite-label">文献数据刷新</div>
+          <div class="action-group">
+            <button type="button" id="reload-remote-btn" class="btn">重新加载线上数据</button>
+            <label class="btn" style="cursor:pointer">
+              <span>导入本地 papers.json</span>
+              <input type="file" id="upload-papers-input" accept=".json" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <div class="cite-block">
+          <div class="cite-label">个人记录备份（收藏、已读状态与笔记）</div>
+          <div class="action-group">
+            <button type="button" id="backup-export-btn" class="btn">导出个人备份 (.json)</button>
+            <label class="btn" style="cursor:pointer">
+              <span>恢复个人备份</span>
+              <input type="file" id="backup-import-input" accept=".json" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
   <script src="assets/app.js"></script>
 </body>
 </html>
