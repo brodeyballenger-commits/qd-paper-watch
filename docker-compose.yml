@@ -1,0 +1,23 @@
+services:
+  qd-paper-watch:
+    build: .
+    container_name: qd-paper-watch
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0
+      - AUTO_UPDATE_HOURS=${AUTO_UPDATE_HOURS:-24}
+      - UPDATE_DAYS=${UPDATE_DAYS:-14}
+      - UPDATE_NO_LLM=${UPDATE_NO_LLM:-false}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OPENALEX_API_KEY=${OPENALEX_API_KEY:-}
+      - SEMANTIC_SCHOLAR_API_KEY=${SEMANTIC_SCHOLAR_API_KEY:-}
+      - NCBI_API_KEY=${NCBI_API_KEY:-}
+      - SERPAPI_KEY=${SERPAPI_KEY:-}
+      - CONTACT_EMAIL=${CONTACT_EMAIL:-}
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+    volumes:
+      - ./docs/data:/app/docs/data
+      - ./.cache:/app/.cache

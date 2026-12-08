@@ -3,7 +3,7 @@
 // 注意：`from_created_date` 需要付费计划（实测报 "Plan upgrade required"），
 // 所以「新论文」的判定用 from_publication_date + 本地 DOI 去重。
 
-import { PAGE_SIZE, REQUEST_DELAY_MS, TOPIC_IDS } from './config.mjs';
+import { OPENALEX_KEYWORD_QUERIES, PAGE_SIZE, REQUEST_DELAY_MS, TOPIC_IDS } from './config.mjs';
 import { restoreAbstract } from './abstract.mjs';
 import { fetchWithRetry } from './http.mjs';
 import { cleanVenueDisplay } from './journal-metrics.mjs';
@@ -55,6 +55,29 @@ export function buildWorksUrl({ fromDate, toDate, cursor = '*' } = {}) {
   if (process.env.CONTACT_EMAIL) params.set('mailto', process.env.CONTACT_EMAIL);
   // 免费 API key 把每日额度提到 10 倍。不填时额度按出口 IP 共享，
   // GitHub Actions 那种共享 IP 上经常被别人用光（实测 HTTP 429 Insufficient budget）。
+  if (process.env.OPENALEX_API_KEY) params.set('api_key', process.env.OPENALEX_API_KEY);
+
+  return `https://api.openalex.org/works?${params.toString()}`;
+}
+
+export function buildKeywordWorksUrl({ query, fromDate, toDate, cursor = '*' } = {}) {
+  const filters = [
+    `title_and_abstract.search:${query}`,
+    `from_publication_date:${fromDate}`,
+    'type:article',
+    'primary_location.source.type:journal',
+    'is_retracted:false',
+  ];
+  if (toDate) filters.push(`to_publication_date:${toDate}`);
+
+  const params = new URLSearchParams({
+    filter: filters.join(','),
+    sort: 'publication_date:desc',
+    'per-page': String(PAGE_SIZE),
+    cursor,
+    select: SELECT,
+  });
+  if (process.env.CONTACT_EMAIL) params.set('mailto', process.env.CONTACT_EMAIL);
   if (process.env.OPENALEX_API_KEY) params.set('api_key', process.env.OPENALEX_API_KEY);
 
   return `https://api.openalex.org/works?${params.toString()}`;
@@ -214,6 +237,26 @@ export async function fetchWorks({ fromDate, toDate, log = console.log } = {}) {
     partial = true;
     log(`   ⚠ 已达翻页上限 ${MAX_PAGES} 页，结果可能不完整`);
   }
+
+  // 第二通道：精准关键词期刊检索（不限 primary_topic，补充捞回跨学科顶刊中的 QLED / PeQLED / 无镉量子点论文）
+  let kwAdded = 0;
+  for (const query of OPENALEX_KEYWORD_QUERIES) {
+    try {
+      await sleep(REQUEST_DELAY_MS);
+      const kwUrl = buildKeywordWorksUrl({ query, fromDate, toDate, cursor: '*' });
+      const data = await fetchWithRetry(kwUrl, { label: `OpenAlex 关键词通道「${query.slice(0, 32)}」`, retries: 1 });
+      const results = Array.isArray(data?.results) ? data.results : [];
+      for (const work of results.map(mapWork).filter(Boolean)) {
+        if (!byDoi.has(work.doi)) {
+          byDoi.set(work.doi, work);
+          kwAdded += 1;
+        }
+      }
+    } catch (err) {
+      log(`   ⚠ OpenAlex 关键词补充通道跳过（不影响主题通道）：${err?.message ?? err}`);
+    }
+  }
+  if (kwAdded > 0) log(`   OpenAlex 关键词补充通道新增 ${kwAdded} 条跨主题期刊论文`);
 
   return { works: [...byDoi.values()], total: total ?? byDoi.size, partial };
 }

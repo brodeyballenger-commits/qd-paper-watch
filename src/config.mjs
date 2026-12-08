@@ -32,36 +32,165 @@ export const TIMEOUT_MS = 30000;
 
 /* ------------------------------------------------------------------ *
  * 数据源
- * 五个源的分工：
- *   openalex       主源（主题筛选 + 倒排摘要），覆盖面最广
- *   crossref       期刊论文检索（type:journal-article），天然只有见刊版本
+ * 八个源的分工（全部受见刊闸门约束，只收正式发表期刊论文）：
+ *   openalex        主源（主题筛选 + 精准关键词双通道 + 倒排摘要），覆盖面最广
+ *   crossref        期刊论文关键词检索（type:journal-article），天然只有见刊版本
+ *   journals        主流顶级期刊 ISSN 定向监控（Nature/Science/Cell/Wiley/ACS/RSC/Elsevier/Optica/APS/AIP/IEEE）
+ *   feeds           出版商官方 RSS/RDF 直连（Wiley/Optica/APS/Science），抢先捕获 Online First
+ *   pubmed          NCBI PubMed 检索（免费免 key，覆盖 Nature/Science/ACS/Wiley 等顶级纳米光学期刊）
+ *   europepmc       Europe PMC 开放文献库（免费免 key，带完整摘要与 OA PDF）
  *   semanticscholar 期刊论文检索 + 把 arXiv ID 批量解析成期刊版本
- *   arxiv          只用于「发现」——必须经 Semantic Scholar 解析出期刊 DOI 才入库
- *   scholar        Google 学术，需要 SERPAPI_KEY，默认不启用
+ *   arxiv           只用于「发现」——必须经 Semantic Scholar / Crossref 解析出期刊 DOI 才入库
+ *   scholar         Google 学术，需要 SERPAPI_KEY，默认不启用
  * ------------------------------------------------------------------ */
 
-export const SOURCE_IDS = ['openalex', 'crossref', 'semanticscholar', 'arxiv', 'scholar'];
+export const SOURCE_IDS = [
+  'openalex',
+  'crossref',
+  'journals',
+  'feeds',
+  'pubmed',
+  'europepmc',
+  'semanticscholar',
+  'arxiv',
+  'scholar',
+];
 
 /** scholar 需要付费 key，所以不在默认列表里（有 key 时自动补上） */
-export const DEFAULT_SOURCES = ['openalex', 'crossref', 'semanticscholar', 'arxiv'];
+export const DEFAULT_SOURCES = [
+  'openalex',
+  'crossref',
+  'journals',
+  'feeds',
+  'pubmed',
+  'europepmc',
+  'semanticscholar',
+  'arxiv',
+];
 
 export const SOURCE_LABELS = {
-  openalex: 'OpenAlex',
-  crossref: 'Crossref',
+  openalex: 'OpenAlex（主题+关键词双通道）',
+  crossref: 'Crossref 期刊检索',
+  journals: '主流顶刊 ISSN 定向监控',
+  feeds: '出版商官方期刊 Feed',
+  pubmed: 'PubMed (NCBI)',
+  europepmc: 'Europe PMC',
   semanticscholar: 'Semantic Scholar',
-  arxiv: 'arXiv',
+  arxiv: 'arXiv（仅见刊版）',
   scholar: 'Google 学术',
 };
 
 /**
- * 关键词查询词：Crossref / Semantic Scholar / arXiv / Google 学术 共用。
- * 主方向是量子点发光二极管，所以查询词围绕 EL 器件展开；
- * OpenAlex 仍走 TOPIC_IDS 主题筛选，不用这里的词。
+ * 关键词查询词：Crossref / Semantic Scholar / Google 学术 共用。
+ * 覆盖 QLED 器件、钙钛矿量子点 LED（PeQLED）、无镉 InP/ZnSe 发光器件及电致发光显示。
  */
 export const SOURCE_QUERIES = [
   'quantum dot light-emitting diode',
   'QD-LED quantum dot display',
   'quantum dot electroluminescence device',
+  'perovskite quantum dot LED',
+  'InP ZnSe quantum dot light-emitting',
+  'colloidal quantum dot optoelectronic device',
+];
+
+/**
+ * OpenAlex 补充关键词通道（不限 primary_topic，捞回跨学科发在顶刊的 QLED/PeQLED 论文）。
+ */
+export const OPENALEX_KEYWORD_QUERIES = [
+  '"quantum dot" AND ("light-emitting" OR electroluminescence OR QLED OR "QD-LED")',
+  '("perovskite quantum dot" OR "InP quantum dot" OR "ZnSe quantum dot") AND (LED OR diode OR display)',
+];
+
+/**
+ * 主流顶级出版集团核心期刊 ISSN 定向监控清单（48 种期刊）。
+ * 通过 Crossref 官方 ISSN 过滤器直接拉取最新正式发表论文，免受出版社网页反爬影响。
+ */
+export const WATCHED_JOURNALS = [
+  // Nature Portfolio & Springer Nature
+  { name: 'Nature', issn: '0028-0836', publisher: 'Nature Portfolio' },
+  { name: 'Nature Photonics', issn: '1749-4885', publisher: 'Nature Portfolio' },
+  { name: 'Nature Nanotechnology', issn: '1748-3387', publisher: 'Nature Portfolio' },
+  { name: 'Nature Materials', issn: '1476-1122', publisher: 'Nature Portfolio' },
+  { name: 'Nature Electronics', issn: '2520-1131', publisher: 'Nature Portfolio' },
+  { name: 'Nature Communications', issn: '2041-1723', publisher: 'Nature Portfolio' },
+  { name: 'Light: Science & Applications', issn: '2047-7538', publisher: 'Nature Portfolio' },
+  { name: 'npj Flexible Electronics', issn: '2397-4621', publisher: 'Nature Portfolio' },
+  { name: 'Nano-Micro Letters', issn: '2150-5551', publisher: 'Springer Nature' },
+  { name: 'Nano Research', issn: '1998-0124', publisher: 'Springer Nature' },
+  { name: 'eLight', issn: '2662-8643', publisher: 'Springer Nature' },
+
+  // Science / AAAS & Cell Press
+  { name: 'Science', issn: '0036-8075', publisher: 'AAAS' },
+  { name: 'Science Advances', issn: '2375-2548', publisher: 'AAAS' },
+  { name: 'Joule', issn: '2542-4351', publisher: 'Cell Press' },
+  { name: 'Matter', issn: '2590-2385', publisher: 'Cell Press' },
+  { name: 'Chem', issn: '2451-9294', publisher: 'Cell Press' },
+  { name: 'Device', issn: '2666-9986', publisher: 'Cell Press' },
+
+  // Wiley
+  { name: 'Advanced Materials', issn: '0935-9648', publisher: 'Wiley' },
+  { name: 'Advanced Functional Materials', issn: '1616-301X', publisher: 'Wiley' },
+  { name: 'Advanced Optical Materials', issn: '2195-1071', publisher: 'Wiley' },
+  { name: 'Advanced Energy Materials', issn: '1614-6832', publisher: 'Wiley' },
+  { name: 'Advanced Science', issn: '2198-3844', publisher: 'Wiley' },
+  { name: 'Small', issn: '1613-6810', publisher: 'Wiley' },
+  { name: 'Small Methods', issn: '2366-9608', publisher: 'Wiley' },
+  { name: 'Laser & Photonics Reviews', issn: '1863-8880', publisher: 'Wiley' },
+  { name: 'InfoMat', issn: '2567-3165', publisher: 'Wiley' },
+  { name: 'Angewandte Chemie International Edition', issn: '1433-7851', publisher: 'Wiley' },
+
+  // ACS
+  { name: 'Journal of the American Chemical Society', issn: '0002-7863', publisher: 'ACS' },
+  { name: 'Nano Letters', issn: '1530-6984', publisher: 'ACS' },
+  { name: 'ACS Nano', issn: '1936-0851', publisher: 'ACS' },
+  { name: 'ACS Energy Letters', issn: '2380-8195', publisher: 'ACS' },
+  { name: 'ACS Photonics', issn: '2330-4022', publisher: 'ACS' },
+  { name: 'ACS Applied Materials & Interfaces', issn: '1944-8244', publisher: 'ACS' },
+  { name: 'Chemistry of Materials', issn: '0897-4756', publisher: 'ACS' },
+  { name: 'The Journal of Physical Chemistry Letters', issn: '1948-7185', publisher: 'ACS' },
+
+  // RSC
+  { name: 'Energy & Environmental Science', issn: '1754-5692', publisher: 'RSC' },
+  { name: 'Chemical Science', issn: '2041-6520', publisher: 'RSC' },
+  { name: 'Materials Horizons', issn: '2051-6347', publisher: 'RSC' },
+  { name: 'Nanoscale Horizons', issn: '2055-6756', publisher: 'RSC' },
+  { name: 'Nanoscale', issn: '2040-3364', publisher: 'RSC' },
+  { name: 'Journal of Materials Chemistry C', issn: '2050-7526', publisher: 'RSC' },
+
+  // Elsevier
+  { name: 'Materials Today', issn: '1369-7021', publisher: 'Elsevier' },
+  { name: 'Nano Today', issn: '1748-0132', publisher: 'Elsevier' },
+  { name: 'Nano Energy', issn: '2211-2855', publisher: 'Elsevier' },
+  { name: 'Chemical Engineering Journal', issn: '1385-8947', publisher: 'Elsevier' },
+
+  // Optica / APS / AIP / IEEE
+  { name: 'Optica', issn: '2334-2536', publisher: 'Optica' },
+  { name: 'Photonics Research', issn: '2327-9125', publisher: 'Optica' },
+  { name: 'Optics Express', issn: '1094-4087', publisher: 'Optica' },
+  { name: 'Physical Review Letters', issn: '0031-9007', publisher: 'APS' },
+  { name: 'Physical Review Applied', issn: '2331-7019', publisher: 'APS' },
+  { name: 'Applied Physics Letters', issn: '0003-6951', publisher: 'AIP' },
+  { name: 'IEEE Journal of Selected Topics in Quantum Electronics', issn: '1077-260X', publisher: 'IEEE' },
+  { name: 'IEEE Electron Device Letters', issn: '0741-3106', publisher: 'IEEE' },
+];
+
+/**
+ * 实测稳定可达的出版商官方 RSS/RDF 直连源（抢先捕获刚 Online First 的正式论文）。
+ */
+export const PUBLISHER_FEEDS = [
+  { name: 'Advanced Materials', publisher: 'Wiley', url: 'https://onlinelibrary.wiley.com/feed/15214095/most-recent' },
+  { name: 'Advanced Functional Materials', publisher: 'Wiley', url: 'https://onlinelibrary.wiley.com/feed/16163028/most-recent' },
+  { name: 'Advanced Optical Materials', publisher: 'Wiley', url: 'https://onlinelibrary.wiley.com/feed/21951071/most-recent' },
+  { name: 'Small', publisher: 'Wiley', url: 'https://onlinelibrary.wiley.com/feed/16136829/most-recent' },
+  { name: 'Advanced Science', publisher: 'Wiley', url: 'https://onlinelibrary.wiley.com/feed/21983844/most-recent' },
+  { name: 'Laser & Photonics Reviews', publisher: 'Wiley', url: 'https://onlinelibrary.wiley.com/feed/18638899/most-recent' },
+  { name: 'Optica', publisher: 'Optica', url: 'https://opg.optica.org/rss/optica_feed.xml' },
+  { name: 'Optics Express', publisher: 'Optica', url: 'https://opg.optica.org/rss/opex_feed.xml' },
+  { name: 'Photonics Research', publisher: 'Optica', url: 'https://opg.optica.org/rss/prj_feed.xml' },
+  { name: 'Physical Review Letters', publisher: 'APS', url: 'https://feeds.aps.org/rss/recent/prl.xml' },
+  { name: 'Physical Review Applied', publisher: 'APS', url: 'https://feeds.aps.org/rss/recent/prapplied.xml' },
+  { name: 'Science', publisher: 'AAAS', url: 'https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science' },
+  { name: 'Science Advances', publisher: 'AAAS', url: 'https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv' },
 ];
 
 /**

@@ -1089,6 +1089,18 @@
   }
 
   // ==================== 数据源与个人备份模态框 ====================
+  const SOURCE_DISPLAY_NAMES = {
+    openalex: 'OpenAlex（主题+关键词双通道）',
+    crossref: 'Crossref 期刊检索',
+    journals: '主流顶刊 ISSN 监控（48+ 期刊）',
+    feeds: '出版商官方 Feed（Wiley/Optica/APS/Science）',
+    pubmed: 'PubMed (NCBI)',
+    europepmc: 'Europe PMC',
+    semanticscholar: 'Semantic Scholar',
+    arxiv: 'arXiv（仅见刊版）',
+    scholar: 'Google 学术',
+  };
+
   function openSourceModal() {
     const wrap = document.getElementById('source-stats-wrap');
     const stats = (state.meta && Array.isArray(state.meta.source_stats)) ? state.meta.source_stats : [];
@@ -1098,8 +1110,8 @@
     if (wrap) {
       const rows = stats.map((s) => `
         <tr>
-          <td><strong>${escapeHtml(s.source)}</strong></td>
-          <td>${s.ok ? '正常' : '异常'}</td>
+          <td><strong>${escapeHtml(SOURCE_DISPLAY_NAMES[s.source] || s.source)}</strong></td>
+          <td>${s.ok ? '正常' : '本次跳过'}</td>
           <td class="n num">${s.count ?? 0}</td>
           <td class="n num">${s.dropped ?? 0}</td>
         </tr>

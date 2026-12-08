@@ -49,6 +49,11 @@ function publishedLabel(raw) {
 const KNOWN_PUBLISHED_SOURCES = new Set([
   'openalex',
   'crossref',
+  'journals',
+  'feeds',
+  'publisher-feed',
+  'pubmed',
+  'europepmc',
   'semanticscholar',
   'arxiv',
   'arxiv-doi',

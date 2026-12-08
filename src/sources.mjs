@@ -10,7 +10,11 @@
 import { DEFAULT_SOURCES, SOURCE_IDS, SOURCE_LABELS } from './config.mjs';
 import { fetchArxivPublished } from './arxiv.mjs';
 import { fetchCrossrefWorks } from './crossref-works.mjs';
+import { fetchEuropePmcWorks } from './europepmc.mjs';
+import { fetchWatchedJournals } from './journal-watch.mjs';
 import { fetchWorks } from './openalex.mjs';
+import { fetchPublisherFeeds } from './publisher-feeds.mjs';
+import { fetchPubMedWorks } from './pubmed.mjs';
 import { fetchScholarPublished, scholarEnabled } from './scholar.mjs';
 import { fetchS2Bulk } from './semanticscholar.mjs';
 import { hasPreprintDoi, hasPreprintVenue } from './published.mjs';
@@ -27,6 +31,14 @@ const RUNNERS = {
     })),
   crossref: ({ fromDate, toDate, log }) =>
     fetchCrossrefWorks({ fromDate, toDate, log }).then((r) => ({ works: r.works, total: r.total, dropped: 0 })),
+  journals: ({ fromDate, toDate, log }) =>
+    fetchWatchedJournals({ fromDate, toDate, log }).then((r) => ({ works: r.works, total: r.total, dropped: 0 })),
+  feeds: ({ fromDate, log }) =>
+    fetchPublisherFeeds({ fromDate, log }).then((r) => ({ works: r.works, total: r.total, dropped: 0 })),
+  pubmed: ({ fromDate, toDate, log }) =>
+    fetchPubMedWorks({ fromDate, toDate, log }).then((r) => ({ works: r.works, total: r.total, dropped: 0 })),
+  europepmc: ({ fromDate, toDate, log }) =>
+    fetchEuropePmcWorks({ fromDate, toDate, log }).then((r) => ({ works: r.works, total: r.total, dropped: 0 })),
   semanticscholar: ({ fromDate, log }) =>
     fetchS2Bulk({ since: fromDate, log }).then((r) => ({ works: r.works, total: r.total, dropped: 0 })),
   arxiv: ({ fromDate, log }) =>
