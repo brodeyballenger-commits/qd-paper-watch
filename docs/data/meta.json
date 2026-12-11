@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-10T10:00:58.839Z",
-  "count": 710,
+  "generated_at": "2026-12-11T11:12:38.431Z",
+  "count": 723,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 3840,
-    "deduped": 2447,
-    "out_of_window": 7,
-    "published": 710,
-    "published_dropped": 0,
-    "kept": 139,
-    "added": 9,
-    "updated": 17,
-    "unchanged": 113,
+    "fetched": 4160,
+    "deduped": 2702,
+    "out_of_window": 6,
+    "published": 723,
+    "published_dropped": 10,
+    "kept": 174,
+    "added": 14,
+    "updated": 15,
+    "unchanged": 145,
     "preprint_merged": 0,
-    "llm_generated": 25,
+    "llm_generated": 28,
     "llm_failed": 0,
     "pending_summary": 0,
     "qled_focus": 213,
     "non_research_pruned": 1,
-    "journal_metrics_hit": 597,
-    "tier1_total": 232
+    "journal_metrics_hit": 610,
+    "tier1_total": 235
   },
   "source": "OpenAlex（主题+关键词双通道） + Crossref 期刊检索 + 主流顶刊 ISSN 定向监控 + 出版商官方期刊 Feed + PubMed (NCBI) + Europe PMC + Semantic Scholar + arXiv（仅见刊版）",
   "sources": [
@@ -59,18 +59,18 @@
   "source_stats": [
     {
       "source": "openalex",
-      "ok": false,
-      "count": 0,
-      "total": 0,
+      "ok": true,
+      "count": 286,
+      "total": 276,
       "dropped": 0,
-      "partial": false,
-      "error": "请求失败：OpenAlex works 第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remai"
+      "partial": true,
+      "error": null
     },
     {
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 4869,
+      "total": 4994,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -78,8 +78,8 @@
     {
       "source": "journals",
       "ok": true,
-      "count": 340,
-      "total": 360,
+      "count": 347,
+      "total": 374,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -87,8 +87,8 @@
     {
       "source": "feeds",
       "ok": true,
-      "count": 1646,
-      "total": 1646,
+      "count": 1660,
+      "total": 1660,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -96,26 +96,26 @@
     {
       "source": "pubmed",
       "ok": true,
-      "count": 22,
-      "total": 22,
+      "count": 23,
+      "total": 23,
       "dropped": 0,
       "partial": false,
       "error": null
     },
     {
       "source": "europepmc",
-      "ok": false,
-      "count": 0,
-      "total": 0,
+      "ok": true,
+      "count": 15,
+      "total": 18,
       "dropped": 0,
       "partial": false,
-      "error": "请求失败：Europe PMC 检索。已重试 2 次，最后一次错误：The operation was aborted due to timeout"
+      "error": null
     },
     {
       "source": "semanticscholar",
       "ok": true,
-      "count": 32,
-      "total": 21,
+      "count": 29,
+      "total": 19,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -131,7 +131,7 @@
     }
   ],
   "include_preprints": false,
-  "published_count": 710,
+  "published_count": 723,
   "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
