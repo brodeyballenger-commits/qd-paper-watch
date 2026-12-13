@@ -1,6 +1,6 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-12T11:33:48.026Z",
+  "generated_at": "2026-12-13T09:18:59.773Z",
   "count": 730,
   "window_days": 14,
   "directions": [
@@ -27,17 +27,17 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 4261,
-    "deduped": 2778,
-    "out_of_window": 6,
+    "fetched": 4207,
+    "deduped": 2756,
+    "out_of_window": 7,
     "published": 730,
-    "published_dropped": 10,
-    "kept": 174,
-    "added": 8,
-    "updated": 2,
-    "unchanged": 164,
+    "published_dropped": 9,
+    "kept": 171,
+    "added": 1,
+    "updated": 1,
+    "unchanged": 169,
     "preprint_merged": 0,
-    "llm_generated": 9,
+    "llm_generated": 1,
     "llm_failed": 0,
     "pending_summary": 0,
     "qled_focus": 214,
@@ -60,8 +60,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 314,
-      "total": 301,
+      "count": 291,
+      "total": 286,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -70,7 +70,7 @@
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 5072,
+      "total": 5066,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -78,8 +78,8 @@
     {
       "source": "journals",
       "ok": true,
-      "count": 351,
-      "total": 384,
+      "count": 348,
+      "total": 382,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -87,8 +87,8 @@
     {
       "source": "feeds",
       "ok": true,
-      "count": 1731,
-      "total": 1731,
+      "count": 1730,
+      "total": 1730,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -96,8 +96,8 @@
     {
       "source": "pubmed",
       "ok": true,
-      "count": 24,
-      "total": 24,
+      "count": 23,
+      "total": 23,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -105,20 +105,20 @@
     {
       "source": "europepmc",
       "ok": true,
-      "count": 13,
-      "total": 16,
+      "count": 15,
+      "total": 19,
       "dropped": 0,
       "partial": false,
       "error": null
     },
     {
       "source": "semanticscholar",
-      "ok": true,
-      "count": 28,
-      "total": 17,
+      "ok": false,
+      "count": 0,
+      "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": null
+      "error": "请求失败：Semantic Scholar bulk「QD-LED quantum dot display」第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
     },
     {
       "source": "arxiv",
