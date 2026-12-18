@@ -1,7 +1,585 @@
 {
-  "generated_at": "2026-12-17T01:57:05.208Z",
-  "count": 757,
+  "generated_at": "2026-12-18T01:02:45.995Z",
+  "count": 767,
   "papers": [
+    {
+      "id": "10.1039/d6tc02277d",
+      "doi": "10.1039/d6tc02277d",
+      "doi_url": "https://doi.org/10.1039/d6tc02277d",
+      "title": "Efficient weak-light detection via photovoltage mode in trap-passivated lead sulfide quantum dot photodetectors",
+      "title_zh": "通过光电压模式实现弱光高效探测的陷阱钝化硫化铅量子点光电探测器",
+      "title_key": "efficientweaklightdetectionviaphotovoltagemodeintrappassivatedleadsulfidequantumdotphotodetectors",
+      "authors": [
+        "Akshaykumar Dipchand Salunke",
+        "Santanu Pradhan"
+      ],
+      "venue": "Journal of Materials Chemistry C",
+      "issn_l": "2050-7526",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref",
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-01-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-18",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "PbS–CsPbBr 3 nanoscale ensemble shows superior broadband low-light detection capabilities in photovoltage mode compared to the pristine PbS quantum dots-based devices, due to efficient surface trap passivation and reduced non-radiative recombination.",
+      "abstract_hash": "1baf8ef6716fe9d99a95f32e3bc3d936f7063ca12a4b9cef5d27ff3184c58ba0",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 3,
+      "novelty_reason": "用钙钛矿钝化 PbS 陷阱并结合光电压模式提升弱光探测，思路合理但属已有策略在新体系上的验证，摘要未给出量化性能突破。",
+      "innovation_zh": "这篇工作把 PbS 量子点与 CsPbBr3 组成纳米尺度复合体系，用 CsPbBr3 钝化 PbS 表面陷阱、抑制非辐射复合，并在光电压模式下工作，从而在弱光条件下实现比原始 PbS 量子点器件更优的宽谱低光探测。摘要只给出了这一相对性能结论，没有给出探测率、响应度或弱光阈值等具体数值，因此具体提升幅度无法判断。",
+      "method_zh": "构建 PbS–CsPbBr3 纳米复合体系，通过表面陷阱钝化降低非辐射复合，并以光电压模式而非光电流模式读取信号。",
+      "keywords_zh": [
+        "PbS 量子点",
+        "CsPbBr3",
+        "陷阱钝化",
+        "光电压模式",
+        "弱光探测"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:15.680Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 6.4,
+      "journal_tier": 2
+    },
+    {
+      "id": "10.1039/d6mh01362g",
+      "doi": "10.1039/d6mh01362g",
+      "doi_url": "https://doi.org/10.1039/d6mh01362g",
+      "title": "Surface chemistry of zirconia and hafnia colloidal nanocrystals: from fundamentals to applications",
+      "title_zh": "氧化锆与氧化铪胶体纳米晶的表面化学：从基础到应用",
+      "title_key": "surfacechemistryofzirconiaandhafniacolloidalnanocrystalsfromfundamentalstoapplications",
+      "authors": [
+        "David E. Salazar Marcano",
+        "Elizaveta Maksimova",
+        "Ian Chaon",
+        "et al."
+      ],
+      "venue": "Materials Horizons",
+      "issn_l": "2051-6347",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-01-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-18",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Surface engineering of zirconia and hafnia nanocrystals is key for their many different applications in medicine, imaging, (opto)electronics, and catalysis. This starts with understanding their surface chemistry under different solution conditions.",
+      "abstract_hash": "35fbd8895418a574fa50ccfcf65b371ac6a34046de74d8b285600800252dc790",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 2,
+      "novelty_reason": "属于综述性总结，摘要未体现新机制、新结构或性能突破，创新性有限。",
+      "innovation_zh": "这是一篇综述，聚焦氧化锆（ZrO2）和氧化铪（HfO2）胶体纳米晶的表面化学，强调表面工程是其在医学、成像、（光）电子和催化等领域应用的关键，并指出理解不同溶液条件下的表面化学是起点。摘要信息有限，未给出具体的新方法、新结构或性能数据，因此无法判断其具体创新点。",
+      "method_zh": "综述性梳理，围绕不同溶液条件下 ZrO2/HfO2 纳米晶的表面化学及其表面工程策略展开。",
+      "keywords_zh": [
+        "氧化锆",
+        "氧化铪",
+        "胶体纳米晶",
+        "表面化学",
+        "表面工程"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:15.253Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 12.2,
+      "journal_tier": 1
+    },
+    {
+      "id": "10.1038/s41467-026-81151-x",
+      "doi": "10.1038/s41467-026-81151-x",
+      "doi_url": "https://doi.org/10.1038/s41467-026-81151-x",
+      "title": "All-solution-processed tandem quantum-dot light-emitting diodes with exceptional efficiency and stability",
+      "title_zh": "全溶液法制备的高效率、高稳定性叠层量子点发光二极管",
+      "title_key": "allsolutionprocessedtandemquantumdotlightemittingdiodeswithexceptionalefficiencyandstability",
+      "authors": [
+        "Xuelian Pu",
+        "Dawei Yang",
+        "Daocheng Pan",
+        "et al."
+      ],
+      "venue": "Nature Communications",
+      "issn_l": "2041-1723",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref",
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-18",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-18",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "display",
+        "qled"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "摘要缺失，无法评估创新性。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "数据库未收录摘要，无法判断具体器件结构与工艺细节。",
+      "keywords_zh": [
+        "量子点发光二极管",
+        "叠层器件",
+        "全溶液法",
+        "效率",
+        "稳定性"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:14.238Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 14.7,
+      "journal_tier": 1
+    },
+    {
+      "id": "10.1021/acsenergylett.6c03568",
+      "doi": "10.1021/acsenergylett.6c03568",
+      "doi_url": "https://doi.org/10.1021/acsenergylett.6c03568",
+      "title": "Colloidal Quantum Dot Solar Cells Beyond the Efficiency Race",
+      "title_zh": "超越效率竞赛的胶体量子点太阳能电池",
+      "title_key": "colloidalquantumdotsolarcellsbeyondtheefficiencyrace",
+      "authors": [
+        "Yi Zhuang",
+        "Junxiao Zhang",
+        "Shuhua Chen",
+        "et al."
+      ],
+      "venue": "ACS Energy Letters",
+      "issn_l": "2380-8195",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref",
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Colloidal quantum dot (CQD) solar cells combine tunable absorption and surface chemistry with solution processing. However, their value depends on whether these advantages can meet the electrical, optical, and mechanical demands of a given application. This perspective argues that the intended use, not a single efficiency number, should determine which losses matter most and which materials challenges to address. From this perspective, we compare infrared, semitransparent, lightweight, and indoor devices. A Pb-chalcogenide bottom cell must generate more power than the integration losses it introduces; semitransparent and lightweight devices must continue to work after contacts and encapsulation are added; and indoor devices must match the lamp spectrum while minimizing shunt and contact losses. These cases highlight shared priorities: passivation balanced against interdot transport, stability under operating stress, and reproducible ink chemistry across larger areas. Framing losses by application makes efficiency figures comparable and translates application requirements into material targets.",
+      "abstract_hash": "786f08e0996b28d6cc756c90fb0eee5545992c4dfc7c1b5cddc8558fd4f6c9fa",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 2,
+      "novelty_reason": "属于观点/框架性文章，提出按应用场景组织损耗分析的思路，但没有新器件、新材料或实验数据。",
+      "innovation_zh": "这是一篇观点文章，核心主张是 CQD 太阳能电池的评价不应只看单一效率数字，而应由目标应用场景决定哪些损耗最关键、哪些材料问题优先解决。文章对比了红外、半透明、轻量化和室内四类器件：Pb-硫族化合物底电池的发电量必须超过其引入的集成损耗；半透明与轻量器件在加上电极和封装后仍需正常工作；室内器件需匹配灯光光谱并抑制并联与接触损耗。由此归纳出三个共性优先项：钝化与点间输运之间的平衡、工作应力下的稳定性、大面积下可重复的墨水化学。",
+      "method_zh": "以 perspective 形式按应用场景分类梳理损耗来源，把应用需求转译为材料层面的目标，使不同工作的效率数据具备可比性。",
+      "keywords_zh": [
+        "胶体量子点",
+        "太阳能电池",
+        "半透明器件",
+        "室内光伏",
+        "损耗分析"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:17.200Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 19.3,
+      "journal_tier": 1
+    },
+    {
+      "id": "10.1103/m11r-22tq",
+      "doi": "10.1103/m11r-22tq",
+      "doi_url": "https://doi.org/10.1103/m11r-22tq",
+      "title": "Cavity-QED analysis of InAs quantum-dot single photon production",
+      "title_zh": "InAs 量子点单光子产生的腔 QED 分析",
+      "title_key": "cavityqedanalysisofinasquantumdotsinglephotonproduction",
+      "authors": [
+        "W. W. Chow",
+        "S. Peana",
+        "D. I. Herman",
+        "et al."
+      ],
+      "venue": "Physical Review A",
+      "issn_l": "2469-9926",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "quantuminfo"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "数据库未收录摘要，无法评估创新性。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "数据库未收录摘要，无法判断具体方法或器件结构。",
+      "keywords_zh": [
+        "InAs 量子点",
+        "单光子源",
+        "腔 QED",
+        "量子信息"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:16.413Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 2.6,
+      "journal_tier": 3
+    },
+    {
+      "id": "10.1103/kzml-b12g",
+      "doi": "10.1103/kzml-b12g",
+      "doi_url": "https://doi.org/10.1103/kzml-b12g",
+      "title": "Toward quantum-dot detectors as barcodes for dark matter interactions",
+      "title_zh": "面向暗物质相互作用条形码的量子点探测器",
+      "title_key": "towardquantumdotdetectorsasbarcodesfordarkmatterinteractions",
+      "authors": [
+        "Marek Matas",
+        "Andrea Gallo Rosso",
+        "Antonio Cammarata",
+        "et al."
+      ],
+      "venue": "Physical Review D",
+      "issn_l": "2470-0010",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "detection"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "无摘要，无法评估创新性。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "数据库未收录摘要，无法判断具体方法与器件结构。",
+      "keywords_zh": [
+        "量子点探测器",
+        "暗物质",
+        "条形码",
+        "粒子探测"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:16.470Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z"
+    },
+    {
+      "id": "10.1021/jacs.6c16542",
+      "doi": "10.1021/jacs.6c16542",
+      "doi_url": "https://doi.org/10.1021/jacs.6c16542",
+      "title": "From Halide Exchange to Ion Interdiffusion: Entropy-Driven Dynamics in CsPbBr3– x Cl x Perovskite Quantum Dots",
+      "title_zh": "从卤素交换到离子互扩散：CsPbBr3–xClx 钙钛矿量子点中的熵驱动动力学",
+      "title_key": "fromhalideexchangetoioninterdiffusionentropydrivendynamicsincspbbr3xclxperovskitequantumdots",
+      "authors": [
+        "Lena S. Stickel",
+        "Lydia Glas",
+        "Ekaterina Kostyurina",
+        "et al."
+      ],
+      "venue": "Journal of the American Chemical Society",
+      "issn_l": "0002-7863",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref",
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Metal halide perovskite quantum dots (MHP-QDs) combine exceptional optoelectronic properties with a soft ionic lattice that enables postsynthetic anion exchange at room temperature. While this process is widely used for bandgap and photoluminescence (PL) modulation, its thermodynamic driving forces and kinetic limitations remain poorly understood in nanocrystals and QDs. Here, we investigate the chloride exchange in CsPb(Br:Cl)3-QDs using in situ absorption spectroscopy, allowing direct monitoring of the thermodynamic and kinetic driving forces. This reveals no thermodynamic preference for either halide, resulting in a uniform anion distribution between solution and QDs. Temperature-dependent in situ absorption spectroscopy establishes that anion exchange is entropy-driven. Furthermore, anion exchange performed on different QD sizes pinpoints that anion diffusion through the QD is the rate-determining step, with a high interdiffusion coefficient. Finally, using different chloride sources, altering the QD composition, or using iodide-based anion exchanges reveals that the entropy-driven anion exchange is highly sensitive to both the halide source and MHP composition and is not generalizable for all MHP compositions. This work, therefore, not only provides a fundamental understanding of the anion exchange in CsPb(Br:Cl)3-QDs but also highlights their potential for emerging applications such as memristors and electronic ratchets.",
+      "abstract_hash": "174b706898b697558ae0e72255496eea0171f5ebefcc9e09fb9735aba6ffc2b1",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "materials",
+        "detection"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "把卤素交换的驱动力从经验操作推进到熵驱动的定量热力学/动力学图像，并明确内部扩散为决速步，属于机制层面的新认识。",
+      "innovation_zh": "这篇工作用原位吸收光谱直接追踪 CsPb(Br:Cl)3 量子点中的氯交换过程，发现两种卤素之间没有热力学偏好，溶液与量子点间形成均匀的阴离子分布，并通过变温原位吸收光谱确认该交换是熵驱动的。进一步在不同尺寸量子点上做交换，确定阴离子在量子点内部的扩散是决速步，且互扩散系数较高。作者还通过更换氯源、改变量子点组成以及改用碘基交换，说明这种熵驱动交换对卤素源和 MHP 组成高度敏感、不能推广到所有 MHP 组成。",
+      "method_zh": "采用原位吸收光谱（含变温测量）实时监测 CsPb(Br:Cl)3 量子点的氯交换热力学与动力学，并结合不同量子点尺寸、不同卤素源和不同组成的对照实验。",
+      "keywords_zh": [
+        "钙钛矿量子点",
+        "阴离子交换",
+        "熵驱动",
+        "互扩散",
+        "原位吸收光谱"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:18.785Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 14.4,
+      "journal_tier": 1
+    },
+    {
+      "id": "10.1364/oe.622021",
+      "doi": "10.1364/oe.622021",
+      "doi_url": "https://doi.org/10.1364/oe.622021",
+      "title": "All mid-infrared fiber-based CPA laser system and harmonic generation on ZnSe crystal surfaces",
+      "title_zh": "全中红外光纤基 CPA 激光系统及 ZnSe 晶体表面的谐波产生",
+      "title_key": "allmidinfraredfiberbasedcpalasersystemandharmonicgenerationonznsecrystalsurfaces",
+      "authors": [
+        "Alexis Seguin",
+        "Vincent Boulanger",
+        "Philippe Lassonde",
+        "et al."
+      ],
+      "venue": "Optics Express",
+      "issn_l": "1094-4087",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "display",
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "数据库未收录摘要，无法评估创新性。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "数据库未收录摘要，无法判断具体方法与器件结构。",
+      "keywords_zh": [
+        "中红外激光",
+        "光纤激光",
+        "CPA",
+        "ZnSe",
+        "谐波产生"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:17.306Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 3.8,
+      "journal_tier": 2
+    },
+    {
+      "id": "10.1021/acsphotonics.6c02802",
+      "doi": "10.1021/acsphotonics.6c02802",
+      "doi_url": "https://doi.org/10.1021/acsphotonics.6c02802",
+      "title": "Amplified Spontaneous Emission-Driven Ultrafast Polarization Switching in Oriented Quasi-2D Perovskite Nanoplatelet Films",
+      "title_zh": "取向准二维钙钛矿纳米片薄膜中放大自发辐射驱动的超快偏振切换",
+      "title_key": "amplifiedspontaneousemissiondrivenultrafastpolarizationswitchinginorientedquasi2dperovskitenanoplateletfilms",
+      "authors": [
+        "Binhe Li",
+        "Wei Yuan",
+        "Long Tian",
+        "et al."
+      ],
+      "venue": "ACS Photonics",
+      "issn_l": "2330-4022",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Developing waveplate-free, dynamically switchable polarized light sources is crucial for compact photonic integration. Here, we demonstrate pump-driven ultrafast polarization switching in highly oriented quasi-2D perovskite nanoplatelet films. Spontaneous edge emission is dominated by the contribution from vertical dipoles, producing p-polarized light. Above an amplified spontaneous emission threshold of 6.47 μJ·cm−2, the emission abruptly switches to s-polarization, achieving a high linear degree of polarization of +91.39%. Ultrafast spectroscopy and optical modeling reveal that asymmetric waveguide confinement favors the s-polarized mode, enabling horizontal dipoles to rapidly deplete the shared population inversion within picoseconds. This work clarifies nonlinear carrier-photon coupling in anisotropic nanostructures and offers an intrinsic route toward switchable linearly polarized light sources.",
+      "abstract_hash": "613f15c8e7e37502e3539437568d932488b2f8a0e37182f6e383c95cc5859807",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "提出无需波片、由 ASE 阈值触发的本征偏振切换机制，并给出皮秒级动力学解释与 +91.39% 的线偏振度，属于明确的新策略与显著性能表现。",
+      "innovation_zh": "在高度取向的准二维钙钛矿纳米片薄膜中实现了泵浦驱动的超快偏振切换：自发边发射由垂直偶极子主导，呈 p 偏振；当泵浦超过 6.47 μJ·cm−2 的 ASE 阈值后，发射突变为 s 偏振，线偏振度达 +91.39%。超快光谱与光学建模表明，非对称波导限制偏好 s 偏振模式，使水平偶极子在皮秒尺度内快速耗尽共享的粒子数反转，从而解释了这一非线性载流子-光子耦合机制。",
+      "method_zh": "采用高度取向的准二维钙钛矿纳米片薄膜作为增益介质，通过泵浦功率调控边发射偏振，并结合超快光谱与光学建模分析波导模式限制与偶极子取向的作用。",
+      "keywords_zh": [
+        "准二维钙钛矿",
+        "纳米片薄膜",
+        "放大自发辐射",
+        "偏振切换",
+        "超快光谱"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:18.327Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 6.5,
+      "journal_tier": 2
+    },
+    {
+      "id": "10.1021/acsami.6c13643",
+      "doi": "10.1021/acsami.6c13643",
+      "doi_url": "https://doi.org/10.1021/acsami.6c13643",
+      "title": "Pushing PbS Quantum Dots into the Extended Short-Wavelength Infrared Beyond 2600 nm",
+      "title_zh": "将 PbS 量子点推向 2600 nm 以上的扩展短波红外",
+      "title_key": "pushingpbsquantumdotsintotheextendedshortwavelengthinfraredbeyond2600nm",
+      "authors": [
+        "Lingfeng Ye",
+        "Yunxiang Di",
+        "Kun Ba",
+        "et al."
+      ],
+      "venue": "ACS Applied Materials & Interfaces",
+      "issn_l": "1944-8244",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Extended short-wave infrared (eSWIR; 2000−3000 nm) photodetection underpins hyperspectral imaging, environmental monitoring, and all-weather vision, yet low-cost, scalable high-specific-detectivity photodetection beyond 2500 nm remains a persistent bottleneck for conventional optoelectronic systems. Herein, we demonstrate high-performance eSWIR photodiodes based on 18.8 nm monodisperse giant PbS colloidal quantum dots (CQDs) with photoresponse extending to 2600 nm. We establish a threshold-locked multi-step hot-injection strategy to decouple nucleation and homogeneous epitaxial growth. Strictly confining precursors within the growth window suppresses secondary nucleation, yielding CQDs with weak quantum confinement effects and a first excitonic absorption peak at 2605 nm. To mitigate surface defects of oversized PbS CQDs, we further introduce a solid-phase ligand-exchange strategy featuring dual crystal-facet passivation. The treatment improves charge transport in the CQD films and is proposed to passivate both polar (111) and nonpolar (100) facets. Optimized p−i−n heterojunction photodiodes exhibit a room-temperature specific detectivity of 1.9 × 109 cm·W−1·Hz1/2 at 2350 nm, paired with a fast response time of 6.8 μs and a −3 dB bandwidth of 105 kHz. This solution-processable, scalable platform narrows the persistent performance divide between CQDs and epitaxial infrared counterparts.",
+      "abstract_hash": "ad6e999372bb0f8d9281841989e04099e483605b56299dec7744f62913c346b6",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "detection",
+        "materials"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "用阈值锁定多步热注入实现超大尺寸单分散 PbS 量子点并将响应推至 2600 nm，配合双晶面钝化配体交换，属明确的新合成与钝化策略并带来可量化的探测性能。",
+      "innovation_zh": "针对 2500 nm 以上低成本、可规模化高比探测率探测的瓶颈，作者用 18.8 nm 单分散巨型 PbS 胶体量子点把光响应推到 2600 nm，第一激子吸收峰位于 2605 nm。合成上提出阈值锁定的多步热注入策略，把成核与同质外延生长解耦，通过严格限制前驱体在生长窗口内抑制二次成核，得到量子限域效应较弱的超大尺寸量子点。表面处理上引入双晶面钝化的固相配体交换，同时钝化极性 (111) 与非极性 (100) 晶面，改善薄膜电荷输运。优化后的 p−i−n 异质结光电二极管在 2350 nm 处室温比探测率达 1.9 × 10^9 cm·W⁻¹·Hz^1/2，响应时间 6.8 μs，−3 dB 带宽 105 kHz。",
+      "method_zh": "采用阈值锁定的多步热注入合成 18.8 nm 单分散 PbS 胶体量子点，再以双晶面钝化的固相配体交换处理表面，构建 p−i−n 异质结光电二极管。",
+      "keywords_zh": [
+        "PbS 胶体量子点",
+        "扩展短波红外",
+        "光电二极管",
+        "配体交换",
+        "比探测率"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:20.836Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-18T01:02:45.995Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 8.3,
+      "journal_tier": 2
+    },
     {
       "id": "10.1016/j.optlastec.2026.117358",
       "doi": "10.1016/j.optlastec.2026.117358",
@@ -61,6 +639,123 @@
       "journal_tier": 2
     },
     {
+      "id": "10.1103/83cz-wngg",
+      "doi": "10.1103/83cz-wngg",
+      "doi_url": "https://doi.org/10.1103/83cz-wngg",
+      "title": "Tunable g factors of hybridized orbitals in a quantum dot molecule",
+      "title_zh": "量子点分子中杂化轨道的可调 g 因子",
+      "title_key": "tunablegfactorsofhybridizedorbitalsinaquantumdotmolecule",
+      "authors": [
+        "Michelle Lienhart",
+        "Krzysztof Gawarecki",
+        "Pavel Daskalov",
+        "et al."
+      ],
+      "venue": "Physical Review B",
+      "issn_l": "2469-9950",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex",
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "The ability to control the g factors of orbital spin states in optically active quantum dot molecules (QDMs) is a prerequisite for the high-fidelity generation of multiphotonic cluster states with higher-dimensional entanglement structure. Protocols that rely on two coupled spins require knowledge of the g factor and its dependence on external control parameters. Mismatches in the g factor between tunnel-coupled dots introduce unwanted dephasing of coupled spin states, making precise characterization and voltage control essential. Here, we measure the gate-voltage dependence of the electron and hole g factors of negatively charged trions X − in a single InGaAs QDM using polarization-resolved magnetophotoluminescence spectroscopy. The electron g factor exhibits a pronounced steplike change at the tunneling resonance, shifting from g e = − 0.336 ± 0.008 to g e = − 0.389 ± 0.003 , providing a direct spectroscopic fingerprint of molecular orbital formation and a shift of the wave-function localization from the lower to the upper dot. In contrast, the hole g factor remains nearly constant at g h ≈ 0.094 ± 0.007 , exhibiting a weak modulation near the anticrossing voltages attributed to Coulomb-mediated deformation of the wave function by the tunneling electron. Our results for g e are quantitatively reproduced by an eight-band k · p model, establishing electric-field control of the trion g factors as a practical tool for tuning the Zeeman splitting of individual dots and opening pathways toward the deterministic generation of two-dimensional photonic cluster states.",
+      "abstract_hash": "c25dfb8753c383fa2c3af2b9415254f7e81d3e3a2489ba50682220794d23c794",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "quantuminfo",
+        "display",
+        "materials"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "首次在单个量子点分子中给出隧穿共振处电子 g 因子的台阶式跳变作为分子轨道形成的直接谱学证据，并实现电场对三激子 g 因子的调控，有明确的新物理观测与器件调控意义。",
+      "innovation_zh": "在单个 InGaAs 量子点分子中，用偏振分辨磁光致发光谱测量了负三激子 X− 的电子和空穴 g 因子随栅压的变化。关键发现是电子 g 因子在隧穿共振处出现明显的台阶式跳变，从 ge = −0.336 ± 0.008 变为 −0.389 ± 0.003，这直接给出了分子轨道形成的谱学指纹，并反映波函数局域位置从下点转移到上点；空穴 g 因子则基本保持在 gh ≈ 0.094 ± 0.007，仅在反交叉电压附近有微弱调制，作者将其归因于隧穿电子通过库仑作用对波函数的形变。八带 k·p 模型定量复现了电子 g 因子的结果，说明电场调控三激子 g 因子可作为调节单点 Zeeman 劈裂的实用手段。",
+      "method_zh": "对单个 InGaAs 量子点分子中的负三激子 X− 做偏振分辨磁光致发光谱测量，提取电子与空穴 g 因子随栅压的依赖关系，并用八带 k·p 模型进行定量对照。",
+      "keywords_zh": [
+        "量子点分子",
+        "g 因子",
+        "三激子",
+        "磁光致发光",
+        "分子轨道杂化"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:20.731Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-02T17:04:59.898Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 3.7,
+      "journal_tier": 2
+    },
+    {
+      "id": "10.1139/cjc-2026-0153",
+      "doi": "10.1139/cjc-2026-0153",
+      "doi_url": "https://doi.org/10.1139/cjc-2026-0153",
+      "title": "Electrochemical and electrochemiluminescent studies of InP/ZnSe/ZnSeS/ZnS quantum dots with mechanistic considerations",
+      "title_zh": "InP/ZnSe/ZnSeS/ZnS 量子点的电化学与电致化学发光研究及机理探讨",
+      "title_key": "electrochemicalandelectrochemiluminescentstudiesofinpznseznsesznsquantumdotswithmechanisticconsiderations",
+      "authors": [
+        "Jessica E. M. Winslade",
+        "Mingyue Chen",
+        "Tianyu Wei",
+        "et al."
+      ],
+      "venue": "Canadian Journal of Chemistry",
+      "issn_l": "0008-4042",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex",
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2026-12-17",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-17",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Semiconductor quantum dots (QDs), particularly InP-based systems, are emerging as low-toxicity alternatives to cadmium-based systems, offering tunable emission and high photostability. However, their characteristics and effectiveness as electrochemiluminescence (ECL) luminophores remain underexplored. Here, we investigate the electrochemical and electrochemiluminescent properties of InP/ZnSe/ZnSeS/ZnS QDs in both annihilation and coreactant pathways using cyclic voltammetry, differential pulse voltammetry, potential pulsing, photoluminescence, ECL spectroscopy, and UV–Vis absorption. We identify crystallization-induced emission (CIE) within the ECL pathway, resulting in a crystallization-induced blueshift (CIBS) relative to photoluminescence, indicating improved passivation effects. To our knowledge, this work reports the first quantification of absolute ECL efficiency ( Φ ECL ) for InP/ZnSe/ZnSeS/ZnS QDs. A Φ ECL of the QD/benzoyl peroxide (BPO) system was determined to be (6.69 ± 0.02) × 10 −4 % using cyclic voltammetry, while 0.5 Hz potential pulsing increased the efficiency nearly eightfold to (5.38 ± 0.59) × 10 −3 %. This enhancement demonstrates that the ECL emission is strongly governed by kinetic factors, where rapid and simultaneous generation of radical species promotes efficient electron-transfer reactions, minimizing losses from radical decay and diffusion limitations. These results establish InP-based QDs as promising ECL emitters and provide mechanistic insight into how crystallization effects and electrochemical techniques jointly control emission efficiency, offering design principles for improved InP-based ECL systems.",
+      "abstract_hash": "40624b1c553272269f82f1103fc077d59fe83ec0ff870bf0c3b4510521b8e04d",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 4,
+      "novelty_reason": "首次给出该 InP 基量子点体系的绝对 ECL 效率定量，并提出结晶诱导蓝移与电位脉冲动力学调控的机理，属于明确的新策略加显著效率提升。",
+      "innovation_zh": "针对 InP 基量子点作为 ECL 发光体研究不足的问题，系统考察了 InP/ZnSe/ZnSeS/ZnS 量子点在湮灭和共反应剂两条路径下的电化学与 ECL 行为，并首次报道了该体系的绝对 ECL 效率定量结果：QD/过氧化苯甲酰（BPO）体系在循环伏安下为 (6.69 ± 0.02) × 10⁻⁴ %，改用 0.5 Hz 电位脉冲后提升近八倍至 (5.38 ± 0.59) × 10⁻³ %。作者还在 ECL 路径中识别出结晶诱导发光（CIE），表现为相对光致发光的结晶诱导蓝移（CIBS），并归因于钝化改善；效率提升则被解释为动力学因素主导，即快速同步产生自由基促进电子转移、减少自由基衰减和扩散损失。",
+      "method_zh": "采用循环伏安、差分脉冲伏安、电位脉冲、光致发光、ECL 光谱和 UV–Vis 吸收等手段，在湮灭与共反应剂（BPO）两种 ECL 路径下表征该核壳结构量子点。",
+      "keywords_zh": [
+        "InP 量子点",
+        "电致化学发光",
+        "结晶诱导发光",
+        "绝对 ECL 效率",
+        "电位脉冲"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:22.044Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-11T01:30:18.323Z",
+      "last_updated": "2026-12-18T01:02:45.995Z"
+    },
+    {
       "id": "10.1002/adfm.80291",
       "doi": "10.1002/adfm.80291",
       "doi_url": "https://doi.org/10.1002/adfm.80291",
@@ -78,7 +773,8 @@
       "source_type": "journal",
       "is_preprint": false,
       "sources": [
-        "journals"
+        "journals",
+        "feeds"
       ],
       "published": true,
       "published_source": "crossref",
@@ -115,7 +811,7 @@
       "llm_at": "2026-12-17T01:58:12.718Z",
       "pending_summary": false,
       "first_seen": "2026-12-17T01:57:05.208Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 18.5,
       "journal_tier": 1
     },
@@ -174,7 +870,7 @@
       "llm_at": "2026-12-17T01:58:12.663Z",
       "pending_summary": false,
       "first_seen": "2026-12-17T01:57:05.208Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -232,7 +928,7 @@
       "llm_at": "2026-12-16T09:40:37.829Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1007/s11814-026-00921-x",
@@ -252,7 +948,8 @@
       "source_type": "journal",
       "is_preprint": false,
       "sources": [
-        "crossref"
+        "crossref",
+        "openalex"
       ],
       "published": true,
       "published_source": "crossref",
@@ -261,7 +958,7 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-12-16",
-      "oa_status": null,
+      "oa_status": "closed",
       "pdf_url": null,
       "cited_by_count": 0,
       "abstract": null,
@@ -288,7 +985,7 @@
       "llm_at": "2026-12-16T09:40:36.615Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.5,
       "journal_tier": 3
     },
@@ -345,7 +1042,7 @@
       "llm_at": "2026-12-16T09:40:37.096Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -369,7 +1066,8 @@
       "sources": [
         "crossref",
         "journals",
-        "feeds"
+        "feeds",
+        "openalex"
       ],
       "published": true,
       "published_source": "crossref",
@@ -378,12 +1076,12 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-12-16",
-      "oa_status": null,
+      "oa_status": "hybrid",
       "pdf_url": null,
       "cited_by_count": 0,
       "abstract": "InAs quantum dots (QDs) have emerged as promising near and short‐wave infrared emitters for various applications in optoelectronics and biological imaging. To achieve narrow and intense photoluminescence, the precise engineering of their core/shell structure is required and interfacial oxidation, occurring due to water‐releasing side reactions during the shell growth, needs to be avoided. To meet these challenges, here a low‐temperature procedure exempt from any oxygen‐containing precursors for the synthesis of InAs/InP/ZnS core/shell/shell QDs is developed. In(I) halide has the double role of the indium precursor and mild reducing agent for the aminoarsine and ‐phosphine precursors. Zinc diethyldithiocarbamate is employed as single‐source ZnS precursor, making it possible to perform the shell growth at a temperature as low as 140°C. Synchrotron XPS analyses confirm the absence of interfacial oxidation and demonstrate a shift of the Fermi level after shell growth. Both the InP and ZnS shell thicknesses influence the photoluminescence quantum yield (PLQY), wavelength, and linewidth. Values up to 85% (PLQY) and down to 76 nm/103 meV (linewidth) have been obtained using optimized synthesis conditions. Ultrafast pump–probe spectroscopy shows that fast electron trapping persists in the InAs and InAs/InP QDs but is suppressed after ZnS shell growth.",
       "abstract_hash": "3f02e4605467cd3521771c1ca2c42c133e67b266a27834e395c9d0865024d83c",
-      "abstract_source": "crossref",
+      "abstract_source": "openalex",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -406,7 +1104,7 @@
       "llm_at": "2026-12-16T09:40:38.548Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8,
       "journal_tier": 2
     },
@@ -419,7 +1117,7 @@
       "title_key": "chiralityengineeringandspinselectiveoptoelectronicapplicationsofcolloidalquantumdots",
       "authors": [
         "Keon Woo Kim",
-        "Jin-Ha Hwang",
+        "Jinha Hwang",
         "Sohyun Yang",
         "et al."
       ],
@@ -428,7 +1126,8 @@
       "source_type": "journal",
       "is_preprint": false,
       "sources": [
-        "crossref"
+        "crossref",
+        "openalex"
       ],
       "published": true,
       "published_source": "crossref",
@@ -437,12 +1136,12 @@
       "pub_year": 2026,
       "date_suspect": false,
       "sort_date": "2026-12-16",
-      "oa_status": null,
-      "pdf_url": null,
+      "oa_status": "hybrid",
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/s11814-026-00909-7.pdf",
       "cited_by_count": 0,
       "abstract": "Growing interest in polarization-controlled photonics and spin-dependent optoelectronics has stimulated the development of chiral semiconductor QDs. These nanomaterials combine size-tunable optical properties with chiroptical and spin-selective functionalities, creating new opportunities for light-emitting, photodetection, and information-processing technologies. This review provides an overview of the fundamental principles of circular dichroism and circularly polarized luminescence, together with recent progress in chirality engineering of semiconductor QDs. Major strategies for transferring molecular or structural chirality to nanocrystals are discussed, including direct synthesis, post-synthetic surface modification, morphology control, and higher-order structural organization. The effects of ligand coordination and compatibility with different synthetic environments on chirality transfer are also discussed. Particular attention is given to metal-halide perovskite nanostructures, in which strong organic–inorganic coupling facilitates the transfer of chirality to electronic, excitonic, and spin states. Recent advances in circularly polarized light-emitting and photodetection devices demonstrate the potential of chiral QDs as active components for future polarization- and spin-resolved optoelectronics. Finally, key challenges in balancing chiroptical response, luminescence efficiency, charge transport, and structural and operational stability are highlighted. This review provides perspectives for the rational design of chiral QD materials and their integration into practical optoelectronic devices.",
       "abstract_hash": "5b5b6c32c16228c5944812d47aec05225cbd63559eb31d4592dc49884e2ee01f",
-      "abstract_source": "crossref",
+      "abstract_source": "openalex",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -465,7 +1164,7 @@
       "llm_at": "2026-12-16T09:40:39.004Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.5,
       "journal_tier": 3
     },
@@ -526,7 +1225,7 @@
       "llm_at": "2026-12-08T17:33:06.766Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -557,18 +1256,18 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "Metal halide perovskite nanocrystals hold great promise for low-cost optoelectronic and lasing applications, yet their integration into composite films is limited by poor stability under high excitation. We present a strategy to fabricate stable, ligand-free perovskite nanocrystal-based composites by combining lead-based metal-organic frameworks (MOFs) with methylammonium acetate ionic liquid. This single-step fabrication approach conducted in air yields compact, smooth (∼3 nm roughness), optically uniform composite films with a high perovskite incorporation level. These films exhibit broad spectral tunability over the 409-752 nm range, high photoluminescence quantum yields of up to 80%, and exceptional stability, maintaining > 80% emission intensity for over 190 h under elevated temperature and ultraviolet irradiation in air. Moreover, owing to efficient confinement and suppressed nonradiative losses, optimized composite films deliver a record modal gain of 1825 cm-1 at 350 µJ∙cm-2, which is among the highest values reported for perovskite nanocrystals. Our findings establish MOF-derived perovskite nanocrystal composites as a scalable platform for high-performance optoelectronics, paving the way toward practical perovskite-based lasers.",
-      "abstract_hash": "621964e1aae7d327072d481fc3a7aa0dd7743f9e20a1591684ec104b39877eae",
-      "abstract_source": "openalex",
+      "abstract": "Metal halide perovskite nanocrystals hold great promise for low-cost optoelectronic and lasing applications, yet their integration into composite films is limited by poor stability under high excitation. We present a strategy to fabricate stable, ligand-free perovskite nanocrystal-based composites by combining lead-based metal-organic frameworks (MOFs) with methylammonium acetate ionic liquid. This single-step fabrication approach conducted in air yields compact, smooth (∼3 nm roughness), optically uniform composite films with a high perovskite incorporation level. These films exhibit broad spectral tunability over the 409-752 nm range, high photoluminescence quantum yields of up to 80%, and exceptional stability, maintaining > 80% emission intensity for over 190 h under elevated temperature and ultraviolet irradiation in air. Moreover, owing to efficient confinement and suppressed nonradiative losses, optimized composite films deliver a record modal gain of 1825 cm-1 at 350 µJ∙cm-2, which is among the highest values reported for perovskite nanocrystals. Our findings establish MOF-derived perovskite nanocrystal composites as a scalable platform for high-performance optoelectronics, paving the way toward practical perovskite-based lasers.",
+      "abstract_hash": "c326742eb207a3bc4373c2202fb870fce9eea736a30734e3db9ccbd89e5363e0",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "display",
         "materials"
       ],
       "novelty_score": 4,
-      "novelty_reason": "MOF衍生加离子液体的无配体一步成膜策略同时解决了稳定性与高激发下的增益问题，并给出1825 cm⁻¹的模态增益这一突出指标。",
-      "innovation_zh": "针对钙钛矿纳米晶复合薄膜在高激发下稳定性差、难以集成的问题，作者用铅基金属有机框架（MOF）配合醋酸甲铵离子液体，在空气中一步法制备出无配体的钙钛矿纳米晶复合薄膜。薄膜表面粗糙度约3 nm、光学均匀且钙钛矿负载量高，发光覆盖409–752 nm，PLQY最高达80%，在空气高温加紫外照射下190 h以上仍保持>80%发光强度。优化后的薄膜在350 µJ·cm⁻²泵浦下实现1825 cm⁻¹的模态增益，摘要称其为钙钛矿纳米晶报道中的最高值之一。",
-      "method_zh": "以铅基MOF为前驱体，结合醋酸甲铵离子液体，在空气中单步成膜，得到无配体、致密光滑的钙钛矿纳米晶复合薄膜。",
+      "novelty_reason": "提出MOF衍生无配体复合薄膜的新制备策略，同时兼顾高稳定性与创纪录的模态增益，属于明确的新结构/新策略并带来显著性能提升。",
+      "innovation_zh": "针对钙钛矿纳米晶复合薄膜在高激发下稳定性差、难以集成的问题，作者用铅基MOF与醋酸甲铵离子液体一步法在空气中制备了无配体的钙钛矿纳米晶复合薄膜，薄膜致密光滑（粗糙度约3 nm）、光学均匀且钙钛矿负载量高。薄膜发光可在409–752 nm范围调谐，PLQY最高达80%，在空气、高温和紫外照射下190 h以上仍保持80%以上发光强度。优化后的薄膜在350 µJ·cm⁻²泵浦下实现1825 cm⁻¹的模态增益，为钙钛矿纳米晶报道的最高值之一。",
+      "method_zh": "将铅基金属有机框架（MOF）与醋酸甲铵离子液体结合，在空气中通过单步法制备无配体钙钛矿纳米晶复合薄膜。",
       "keywords_zh": [
         "钙钛矿纳米晶",
         "金属有机框架",
@@ -578,10 +1277,10 @@
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:12.382Z",
+      "llm_at": "2026-12-18T01:04:21.803Z",
       "pending_summary": false,
       "first_seen": "2026-12-17T01:57:05.208Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -641,7 +1340,7 @@
       "llm_at": "2026-12-16T09:40:39.009Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.8,
       "journal_tier": 2
     },
@@ -701,7 +1400,7 @@
       "llm_at": "2026-12-16T09:40:39.556Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.8,
       "journal_tier": 2
     },
@@ -734,7 +1433,7 @@
       "date_suspect": false,
       "sort_date": "2026-12-15",
       "oa_status": "hybrid",
-      "pdf_url": null,
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adem.71485",
       "cited_by_count": 0,
       "abstract": "The manufacturing process of patterned InP/ZnSe/ZnS quantum dot (QD) ultrathick films for color filters and QD thin films for QD‐based hybrid organic light‐emitting devices (QD‐OLED) is investigated by the triangular‐wave‐voltage applied electrophoretic deposition method (Tw‐EPD) with high material utilization efficiency. Ultrathick QD and ultrathin, uniform QD films with µm‐ and 10 nm‐order thicknesses, respectively, on the patterned ITO electrode can be formed by Tw‐EPD. The absorption coefficient of yellow–green InP/ZnSe/ZnS QD neat film can be estimated to be 10 3 to 10 4 cm −1 in the regions from blue to ultraviolet (UV) light owing to the smaller volume of InP core than that of ZnSe/ZnS shells. By patterning different ultrathick QD films on separate ITO electrodes, multicolor emission is achieved under UV irradiation, highlighting their potential as color filters. The deposition rate of film formation at lower voltages of Tw‐EPD is less than one layer per cycle of the triangle wave voltage, suggesting that a slow deposition rate is crucial for the formation of uniform films, which results in the yellow–green electroluminescence based on QD ultrathin film for QD‐OLED. This work is anticipated to be useful for the development of solution‐processed QD‐OLED, consisting of patterned QD films by in situ film‐thickness controllable Tw‐EPD.",
       "abstract_hash": "f4138d6936884819cb1401015faac6ea84f989c07d3f837c3109fa4fb35b75bd",
@@ -761,7 +1460,7 @@
       "llm_at": "2026-12-16T09:40:41.391Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1039/d6tc03561b",
@@ -820,7 +1519,7 @@
       "llm_at": "2026-12-15T15:51:05.246Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 6.4,
       "journal_tier": 2
     },
@@ -878,7 +1577,7 @@
       "llm_at": "2026-12-15T15:51:05.030Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/acsami.6c18661",
@@ -934,9 +1633,67 @@
       "llm_at": "2026-12-15T15:51:05.730Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.3,
       "journal_tier": 2
+    },
+    {
+      "id": "10.1016/j.mtsust.2026.101526",
+      "doi": "10.1016/j.mtsust.2026.101526",
+      "doi_url": "https://doi.org/10.1016/j.mtsust.2026.101526",
+      "title": "Perovskite quantum dot-based nanocomposites: In-Situ fabrication and emerging applications in energy conversion, catalysis and environment",
+      "title_zh": "钙钛矿量子点基纳米复合材料：原位制备及其在能量转换、催化与环境领域的应用",
+      "title_key": "perovskitequantumdotbasednanocompositesinsitufabricationandemergingapplicationsinenergyconversioncatalysisandenvironment",
+      "authors": [
+        "Ayesha Azhar",
+        "Muhammad Kashif Aslam",
+        "Sami Ullah",
+        "et al."
+      ],
+      "venue": "Materials Today Sustainability",
+      "issn_l": "2589-2347",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-03-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-15",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "The distinctive optical characteristics of perovskite quantum dot, such as its excellent photoluminescence quantum efficiency (PLQE), narrower emission, adjustable wavelength, great stability, good transparency, and low manufacturing cost, have drawn a lot of attention in recent years. In-situ fabricated perovskite quantum dots (PQDs) offer advantages like easy fabrication and superior optical properties because of their excellent defect tolerance and low formation enthalpy. This review highlights recent advancements in methodologies for in-situ fabricated PQDs, and PQDs based functional materials including polymer nanocomposites, quantum dot-doped glasses, mesoporous nanocomposites, quantum dot-embedded single crystals, and electroluminescent films. This review highlights the significance and enormous potential of quantum dot composites in the creation of photocatalytic processes such as CO 2 reduction, hydrogen production, and N 2 reduction in addition to high-performance energy storage (batteries, supercapacitors). PQDs are also necessary to improve perovskite solar cell performance. For energy storage and conversion devices, quantum dots are emerging as a significant multifunctional material.",
+      "abstract_hash": "40b6dcb6800b06de44b74d3e4ae2d282b01ffab1859c5f9fcd1dfcd4c00aa5a7",
+      "abstract_source": "openalex",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "detection",
+        "qled",
+        "materials"
+      ],
+      "novelty_score": 2,
+      "novelty_reason": "属于对已有原位制备与复合体系及应用进展的归纳性综述，未给出新机制或新性能数据。",
+      "innovation_zh": "这是一篇综述，系统梳理了原位制备钙钛矿量子点（PQD）的方法学进展，以及由此衍生的功能复合材料体系，包括聚合物纳米复合、量子点掺杂玻璃、介孔复合、量子点嵌入单晶和电致发光薄膜。文章重点归纳了这类复合材料在光催化（CO2还原、产氢、N2还原）、储能（电池、超级电容器）以及提升钙钛矿太阳能电池性能方面的应用潜力。作为综述，其贡献在于整合原位制备与多领域应用，本身不提出新的器件或性能纪录。",
+      "method_zh": "围绕原位制备PQD的低形成焓与缺陷容忍特性，分类讨论其与聚合物、玻璃、介孔骨架、单晶等基体复合的构筑方式，并对应到催化、储能和光伏应用。",
+      "keywords_zh": [
+        "钙钛矿量子点",
+        "原位制备",
+        "纳米复合材料",
+        "光催化",
+        "储能"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-15T15:51:08.395Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-15T15:48:44.640Z",
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1002/smll.76635",
@@ -972,7 +1729,7 @@
       "cited_by_count": 0,
       "abstract": "Colloidal quantum dots (QDs) offer tunable emission wavelengths, narrow spectral linewidths, and high photoluminescence efficiency, making them attractive emitters for next-generation display systems. Over the past decade, continuous advances in material chemistry and device architecture have significantly enhanced quantum dot light-emitting diode (QLED) performance, bringing single devices close to practical display criteria. As the focus shifts from emission efficiency toward fabrication challenges associated with micron- and submicron-scale pixelation, patterning strategies have become central to QLED integration. A range of methods-including inkjet printing, transfer printing, direct photopatterning, and electrophoretic deposition-has been explored to achieve precise placement of emissive materials. Increasingly, patterning must not only define high-resolution subpixels but also maintain electrical isolation and compatibility with thin-film transistor backplanes for active-matrix (AM) operation. This review outlines the evolution of QD patterning techniques, from early pixel definition to backplane-integrated architectures, and summarizes the remaining challenges and opportunities for realizing full-color, electrically addressable AM-QLED displays.",
       "abstract_hash": "34303343360fbd4cbaaf8cd5231850eccf2f708ead2edeaba900c9d6f03cb26a",
-      "abstract_source": "openalex",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -995,7 +1752,7 @@
       "llm_at": "2026-12-17T01:58:13.699Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -1060,7 +1817,7 @@
       "llm_at": "2026-12-11T11:13:38.564Z",
       "pending_summary": false,
       "first_seen": "2026-11-29T02:42:32.390Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 15.8,
       "journal_tier": 1
     },
@@ -1082,7 +1839,8 @@
       "source_type": "journal",
       "is_preprint": false,
       "sources": [
-        "pubmed"
+        "pubmed",
+        "europepmc"
       ],
       "published": true,
       "published_source": "pubmed",
@@ -1119,7 +1877,7 @@
       "llm_at": "2026-12-16T09:40:42.358Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1557/s43578-026-02030-1",
@@ -1178,7 +1936,7 @@
       "llm_at": "2026-12-15T15:51:06.728Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.17725/j.rensit.2026.18.779",
@@ -1189,7 +1947,7 @@
       "title_key": "rashbaspinorbiteffectsonminibandformationandintersubbandopticalabsorptioninasymmetricquantumdotsuperlatticeswithpositiondependenteffectivemass",
       "authors": [
         "Behbud G. Ibragimov",
-        "Agayev Z.S.",
+        "Zaur S. Agayev",
         "Guseyn B. Ibragimov"
       ],
       "venue": "Radioelectronics Nanosystems Information Technologies",
@@ -1234,7 +1992,7 @@
       "llm_at": "2026-12-15T15:51:07.610Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1007/s00604-026-08645-9",
@@ -1289,7 +2047,7 @@
       "llm_at": "2026-12-15T15:51:06.165Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/acs.jpcc.6c07070",
@@ -1342,7 +2100,7 @@
       "llm_at": "2026-12-15T15:51:06.601Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -1402,7 +2160,7 @@
       "llm_at": "2026-12-16T09:40:42.170Z",
       "pending_summary": false,
       "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 27.4,
       "journal_tier": 1
     },
@@ -1457,7 +2215,7 @@
       "llm_at": "2026-12-14T09:44:59.850Z",
       "pending_summary": false,
       "first_seen": "2026-12-14T09:43:34.707Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1038/s41467-026-80665-8",
@@ -1515,7 +2273,7 @@
       "llm_at": "2026-12-15T15:51:08.176Z",
       "pending_summary": false,
       "first_seen": "2026-12-14T09:43:34.707Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 14.7,
       "journal_tier": 1
     },
@@ -1552,19 +2310,19 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "Flexible, high-density integrated optoelectronics underpin emerging wearable information systems and human-machine interfaces. However, as pixel size decreases to a few micrometers, emission uniformity and performance of flexible light emitting diodes (LED) degrade severely due to microscale electrical and optical nonuniformity of electrodes especially after bending, hindering their potential applications. Inspired by fish scales, we propose a molecular-scale tape interface as a transparent electrode for ultrahigh-pixel-density flexible LEDs. An atomically thin MXene layer, assembled via liquid-air interfacial assembly, conformally adheres to indium tin oxide through reversible hydrogen bonding and van der Waals coupling, enabling stress redistribution, crack bridging, and potential homogenization. This electrode enables flexible quantum-dot LEDs with uniform micro-area current and emission up to 25 400 ppi and a record external quantum efficiency (EQE) of 23.4%, maintaining performance after 3000 bending cycles. This biomimetic transparent-electrode interfacial strategy unites mechanical flexibility with ultrahigh pixel density, advancing high-density integrated optoelectronic architectures.",
-      "abstract_hash": "66650164f154ab8f24cad98eaa2bf7f75bc54ff07bd74ef2118cf694f2faa974",
-      "abstract_source": "openalex",
+      "abstract": "Flexible, high-density integrated optoelectronics underpin emerging wearable information systems and human-machine interfaces. However, as pixel size decreases to a few micrometers, emission uniformity and performance of flexible light emitting diodes (LED) degrade severely due to microscale electrical and optical nonuniformity of electrodes especially after bending, hindering their potential applications. Inspired by fish scales, we propose a molecular-scale tape interface as a transparent electrode for ultrahigh-pixel-density flexible LEDs. An atomically thin MXene layer, assembled via liquid-air interfacial assembly, conformally adheres to indium tin oxide through reversible hydrogen bonding and van der Waals coupling, enabling stress redistribution, crack bridging, and potential homogenization. This electrode enables flexible quantum-dot LEDs with uniform micro-area current and emission up to 25 400 ppi and a record external quantum efficiency (EQE) of 23.4%, maintaining performance after 3000 bending cycles. This biomimetic transparent-electrode interfacial strategy unites mechanical flexibility with ultrahigh pixel density, advancing high-density integrated optoelectronic architectures.",
+      "abstract_hash": "ffeb0c3539ab2a27086258061e31de43d1a7efcd7594787ebfd8eea1d4c98ebc",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "display",
         "qled",
         "materials"
       ],
-      "novelty_score": 4,
-      "novelty_reason": "提出仿生 MXene/ITO 分子尺度界面电极这一新结构，同时实现 25 400 ppi 超高像素密度、23.4% EQE 和 3000 次弯折稳定性，属于明确的新策略加显著性能提升。",
-      "innovation_zh": "针对像素尺寸缩小到几微米后柔性 LED 因电极微尺度电学与光学不均匀性（尤其弯折后）导致的发光均匀性和性能退化问题，作者仿鱼鳞结构提出一种分子尺度胶带界面作为透明电极。具体做法是用液-气界面组装得到原子级薄的 MXene 层，通过可逆氢键和范德华耦合共形贴合在 ITO 上，实现应力再分布、裂纹桥接和电势均匀化。基于该电极的柔性 QLED 实现了均匀的微区电流与发光，像素密度达 25 400 ppi，EQE 达 23.4%，并在 3000 次弯折循环后保持性能。",
-      "method_zh": "液-气界面组装原子级薄 MXene 层，经可逆氢键与范德华耦合共形贴附于 ITO 表面，构成仿生透明电极界面，并用于柔性 QLED 器件。",
+      "novelty_score": 5,
+      "novelty_reason": "提出仿生分子尺度胶带界面这一新电极策略，在25400 ppi超高像素密度下实现23.4%的纪录EQE并保持3000次弯折稳定性。",
+      "innovation_zh": "针对像素尺寸缩小到几微米后柔性LED因电极微尺度电学与光学不均匀性（尤其弯折后）导致发光均匀性和性能严重退化的问题，作者受鱼鳞启发提出一种分子尺度胶带界面作为透明电极。具体做法是用液-气界面组装得到原子级厚度MXene层，通过可逆氢键和范德华耦合共形贴附在ITO上，实现应力重分布、裂纹桥接和电势均匀化。由此制备的柔性QLED在高达25400 ppi的像素密度下实现均匀微区电流与发光，外量子效率达到23.4%的纪录值，并在3000次弯折循环后保持性能。",
+      "method_zh": "以液-气界面组装制备原子级薄MXene层，经可逆氢键与范德华耦合共形贴附于ITO表面，构成仿生透明电极界面，用于柔性QLED器件。",
       "keywords_zh": [
         "柔性QLED",
         "MXene透明电极",
@@ -1574,10 +2332,10 @@
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:15.005Z",
+      "llm_at": "2026-12-18T01:04:24.151Z",
       "pending_summary": false,
       "first_seen": "2026-11-21T02:52:32.057Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 27.4,
       "journal_tier": 1
     },
@@ -1635,7 +2393,7 @@
       "llm_at": "2026-12-14T09:44:59.015Z",
       "pending_summary": false,
       "first_seen": "2026-12-14T09:43:34.707Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.5,
       "journal_tier": 3
     },
@@ -1694,7 +2452,7 @@
       "llm_at": "2026-12-14T09:44:59.929Z",
       "pending_summary": false,
       "first_seen": "2026-12-14T09:43:34.707Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1364/ome.624333",
@@ -1750,7 +2508,7 @@
       "llm_at": "2026-12-12T11:34:57.480Z",
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/acs.jpcc.6c06101",
@@ -1808,7 +2566,7 @@
       "llm_at": "2026-12-12T11:35:00.233Z",
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -1869,7 +2627,7 @@
       "llm_at": "2026-12-12T11:34:58.692Z",
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.4,
       "journal_tier": 3
     },
@@ -1930,7 +2688,7 @@
       "llm_at": "2026-12-12T11:34:58.342Z",
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 14.7,
       "journal_tier": 1
     },
@@ -1965,30 +2723,30 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "Scalable spin-based quantum computing demands precise and stable control of a large number of gate-defined quantum dots while minimizing wiring complexity and thermal load. Control architectures based on sample-and-hold (SH) multiplexing techniques offer a promising solution by enabling sequential programming of several gate voltages using a limited number of input lines. However, the compatibility of such dynamic voltage refreshing with the stringent stability, noise, and speed requirements of quantum dot operation is an active subject of study. Here we experimentally demonstrate that a multiplexing cryo-CMOS circuit can reliably bias a silicon double quantum dot (DQD) at 0.5 K. Exploiting the isolated regime, we show deterministic loading and isolation of four electrons and stable access to all five charge configurations from (4,0) to (0,4), despite the sequential voltage refreshing. We further demonstrate rapid voltage pulsing across an inter-dot transition, resolving single-electron tunneling events and stochastic switching at the (1,3)-(0,4) transition. This stable baseband charge control by a cryo-CMOS controller validates one of the requirements for large-scale spin-qubit processors.",
-      "abstract_hash": "c259ef8227da2dbee99bdaf8428c46c45c75a1e61b56bac4af28988d11923717",
-      "abstract_source": "openalex",
+      "abstract": "Scalable spin-based quantum computing demands precise and stable control of a large number of gate-defined quantum dots while minimizing wiring complexity and thermal load. Control architectures based on sample-and-hold (SH) multiplexing techniques offer a promising solution by enabling sequential programming of several gate voltages using a limited number of input lines. However, the compatibility of such dynamic voltage refreshing with the stringent stability, noise, and speed requirements of quantum dot operation is an active subject of study. Here we experimentally demonstrate that a multiplexing cryo-CMOS circuit can reliably bias a silicon double quantum dot (DQD) at 0.5K. Exploiting the isolated regime, we show deterministic loading and isolation of four electrons and stable access to all five charge configurations from (4,0) to (0,4), despite the sequential voltage refreshing. We further demonstrate rapid voltage pulsing across an inter-dot transition, resolving single-electron tunneling events and stochastic switching at the (1,3)-(0,4) transition. These results confirm that SH-based multiplexed control is compatible with both static biasing and pulsing of isolated quantum dots, representing an important milestone toward scalable cryogenic control architectures for large-scale spin-qubit processors.",
+      "abstract_hash": "4e12542526fe4b7fad305a9fbae43f4e200917541885b98dade1b2261e0aad27",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "quantuminfo"
       ],
       "novelty_score": 4,
-      "novelty_reason": "首次在0.5 K下用多路复用低温CMOS电路稳定控制孤立双量子点并分辨单电子隧穿，属于明确的新架构验证且性能指标具体。",
-      "innovation_zh": "这篇工作实验验证了多路复用低温CMOS电路能在0.5 K下可靠地为硅双量子点提供偏置，解决了采样保持式多路复用中顺序刷新电压与量子点稳定性、噪声和速度要求是否兼容的问题。作者利用孤立区实现了四个电子的确定性装载与隔离，并在顺序刷新下稳定访问从(4,0)到(0,4)的全部五种电荷构型；还实现了跨点间跃迁的快速电压脉冲，分辨出(1,3)-(0,4)跃迁处的单电子隧穿事件和随机开关行为。",
-      "method_zh": "采用基于采样保持（SH）多路复用的低温CMOS电路，用有限输入线顺序编程多个栅极电压，在0.5 K下对硅双量子点进行基带电荷控制，并结合快速电压脉冲测量点间跃迁。",
+      "novelty_reason": "首次实验证明SH多路复用低温CMOS控制与孤立双量子点的静态偏置和快速脉冲均兼容，是面向可扩展低温控制架构的明确新进展。",
+      "innovation_zh": "该工作实验验证了基于采样保持（SH）多路复用的低温CMOS电路可在0.5 K下可靠偏置硅双量子点，解决了动态电压刷新与量子点所需稳定性、噪声和速度要求是否兼容的问题。作者利用孤立区实现了四个电子的确定性装载与隔离，并在顺序刷新下稳定访问从(4,0)到(0,4)的全部五种电荷构型，还实现了跨点间跃迁的快速电压脉冲，分辨出(1,3)-(0,4)跃迁的单电子隧穿事件和随机开关行为。",
+      "method_zh": "采用采样保持多路复用低温CMOS电路，用有限输入线顺序编程多个栅极电压，在0.5 K下对硅双量子点进行静态偏置与快速脉冲操作。",
       "keywords_zh": [
         "低温CMOS",
         "多路复用",
         "双量子点",
         "自旋量子比特",
-        "硅量子点"
+        "采样保持"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:15.604Z",
+      "llm_at": "2026-12-18T01:04:22.589Z",
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.8,
       "journal_tier": 2
     },
@@ -2047,7 +2805,7 @@
       "llm_at": "2026-12-12T11:35:00.214Z",
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 15.8,
       "journal_tier": 1
     },
@@ -2055,7 +2813,7 @@
       "id": "10.1039/d6nj03465a",
       "doi": "10.1039/d6nj03465a",
       "doi_url": "https://doi.org/10.1039/d6nj03465a",
-      "title": "Short-Wave Infrared Silver Telluride Quantum Dots with Enhanced Colloidal Stability via SbCl 3 -Assisted Growth",
+      "title": "Short-wave infrared silver telluride quantum dots with enhanced colloidal stability via SbCl 3 -assisted growth",
       "title_zh": "通过 SbCl3 辅助生长提升胶体稳定性的短波红外碲化银量子点",
       "title_key": "shortwaveinfraredsilvertelluridequantumdotswithenhancedcolloidalstabilityviasbcl3assistedgrowth",
       "authors": [
@@ -2085,7 +2843,7 @@
       "cited_by_count": 0,
       "abstract": "Low-toxicity silver telluride (Ag 2 Te) quantum dots (QDs) with absorption and emission beyond 1700 nm are highly promising for deep-tissue imaging and short-wave infrared (SWIR) optoelectronic devices. However, the colloidal stability...",
       "abstract_hash": "ccf9262a06f2514752a2e8424034f376876fceb66eeab45f189bd9f008bdc2b1",
-      "abstract_source": "openalex",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "detection",
@@ -2107,7 +2865,7 @@
       "llm_at": "2026-12-11T11:13:25.339Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/acsnano.6c16580",
@@ -2163,7 +2921,7 @@
       "llm_at": "2026-12-11T11:13:25.540Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 15.8,
       "journal_tier": 1
     },
@@ -2218,7 +2976,7 @@
       "llm_at": "2026-12-12T11:35:00.145Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8,
       "journal_tier": 2
     },
@@ -2275,7 +3033,7 @@
       "llm_at": "2026-11-20T02:42:04.716Z",
       "pending_summary": false,
       "first_seen": "2026-11-20T02:41:31.477Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.7,
       "journal_tier": 2
     },
@@ -2335,7 +3093,7 @@
       "llm_at": "2026-12-11T11:13:25.741Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 19.3,
       "journal_tier": 1
     },
@@ -2394,7 +3152,7 @@
       "llm_at": "2026-12-11T11:13:25.662Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.7,
       "journal_tier": 3
     },
@@ -2451,7 +3209,7 @@
       "llm_at": "2026-12-11T11:13:27.812Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -2513,7 +3271,7 @@
       "llm_at": "2026-12-11T11:13:27.723Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 10.7,
       "journal_tier": 2
     },
@@ -2626,7 +3384,7 @@
       "llm_at": "2026-12-11T11:13:32.639Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -2687,7 +3445,7 @@
       "llm_at": "2026-12-12T11:35:03.564Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1016/j.ijleo.2026.173009",
@@ -2742,7 +3500,7 @@
       "llm_at": "2026-12-10T10:02:21.248Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3,
       "journal_tier": 3
     },
@@ -2800,9 +3558,66 @@
       "llm_at": "2026-12-11T11:13:28.326Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 14.7,
       "journal_tier": 1
+    },
+    {
+      "id": "10.1016/j.physe.2026.116733",
+      "doi": "10.1016/j.physe.2026.116733",
+      "doi_url": "https://doi.org/10.1016/j.physe.2026.116733",
+      "title": "Optimizing responsible factors for achieving high optical gain of symmetric GaAsxSb1-x/InAs/AlSb quantum well heterostructure",
+      "title_zh": "优化对称 GaAsxSb1-x/InAs/AlSb 量子阱异质结构实现高光学增益的关键因素",
+      "title_key": "optimizingresponsiblefactorsforachievinghighopticalgainofsymmetricgaasxsb1xinasalsbquantumwellheterostructure",
+      "authors": [
+        "Wahid Ali",
+        "Abdul Mosawir Quraishi",
+        "Mohammad Ehtisham Khan",
+        "et al."
+      ],
+      "venue": "Physica E Low-dimensional Systems and Nanostructures",
+      "issn_l": "1386-9477",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex"
+      ],
+      "published": true,
+      "published_source": "openalex",
+      "alt_doi": null,
+      "pub_date": "2026-12-09",
+      "pub_year": 2026,
+      "date_suspect": false,
+      "sort_date": "2026-12-09",
+      "oa_status": "closed",
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": null,
+      "abstract_hash": null,
+      "abstract_source": "none",
+      "abstract_missing": true,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 1,
+      "novelty_reason": "无摘要，无法判断创新性。",
+      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
+      "method_zh": "信息有限：仅从标题可知研究对象是对称 GaAsxSb1-x/InAs/AlSb 量子阱异质结构，并围绕其光学增益的优化因素展开，具体方法与器件结构无法从标题判断。",
+      "keywords_zh": [
+        "量子阱",
+        "GaAsSb/InAs/AlSb",
+        "光学增益",
+        "异质结构"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-11T11:13:32.333Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-11T11:12:38.431Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 2.9,
+      "journal_tier": 3
     },
     {
       "id": "10.1021/acs.inorgchem.6c05528",
@@ -2863,7 +3678,7 @@
       "llm_at": "2026-12-10T10:02:14.132Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -2922,7 +3737,7 @@
       "llm_at": "2026-12-10T10:02:14.810Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 5.5,
       "journal_tier": 2
     },
@@ -2983,7 +3798,7 @@
       "llm_at": "2026-12-10T10:02:15.504Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.8,
       "journal_tier": 1
     },
@@ -3042,7 +3857,7 @@
       "llm_at": "2026-12-10T10:02:17.034Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1002/adma.75730",
@@ -3071,9 +3886,9 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "Eu(III) complexes exhibit highly efficient luminescence, while their emissions are significantly sensitive to amine/ammonia-induced quenching. Herein, we report a class of Eu(III) complex nanocrystals in which aliphatic amines serve as structural regulators to construct highly luminescent and stable ultrasmall Eu(III) emitters. The addition of aliphatic amines enables the originally insoluble complexes to be dissolved in n-hexane, producing Eu(III) complex nanocrystal solutions. The primary- and secondary-amine based Eu(btfa)3PBI nanocrystal solutions showed photoluminescence quantum yields (PLQYs) reaching 24%-36% and 30%-37%, respectively. In a sharp contrast, the complex's luminescence was completely or substantially quenched when dissolved directly in primary or secondary amine liquids, with PLQYs decreasing to 0 or 0.0%-1.2%. The significantly suppressed quenching upon nanocrystal formation originated from the substantial reduction of vibrationally induced nonradiative decays, which was further supported by the low quenching constants toward amines. The nanocrystal's emission was further enhanced upon using the tertiary amines. A remarkable PLQY of 64% was obtained for tri-n-decylamine based Eu(dbm)3dmbipy nanocrystals. The nanocrystal solutions exhibited excellent stability, with their PLQYs well retained after 10 h of ambient storage or continuous irradiation with 365 nm UV light. Furthermore, proof-of-concept experiments demonstrated the potential application of nanocrystal solids as amine/ammonia-resistant warning labels.",
-      "abstract_hash": "2f33c44fe4279633cc29b3968feb63c1703cba2e86a70fc385f87d51310af3a5",
-      "abstract_source": "openalex",
+      "abstract": "Eu(III) complexes exhibit highly efficient luminescence, while their emissions are significantly sensitive to amine/ammonia-induced quenching. Herein, we report a class of Eu(III) complex nanocrystals in which aliphatic amines serve as structural regulators to construct highly luminescent and stable ultrasmall Eu(III) emitters. The addition of aliphatic amines enables the originally insoluble complexes to be dissolved in n-hexane, producing Eu(III) complex nanocrystal solutions. The primary- and secondary-amine based Eu(btfa)3PBI nanocrystal solutions showed photoluminescence quantum yields (PLQYs) reaching 24%-36% and 30%-37%, respectively. In a sharp contrast, the complex's luminescence was completely or substantially quenched when dissolved directly in primary or secondary amine liquids, with PLQYs decreasing to 0 or 0.0%-1.2%. The significantly suppressed quenching upon nanocrystal formation originated from the substantial reduction of vibrationally induced nonradiative decays, which was further supported by the low quenching constants toward amines. The nanocrystal's emission was further enhanced upon using the tertiary amines. A remarkable PLQY of 64% was obtained for tri-n-decylamine based Eu(dbm)3dmbipy nanocrystals. The nanocrystal solutions exhibited excellent stability, with their PLQYs well retained after 10 h of ambient storage or continuous irradiation with 365 nm UV light. Furthermore, proof-of-concept experiments demonstrated the potential application of nanocrystal solids as amine/ammonia-resistant warning labels.",
+      "abstract_hash": "f751eb6e054609fb0a3965b182ae11ab15d1adf57c740582ad7eeaa0e5194723",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -3081,22 +3896,22 @@
         "detection"
       ],
       "novelty_score": 4,
-      "novelty_reason": "用胺作结构调节剂构建纳米晶来抑制胺诱导猝灭，PLQY从接近0提升到最高64%，并给出抗胺/氨警示标签的概念验证，属于明确的新策略加显著性能提升。",
-      "innovation_zh": "针对Eu(III)配合物对胺/氨诱导猝灭高度敏感的问题，作者用脂肪胺作为结构调节剂，把原本不溶的Eu(III)配合物溶解在正己烷中并形成超小纳米晶，从而抑制振动诱导的非辐射衰减。伯胺/仲胺体系下Eu(btfa)3PBI纳米晶溶液的PLQY达24%-36%和30%-37%，而直接溶于伯胺或仲胺液体时PLQY降至0或0.0%-1.2%；改用叔胺后发光进一步增强，三正癸胺体系Eu(dbm)3dmbipy纳米晶PLQY达64%。纳米晶溶液在室温放置10 h或365 nm紫外连续照射后PLQY基本保持，并演示了纳米晶固体作为抗胺/氨警示标签的概念验证。",
-      "method_zh": "以脂肪胺（伯、仲、叔胺）作为结构调节剂，使不溶的Eu(III)配合物在正己烷中形成纳米晶溶液，并通过PLQY、猝灭常数和稳定性测试表征其发光与抗猝灭行为。",
+      "novelty_reason": "用胺作结构调节剂构建超小Eu(III)配合物纳米晶，把胺诱导猝灭转化为高PLQY和稳定性，并给出64%的PLQY及抗胺/氨警示标签的概念验证，属于明确的新策略。",
+      "innovation_zh": "针对Eu(III)配合物发光易被胺/氨猝灭的问题，作者用脂肪胺作结构调节剂，把原本不溶的Eu(III)配合物溶解在正己烷中，形成超小Eu(III)配合物纳米晶溶液。伯胺和仲胺体系下Eu(btfa)3PBI纳米晶的PLQY分别达到24%-36%和30%-37%，而配合物直接溶于伯胺或仲胺液体时PLQY降至0或0.0%-1.2%；叔胺体系下Eu(dbm)3dmbipy纳米晶PLQY达64%。作者将猝灭被抑制归因于振动诱导非辐射衰减大幅降低，并用较低的胺猝灭常数佐证；纳米晶溶液在环境储存或365 nm紫外连续照射10 h后PLQY基本保持。",
+      "method_zh": "以脂肪胺（伯胺、仲胺、叔胺）作为结构调节剂，使不溶的Eu(III)配合物在正己烷中形成纳米晶溶液，并对比直接溶解于胺液体中的发光行为，同时用猝灭常数分析猝灭机制。",
       "keywords_zh": [
         "Eu(III)配合物",
         "纳米晶",
         "胺/氨猝灭",
         "光致发光量子产率",
-        "警示标签"
+        "稳定性"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:14.712Z",
+      "llm_at": "2026-12-18T01:04:25.354Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 27.4,
       "journal_tier": 1
     },
@@ -3155,7 +3970,7 @@
       "llm_at": "2026-12-10T10:02:20.987Z",
       "pending_summary": false,
       "first_seen": "2026-12-10T10:00:58.839Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1002/advs.77899",
@@ -3189,9 +4004,9 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "Spin-polarized quantum dot light-emitting diodes (spin-QLEDs) offer a package solution for advanced photonic applications, such as quantum information processing. However, the performance of these devices is threatened by integration of chiral layers due to greatly compromised interfacial hole transport and deteriorate film morphology. In this work, a hybrid hole transport layer (HTL) engineering strategy is proposed to simultaneously tackle the two key issues. On one hand, enhanced surface hydrophilicity of the HTL enables the growth of a high-quality chiral perovskite layer as a spin filter. On the other hand, tri-channel hole transport mechanism is first unraveled theoretically and experimentally to realize high-mobility pathways, stepwise injection, and bypass the resistive limitations of traditional HTL. The resulting spin-QLEDs demonstrated an ultralong T50 lifetimes at 100 cd/m2 to be 3968.9 h which is orders of magnitude higher than other reports. Moreover, the spin-QLEDs exhibit a recorded luminance of 14,370 cd/m2 for red-light-emitting devices, alongside an external quantum efficiency of 6.68% and a circularly polarized electroluminescence asymmetry factor (gCP-EL) of 0.026. This hybrid HTL architecture offers a reliable route toward long-lived and high-brightness spin-optoelectronic devices.",
-      "abstract_hash": "9368ec9f42dc65daa5c17f7b23b8ce59796609dff3e2e235370ac999a89eec30",
-      "abstract_source": "openalex",
+      "abstract": "ABSTRACT Spin‐polarized quantum dot light‐emitting diodes (spin‐QLEDs) offer a package solution for advanced photonic applications, such as quantum information processing. However, the performance of these devices is threatened by integration of chiral layers due to greatly compromised interfacial hole transport and deteriorate film morphology. In this work, a hybrid hole transport layer (HTL) engineering strategy is proposed to simultaneously tackle the two key issues. On one hand, enhanced surface hydrophilicity of the HTL enables the growth of a high‐quality chiral perovskite layer as a spin filter. On the other hand, tri‐channel hole transport mechanism is first unraveled theoretically and experimentally to realize high‐mobility pathways, stepwise injection, and bypass the resistive limitations of traditional HTL. The resulting spin‐QLEDs demonstrated an ultralong T 50 lifetimes at 100 cd/m2 to be 3968.9 h which is orders of magnitude higher than other reports. Moreover, the spin‐QLEDs exhibit a recorded luminance of 14,370 cd/m2 for red‐light‐emitting devices, alongside an external quantum efficiency of 6.68% and a circularly polarized electroluminescence asymmetry factor (g CP‐EL) of 0.026. This hybrid HTL architecture offers a reliable route toward long‐lived and high‐brightness spin‐optoelectronic devices.",
+      "abstract_hash": "84d3276c080a36ca520b1c2cb530538271fbae4503371108ae800220f665f0cb",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -3200,22 +4015,22 @@
         "materials"
       ],
       "novelty_score": 4,
-      "novelty_reason": "提出混合 HTL 新结构并首次揭示三通道空穴传输机制，同时把自旋 QLED 寿命和红光亮度推到报道最高水平。",
-      "innovation_zh": "针对手性层集成导致界面空穴传输变差和薄膜形貌恶化这两个问题，作者提出混合空穴传输层（HTL）工程策略：一方面提高 HTL 表面亲水性，使高质量手性钙钛矿自旋过滤层能够生长；另一方面首次从理论和实验上揭示三通道空穴传输机制，实现高迁移率路径与阶梯式注入，并绕过传统 HTL 的电阻限制。器件在 100 cd/m2 下 T50 寿命达 3968.9 h，比已有报道高数个数量级；红光器件亮度达 14,370 cd/m2（报道最高），外量子效率 6.68%，gCP-EL 为 0.026。",
-      "method_zh": "采用混合空穴传输层结构，通过调控其表面亲水性生长手性钙钛矿自旋过滤层，并借助三通道空穴传输机制实现自旋极化空穴的高效阶梯式注入。",
+      "novelty_reason": "提出混合HTL新结构并首次揭示三通道空穴传输机制，同时把自旋QLED寿命和亮度推到报道纪录水平，属于明确的新策略加显著性能提升。",
+      "innovation_zh": "针对自旋QLED中手性层集成导致界面空穴传输变差和薄膜形貌恶化的问题，提出混合空穴传输层（HTL）工程策略：一方面提高HTL表面亲水性，使高质量手性钙钛矿自旋过滤层得以生长；另一方面首次从理论和实验上揭示三通道空穴传输机制，实现高迁移率路径与阶梯式注入，绕过传统HTL的电阻限制。器件在100 cd/m²下T50寿命达3968.9 h，比已有报道高数个数量级；红光器件亮度达14,370 cd/m²（报道纪录），外量子效率6.68%，圆偏振电致发光不对称因子g_CP-EL为0.026。",
+      "method_zh": "采用混合空穴传输层结构，通过调控HTL表面亲水性改善手性钙钛矿自旋过滤层的成膜质量，并利用三通道空穴传输机制实现自旋极化空穴的高效阶梯式注入。",
       "keywords_zh": [
         "自旋QLED",
         "混合空穴传输层",
         "手性钙钛矿",
-        "自旋极化空穴注入",
-        "超长寿命"
+        "圆偏振电致发光",
+        "三通道空穴传输"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:16.912Z",
+      "llm_at": "2026-12-18T01:04:25.122Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:31:46.534Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 14.3,
       "journal_tier": 1
     },
@@ -3277,7 +4092,7 @@
       "llm_at": "2026-12-08T17:33:09.431Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -3341,7 +4156,7 @@
       "llm_at": "2026-12-11T11:13:28.801Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -3403,7 +4218,7 @@
       "llm_at": "2026-12-08T17:33:13.127Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.3,
       "journal_tier": 2
     },
@@ -3466,7 +4281,7 @@
       "llm_at": "2026-12-08T17:33:13.205Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -3475,7 +4290,7 @@
       "doi": "10.1364/ol.619740",
       "doi_url": "https://doi.org/10.1364/ol.619740",
       "title": "Kramers–Henneberger laser dressing and magnetic modulation of third-harmonic generation in donor-doped Gaussian quantum dots",
-      "title_zh": "供体掺杂高斯量子点中Kramers–Henneberger激光缀饰与磁场调制下的三次谐波产生",
+      "title_zh": "Kramers–Henneberger 激光缀饰与磁场调控下施主掺杂高斯量子点的三次谐波产生",
       "title_key": "kramershennebergerlaserdressingandmagneticmodulationofthirdharmonicgenerationindonordopedgaussianquantumdots",
       "authors": [
         "Meilin Hu",
@@ -3499,8 +4314,8 @@
       "oa_status": "closed",
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "We demonstrate controllable third-harmonic generation (THG) in donor-doped two-dimensional Gaussian quantum dots through impurity displacement, Kramers–Henneberger (KH) laser dressing, and magnetic confinement. These controls reshape electron localization, redistribute nonlinear oscillator strength, and reconstruct the dominant one-, two-, and three-photon resonance pathways. Impurity displacement induces directional anisotropy, laser dressing drives single-to-double-well reconstruction, and magnetic confinement reorganizes and suppresses THG. This unified pathway-reconfiguration mechanism provides a design strategy for tunable nanoscale THG sources, switches, and modulators.",
-      "abstract_hash": "c0624e7ba4fc2e44bf5f96ed6911f9c75c0a8ead27fa7f784af1e6dbef7759fa",
+      "abstract": "We demonstrate controllable third-harmonic generation (THG) in donor-doped two-dimensional Gaussian quantum dots through impurity displacement, Kramers-Henneberger (KH) laser dressing, and magnetic confinement. These controls reshape electron localization, redistribute nonlinear oscillator strength, and reconstruct the dominant one-, two-, and three-photon resonance pathways. Impurity displacement induces directional anisotropy, laser dressing drives single-to-double-well reconstruction, and magnetic confinement reorganizes and suppresses THG. This unified pathway-reconfiguration mechanism provides a design strategy for tunable nanoscale THG sources, switches, and modulators.",
+      "abstract_hash": "d98b98d607ef7032a050b6d995e1d1e7f0bb01ee86c9ab0675168ecff09e6757",
       "abstract_source": "openalex",
       "abstract_missing": false,
       "directions": [
@@ -3510,22 +4325,22 @@
         "detection"
       ],
       "novelty_score": 3,
-      "novelty_reason": "把KH激光缀饰、杂质位移和磁约束三种调控手段统一到THG共振路径重构的框架下，思路较新，但摘要未给出实验或定量性能突破。",
-      "innovation_zh": "在供体掺杂的二维高斯量子点中，用杂质位移、KH激光缀饰和磁约束三种手段协同调控三次谐波产生（THG）。核心机制是重构电子的局域化，重新分配非线性振子强度，并重构主导的单光子、双光子和三光子共振路径：杂质位移引入方向各向异性，激光缀饰驱动单势阱到双势阱的重构，磁约束则重新组织并抑制THG。摘要未给出具体数值，属于理论/机制层面的可调谐THG方案。",
-      "method_zh": "基于二维高斯量子点加供体杂质体系，通过调节杂质位置、KH激光场强度和磁场实现THG的路径重构，分析各共振通道的贡献变化。",
+      "novelty_reason": "提出用杂质位移、KH 激光缀饰与磁场协同重构 THG 共振路径的统一机制，思路较新，但摘要未给出定量性能或实验验证，属理论机制层面的渐进创新。",
+      "innovation_zh": "这篇论文研究施主掺杂二维高斯量子点中的三次谐波产生（THG），通过杂质位移、Kramers–Henneberger（KH）激光缀饰和磁约束三种手段实现可控调控。其核心在于揭示这些调控会重塑电子局域化、重新分配非线性振子强度，并重构主导的一、二、三光子共振路径：杂质位移引入方向各向异性，激光缀饰驱动单势阱向双势阱重构，磁约束则重组并抑制 THG。摘要未给出具体数值或实验验证，属于理论/数值层面的机制研究。",
+      "method_zh": "在施主掺杂二维高斯量子点模型中，联合施加杂质位置偏移、KH 激光缀饰势和磁场约束，分析电子局域化与非线性振子强度的变化，并追踪一、二、三光子共振路径的重构。",
       "keywords_zh": [
         "三次谐波产生",
         "高斯量子点",
-        "Kramers–Henneberger缀饰",
-        "磁约束",
-        "非线性光学调控"
+        "Kramers–Henneberger 缀饰",
+        "施主杂质",
+        "磁约束"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-11T11:13:29.677Z",
+      "llm_at": "2026-12-18T01:04:24.658Z",
       "pending_summary": false,
       "first_seen": "2026-11-20T02:41:31.477Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.1,
       "journal_tier": 2
     },
@@ -3584,7 +4399,7 @@
       "llm_at": "2026-12-08T17:33:42.186Z",
       "pending_summary": false,
       "first_seen": "2026-10-29T01:19:07.187Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.4,
       "journal_tier": 1
     },
@@ -3610,9 +4425,9 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "Semiconductor materials capable of operating in extreme space environments are increasingly important. Colloidal quantum dots (QDs) are widely utilized in optoelectronic applications, but their radiation stability at the device level remains largely unexplored. Here, we investigate the origin of proton-induced degradation in CdSe/ZnS quantum dots light-emitting diodes (QLEDs) with fluences from 1013 to 1015 p/cm2. While negligible degradation or slight improvement in diode behavior are observed at low fluence, severe deterioration occurs above 1014 p/cm2, leading to complete luminance loss at 1015 p/cm2. Electrical analysis reveals a substantial increase in trap density, particularly at the QD/ZnO interface. Depth-resolved ToF-SIMS and XPS results indicate that proton irradiation induces detachment of organic ligands such as oleic acid and trioctylphosphine from the ZnS shell. The ligand-depleted ZnS surface is likely to couple electronically with defect-associated states at the ZnO surface through local charge redistribution, generating high-density interfacial trapping states that hinder charge injection into the emissive QD layer. This interfacial degradation accelerates non-radiative recombination and device failure, highlighting the critical need for robust ligand passivation strategies for space applications.",
-      "abstract_hash": "5d0baff70b75c761d8b2d5e14a071dc769e915c5e13b16a6c7d0c968882ef20f",
-      "abstract_source": "openalex",
+      "abstract": "ABSTRACT Semiconductor materials capable of operating in extreme space environments are increasingly important. Colloidal quantum dots (QDs) are widely utilized in optoelectronic applications, but their radiation stability at the device level remains largely unexplored. Here, we investigate the origin of proton‐induced degradation in CdSe/ZnS quantum dots light‐emitting diodes (QLEDs) with fluences from 1013 to 1015 p/cm2. While negligible degradation or slight improvement in diode behavior are observed at low fluence, severe deterioration occurs above 1014 p/cm2, leading to complete luminance loss at 1015 p/cm2. Electrical analysis reveals a substantial increase in trap density, particularly at the QD/ZnO interface. Depth‐resolved ToF‐SIMS and XPS results indicate that proton irradiation induces detachment of organic ligands such as oleic acid and trioctylphosphine from the ZnS shell. The ligand‐depleted ZnS surface is likely to couple electronically with defect‐associated states at the ZnO surface through local charge redistribution, generating high‐density interfacial trapping states that hinder charge injection into the emissive QD layer. This interfacial degradation accelerates non‐radiative recombination and device failure, highlighting the critical need for robust ligand passivation strategies for space applications.",
+      "abstract_hash": "0b47a5c255a8be1de82076473ace04502a95c7a80c2352bf2cec22ec84e25834",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -3620,22 +4435,22 @@
         "qled"
       ],
       "novelty_score": 4,
-      "novelty_reason": "首次在器件层面给出 QLED 质子辐照退化的定量阈值与界面配体脱附机制，属于明确的新机制解析而非单纯性能优化。",
-      "innovation_zh": "这篇工作系统研究了 CdSe/ZnS QLED 在 10^13–10^15 p/cm^2 质子注量下的器件级辐射稳定性，此前胶体量子点的辐射稳定性多在材料层面讨论，器件层面基本空白。结果显示低注量下退化可忽略甚至略有改善，超过 10^14 p/cm^2 后性能急剧恶化，10^15 p/cm^2 时亮度完全丧失。机制上把退化定位到 QD/ZnO 界面：质子辐照使油酸和三辛基膦等有机配体从 ZnS 壳层脱落，配体缺失的 ZnS 表面与 ZnO 表面缺陷态发生局域电荷重分布耦合，形成高密度界面陷阱，阻碍电荷注入并加速非辐射复合。",
-      "method_zh": "对 CdSe/ZnS QLED 施加 10^13–10^15 p/cm^2 质子辐照，结合电学分析（陷阱密度提取）与深度分辨 ToF-SIMS、XPS 表征界面化学与配体状态。",
+      "novelty_reason": "首次在器件层面给出质子辐照导致 QLED 失效的界面配体脱落机制，并给出明确的注量阈值，属于新机制揭示而非单纯性能优化。",
+      "innovation_zh": "这篇工作系统研究了 CdSe/ZnS QLED 在 10^13–10^15 p/cm² 质子辐照下的退化行为：低注量下器件性能几乎不变甚至略有改善，超过 10^14 p/cm² 后严重退化，10^15 p/cm² 时亮度完全丧失。创新点在于把退化定位到 QD/ZnO 界面，并用深度分辨 ToF-SIMS 和 XPS 证明质子辐照使 ZnS 壳层上的油酸、三辛基膦等有机配体脱落，配体缺失的 ZnS 表面与 ZnO 表面缺陷态发生局域电荷重分布，形成高密度界面陷阱，阻碍载流子注入发光层并加速非辐射复合。",
+      "method_zh": "对 CdSe/ZnS QLED 施加 10^13–10^15 p/cm² 的质子辐照，结合电学分析（陷阱密度提取）、深度分辨 ToF-SIMS 和 XPS 表征界面化学与配体状态。",
       "keywords_zh": [
         "QLED",
         "质子辐照",
-        "辐射稳定性",
         "界面陷阱",
-        "配体脱附"
+        "配体脱落",
+        "空间应用"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:17.616Z",
+      "llm_at": "2026-12-18T01:04:26.381Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:24:51.563Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "sources": [
         "crossref",
         "semanticscholar",
@@ -3700,7 +4515,7 @@
       "llm_at": "2026-12-11T11:13:30.138Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1016/j.infrared.2026.107059",
@@ -3755,7 +4570,7 @@
       "llm_at": "2026-12-11T11:13:32.051Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.2,
       "journal_tier": 3
     },
@@ -3812,7 +4627,7 @@
       "llm_at": "2026-12-09T06:15:10.876Z",
       "pending_summary": false,
       "first_seen": "2026-12-09T06:14:01.243Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -3871,7 +4686,7 @@
       "llm_at": "2026-12-09T06:15:10.548Z",
       "pending_summary": false,
       "first_seen": "2026-12-09T06:14:01.243Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -3935,7 +4750,7 @@
       "llm_at": "2026-12-15T15:51:05.218Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 6.4,
       "journal_tier": 2
     },
@@ -3994,7 +4809,7 @@
       "llm_at": "2026-12-08T17:32:58.732Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 6.7,
       "journal_tier": 2
     },
@@ -4052,7 +4867,7 @@
       "llm_at": "2026-12-08T17:32:53.837Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-16T09:39:15.460Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.4,
       "journal_tier": 1
     },
@@ -4109,7 +4924,7 @@
       "llm_at": "2026-12-08T17:32:53.098Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1016/j.nxmate.2026.103991",
@@ -4166,7 +4981,7 @@
       "llm_at": "2026-12-08T17:32:54.036Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1002/adfm.80175",
@@ -4226,7 +5041,7 @@
       "llm_at": "2026-12-08T17:32:53.991Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 18.5,
       "journal_tier": 1
     },
@@ -4284,7 +5099,7 @@
       "llm_at": "2026-12-08T17:32:54.120Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 5.3,
       "journal_tier": 2
     },
@@ -4342,7 +5157,7 @@
       "llm_at": "2026-12-08T17:32:55.965Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/jacs.6c18284",
@@ -4399,7 +5214,7 @@
       "llm_at": "2026-12-11T11:13:30.821Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 14.4,
       "journal_tier": 1
     },
@@ -4458,7 +5273,7 @@
       "llm_at": "2026-12-08T17:32:55.574Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 17.1,
       "journal_tier": 1
     },
@@ -4519,7 +5334,7 @@
       "llm_at": "2026-12-08T17:33:07.129Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.8,
       "journal_tier": 2
     },
@@ -4577,7 +5392,7 @@
       "llm_at": "2026-12-08T17:33:03.389Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1016/j.nxnano.2026.100978",
@@ -4635,7 +5450,7 @@
       "llm_at": "2026-12-11T11:13:31.114Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T07:18:42.903Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.34133/energymatadv.0550",
@@ -4689,7 +5504,7 @@
       "llm_at": "2026-12-16T09:40:45.055Z",
       "pending_summary": false,
       "first_seen": "2026-12-16T09:39:15.460Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1063/5.0363884",
@@ -4746,7 +5561,7 @@
       "llm_at": "2026-12-11T11:13:31.632Z",
       "pending_summary": false,
       "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.5,
       "journal_tier": 2
     },
@@ -4804,7 +5619,7 @@
       "llm_at": "2026-12-08T17:32:55.958Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.6,
       "journal_tier": 1
     },
@@ -4839,17 +5654,17 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "The mapping between gate voltages applied to a double quantum dot, and the parameters of a Hubbard-like Hamiltonian, is of utmost importance for understanding and operating spin qubits. State-of-the-art techniques for measuring Hamiltonian parameters (e.g., detuning axis pulsed spectroscopy, DAPS) provide details about energy levels; however, tunnel coupling estimates typically reveal only a small portion of the full Hamiltonian. Here, we demonstrate a technique for measuring the double dot energy spectrum over a wide energy range, at every value of the detuning, called delta-axis spectroscopy (DAXS). We apply the DAXS method to obtain the energy spectrum of a Si/SiGe double quantum dot and use this data to extract the diagonal and off-diagonal couplings of a 15-level Hubbard-like Hamiltonian, demonstrating very good agreement with the experimental measurements.",
-      "abstract_hash": "2c37e81a7e51c078d8ae60afc4f6d2c03b5dac6dcd338cc52d28cfc823591cf1",
-      "abstract_source": "openalex",
+      "abstract": "The mapping between gate voltages applied to a double quantum dot, and the parameters of a Hubbard-like Hamiltonian, is of utmost importance for understanding and operating spin qubits. State-of-the-art techniques for measuring Hamiltonian parameters (e.g., detuning axis pulsed spectroscopy, DAPS) provide details about energy levels; however, tunnel coupling estimates typically reveal only a small portion of the full Hamiltonian. Here, we demonstrate a Hamiltonian-agnostic technique for measuring the double dot energy spectrum over a wide energy range, at every value of the detuning, called delta-axis spectroscopy (DAXS). We apply the DAXS method to obtain the energy spectrum of a Si/SiGe double quantum dot and use this data to extract the diagonal and off-diagonal couplings of a 15-level Hubbard-like Hamiltonian, demonstrating very good agreement with the experimental measurements.",
+      "abstract_hash": "8bccb09a17ff15def32cb19396c15268d906fe052750e88eeb6186cf50c95f5d",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "quantuminfo"
       ],
       "novelty_score": 4,
-      "novelty_reason": "提出新的谱学测量方法 DAXS，能完整提取 15 能级类 Hubbard 哈密顿量的对角与非对角耦合，相比 DAPS 覆盖更全，属明确的新方法并给出实验验证。",
-      "innovation_zh": "针对现有 DAPS 等脉冲谱学方法只能给出能级信息、隧穿耦合估计仅覆盖完整哈密顿量一小部分的问题，作者提出 delta-axis spectroscopy（DAXS）技术，可在每个失谐量下测量双量子点宽能量范围的能谱。在 Si/SiGe 双量子点上用该方法提取出 15 能级类 Hubbard 哈密顿量的对角与非对角耦合参数，并与实验测量吻合良好。",
-      "method_zh": "提出 DAXS 测量方案，对 Si/SiGe 双量子点在不同失谐量下采集能谱，再据此拟合提取 15 能级类 Hubbard 哈密顿量的对角和非对角耦合项。",
+      "novelty_reason": "提出 Hamiltonian-agnostic 的 DAXS 测量方案，突破了 DAPS 只能获取部分哈密顿量参数的限制，并完整提取 15 能级 Hubbard 模型耦合。",
+      "innovation_zh": "针对现有 DAPS 等脉冲谱学方法只能给出能级信息、隧穿耦合估计仅覆盖哈密顿量一小部分的问题，作者提出了一种不依赖具体哈密顿量形式的 delta-axis spectroscopy（DAXS）技术，可在每个失谐量下、宽能量范围内直接测量双量子点能谱。在 Si/SiGe 双量子点上用该方法提取了 15 能级类 Hubbard 哈密顿量的对角与非对角耦合，并与实验测量吻合良好。",
+      "method_zh": "在双量子点上施加 delta 轴方向的脉冲谱学测量（DAXS），逐失谐量获取宽能区能谱，再据此拟合提取 15 能级类 Hubbard 哈密顿量的对角和非对角耦合参数。",
       "keywords_zh": [
         "双量子点",
         "自旋量子比特",
@@ -4859,10 +5674,10 @@
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:17.279Z",
+      "llm_at": "2026-12-18T01:04:26.532Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T07:18:42.903Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8.1,
       "journal_tier": 1
     },
@@ -4877,7 +5692,7 @@
         "Jimmie Mitchell",
         "Jeffrey J. Weimer"
       ],
-      "venue": "Academia Nano Science Materials Technology",
+      "venue": "Academia Nano: Science, Materials, Technology",
       "issn_l": "3065-9736",
       "source_type": "journal",
       "is_preprint": false,
@@ -4920,7 +5735,7 @@
       "llm_at": "2026-12-08T07:19:28.020Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T07:18:42.903Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1039/d6nh00336b",
@@ -4980,7 +5795,7 @@
       "llm_at": "2026-11-01T00:30:54.480Z",
       "pending_summary": false,
       "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8,
       "journal_tier": 1
     },
@@ -5006,7 +5821,7 @@
         "europepmc"
       ],
       "published": true,
-      "published_source": "openalex",
+      "published_source": "europepmc",
       "alt_doi": null,
       "pub_date": "2026-12-06",
       "pub_year": 2026,
@@ -5015,9 +5830,9 @@
       "oa_status": "gold",
       "pdf_url": "https://www.mdpi.com/2079-4991/16/23/1602/pdf",
       "cited_by_count": 0,
-      "abstract": "Black phosphorus (BP) has an adjustable band gap and excellent optical properties and is a good candidate material for the design of optical sensors. However, it is still a challenge to facilely and quickly exfoliate the BP into stable quantum dots (QDs). In this work, a solid-phase grinding method assisted with NaBH4 (SBH) and 5,10,15,20-tetrakis(4-carboxyphenyl)-porphyrin (TCPP) was used to cut bulk BP into TCPP-modified BPQDs (TBPQDs) of 4.38 ± 0.86 nm in diameter, which exhibit excellent fluorescence emission performance. The emission peak shifts to the visible light region and can move in the range of 490~508 nm. In addition, there exists charge transfer between BPQDs and TCPP; thus, the TBPQDs can also display the fluorescence signal of TCPP. Given the competition between the two fluorescence signals, the TBPQDs were used for the detection of Mn2+ ions. The addition of Mn2+ ions can significantly enhance the intensity of the TCPP fluorescence peak and simultaneously quench the fluorescence emission of the BPQDs. The ratio of TCPP fluorescence peak intensity (I650) to BPQDs fluorescence peak intensity (I500) has a good linear relationship with the Mn2+ concentration in the range of 0.5~20 µM, with a detection limit of 0.4 µM at the S/N ratio of 3. This work provides a new idea for the preparation of QDs by exfoliating two-dimensional layered bulk materials.",
-      "abstract_hash": "a45896e5c2f2c7280d490651fcebe44c9a54a1d30ebd8daf670bba47e3f26e95",
-      "abstract_source": "openalex",
+      "abstract": "Black phosphorus (BP) has an adjustable band gap and excellent optical properties and is a good candidate material for the design of optical sensors. However, it is still a challenge to facilely and quickly exfoliate the BP into stable quantum dots (QDs). In this work, a solid-phase grinding method assisted with NaBH 4 (SBH) and 5,10,15,20-tetrakis(4-carboxyphenyl)-porphyrin (TCPP) was used to cut bulk BP into TCPP-modified BPQDs (TBPQDs) of 4.38 ± 0.86 nm in diameter, which exhibit excellent fluorescence emission performance. The emission peak shifts to the visible light region and can move in the range of 490~508 nm. In addition, there exists charge transfer between BPQDs and TCPP; thus, the TBPQDs can also display the fluorescence signal of TCPP. Given the competition between the two fluorescence signals, the TBPQDs were used for the detection of Mn 2+ ions. The addition of Mn 2+ ions can significantly enhance the intensity of the TCPP fluorescence peak and simultaneously quench the fluorescence emission of the BPQDs. The ratio of TCPP fluorescence peak intensity (I 650 ) to BPQDs fluorescence peak intensity (I 500 ) has a good linear relationship with the Mn 2+ concentration in the range of 0.5~20 µM, with a detection limit of 0.4 µM at the S/N ratio of 3. This work provides a new idea for the preparation of QDs by exfoliating two-dimensional layered bulk materials.",
+      "abstract_hash": "aeb4e25dd2f8807929fb22a417298d97bec6ee6c46694318124b970e0449575f",
+      "abstract_source": "europepmc",
       "abstract_missing": false,
       "directions": [
         "display",
@@ -5025,22 +5840,22 @@
         "materials"
       ],
       "novelty_score": 3,
-      "novelty_reason": "固相研磨剥离二维材料制备量子点并构建比率型荧光传感的思路较新，但整体属于已有策略在新体系上的验证，性能指标为常规水平。",
-      "innovation_zh": "针对块体黑磷难以简便快速剥离成稳定量子点的问题，作者用 NaBH4 辅助的固相研磨法，并引入 TCPP 进行修饰，把块体 BP 切割成直径 4.38 ± 0.86 nm 的 TCPP 修饰黑磷量子点（TBPQDs）。TBPQDs 的发射峰移到可见光区，可在 490~508 nm 范围内移动；BPQDs 与 TCPP 之间存在电荷转移，因此 TBPQDs 同时呈现 TCPP 的荧光信号。利用两路荧光信号的竞争关系，作者实现了 Mn2+ 检测：加入 Mn2+ 后，TCPP 荧光峰增强，BPQDs 荧光被猝灭；I650/I500 与 Mn2+ 浓度在 0.5~20 µM 范围内呈线性关系，S/N=3 时检出限为 0.4 µM。",
-      "method_zh": "采用 NaBH4 辅助、TCPP 参与的固相研磨法，将块体黑磷剥离并修饰成 TBPQDs；再以 TCPP 峰（650 nm）与 BPQDs 峰（500 nm）的强度比作为比率型荧光传感信号。",
+      "novelty_reason": "固相研磨辅助剥离二维材料制备量子点并构建双发射比率传感，思路有新意但属已有策略在新体系上的验证，性能指标常规。",
+      "innovation_zh": "针对块体黑磷难以简便快速剥离成稳定量子点的问题，作者用 NaBH4（SBH）和 5,10,15,20-四(4-羧基苯基)卟啉（TCPP）辅助的固相研磨法，把块体 BP 切成直径 4.38 ± 0.86 nm 的 TCPP 修饰黑磷量子点（TBPQDs），发射峰移到可见光区并在 490~508 nm 范围内可调。BPQDs 与 TCPP 之间存在电荷转移，使 TBPQDs 同时呈现两套荧光信号；利用两者竞争，以 TCPP 峰（I650）与 BPQDs 峰（I500）的比值检测 Mn2+，在 0.5~20 µM 范围内线性良好，S/N=3 时检出限 0.4 µM。",
+      "method_zh": "固相研磨剥离块体黑磷，以 NaBH4 和 TCPP 辅助并原位修饰，得到 TBPQDs；基于 BPQDs 与 TCPP 双荧光信号的比率型传感检测 Mn2+（Mn2+ 增强 TCPP 峰、猝灭 BPQDs 峰）。",
       "keywords_zh": [
         "黑磷量子点",
         "固相研磨剥离",
         "TCPP 修饰",
-        "比率型荧光传感",
+        "比率荧光传感",
         "Mn2+ 检测"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-14T09:45:00.716Z",
+      "llm_at": "2026-12-18T01:04:28.414Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.4,
       "journal_tier": 3
     },
@@ -5098,7 +5913,7 @@
       "llm_at": "2026-12-07T02:55:28.278Z",
       "pending_summary": false,
       "first_seen": "2026-12-07T02:55:05.531Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.5,
       "journal_tier": 3
     },
@@ -5157,7 +5972,7 @@
       "llm_at": "2026-12-06T02:50:21.913Z",
       "pending_summary": false,
       "first_seen": "2026-12-06T02:50:00.363Z",
-      "last_updated": "2026-12-16T09:39:15.460Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.6,
       "journal_tier": 2
     },
@@ -5215,7 +6030,7 @@
       "llm_at": "2026-12-09T06:15:10.507Z",
       "pending_summary": false,
       "first_seen": "2026-12-09T06:14:01.243Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/acs.iecr.6c04769",
@@ -5274,7 +6089,7 @@
       "llm_at": "2026-12-07T02:55:29.604Z",
       "pending_summary": false,
       "first_seen": "2026-12-07T02:55:05.531Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -5333,7 +6148,7 @@
       "llm_at": "2026-12-08T17:33:00.154Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.8,
       "journal_tier": 2
     },
@@ -5342,7 +6157,7 @@
       "doi": "10.1002/smll.75924",
       "doi_url": "https://doi.org/10.1002/smll.75924",
       "title": "Interfacial Photophysics and Solvent‐triggered Phase Reconstruction in Cs4PbBr6 Quantum Dots for Optical/Electrical Dual‐Mode Sensing",
-      "title_zh": "Cs4PbBr6 量子点的界面光物理与溶剂触发相重构用于光/电双模传感",
+      "title_zh": "Cs4PbBr6量子点的界面光物理与溶剂触发相重构用于光/电双模传感",
       "title_key": "interfacialphotophysicsandsolventtriggeredphasereconstructionincs4pbbr6quantumdotsforopticalelectricaldualmodesensing",
       "authors": [
         "Tongyun Hu, Haochuan Yang, Zhiyuan Li, Jiheng Zhu, Yuncai Liang, Jun Shi, Zheng Xing, Qiang Chen, Peixin Du, Weilin Zheng, Liang Li, Xuejing Wang"
@@ -5364,9 +6179,9 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": "While all-inorganic lead halide perovskite quantum dots offer tunable pathways toward programmable optoelectronics, the origin of stimulus-activated phase transformation and its underlying photophysics remain controversial. Here, by constructing a composition-tunable dual-phase Cs4PbBr6-CsPbBr3 quantum dots platform with direct interfacial contact, we have identified key factors that regulate the emission behavior through careful structural and spectroscopic analyses, including interfacial strain and localized-states-induced changes of carrier trapping and recombination pathways. Furthermore, in situ solvent treatment uncovers the hydroxyl-triggered, polarity-modulated CsBr extraction mechanism that drives the localized conversion from non-emissive Cs4PbBr6 to green emissive CsPbBr3. Such solvent-programmable optical activation is further converted into an optical/electrical dual-mode readout using a planar photoconductor. The dual-mode response enables discrimination between hydroxyl-containing and hydroxyl-free solvents, identification of various protic solvents, and semi-quantitative analysis of water content in ethanol-water mixtures. This work provides synthetic and mechanistic strategies for regulating the structure-property relationships of interphase perovskite quantum dots and establishes a dual-mode sensing platform that couple photoluminescence activation with photoconductive signatures for solvent identification and discrimination.",
-      "abstract_hash": "11d6de6a13006152959c362363e7248267afc08ebf405eb37a3f131c1795d5f3",
-      "abstract_source": "openalex",
+      "abstract": "While all-inorganic lead halide perovskite quantum dots offer tunable pathways toward programmable optoelectronics, the origin of stimulus-activated phase transformation and its underlying photophysics remain controversial. Here, by constructing a composition-tunable dual-phase Cs4PbBr6-CsPbBr3 quantum dots platform with direct interfacial contact, we have identified key factors that regulate the emission behavior through careful structural and spectroscopic analyses, including interfacial strain and localized-states-induced changes of carrier trapping and recombination pathways. Furthermore, in situ solvent treatment uncovers the hydroxyl-triggered, polarity-modulated CsBr extraction mechanism that drives the localized conversion from non-emissive Cs4PbBr6 to green emissive CsPbBr3. Such solvent-programmable optical activation is further converted into an optical/electrical dual-mode readout using a planar photoconductor. The dual-mode response enables discrimination between hydroxyl-containing and hydroxyl-free solvents, identification of various protic solvents, and semi-quantitative analysis of water content in ethanol-water mixtures. This work provides synthetic and mechanistic strategies for regulating the structure-property relationships of interphase perovskite quantum dots and establishes a dual-mode sensing platform that couple photoluminescence activation with photoconductive signatures for solvent identification and discrimination.",
+      "abstract_hash": "e4549e2cdf111d7f753bd477c0ae0b1c40208a4d6b87e0b8686a5aefb05cb99b",
+      "abstract_source": "semanticscholar",
       "abstract_missing": false,
       "directions": [
         "detection",
@@ -5374,9 +6189,9 @@
         "materials"
       ],
       "novelty_score": 4,
-      "novelty_reason": "提出了羟基触发、极性调控的 CsBr 萃取相变机制，并把溶剂可编程的光学激活拓展为光/电双模传感，兼具机理新意与器件功能创新。",
-      "innovation_zh": "针对钙钛矿量子点中刺激激活相变的起源和光物理机制仍有争议的问题，作者构建了组分可调、具有直接界面接触的双相 Cs4PbBr6-CsPbBr3 量子点平台，通过结构与光谱分析识别出界面应变和局域态诱导的载流子俘获/复合路径变化是调控发光行为的关键因素。原位溶剂处理进一步揭示了羟基触发、极性调控的 CsBr 萃取机制，驱动非发光 Cs4PbBr6 向绿色发光 CsPbBr3 的局域转化。作者把这种溶剂可编程的光学激活转化为平面光电导体的光/电双模读出，实现了含羟基与无羟基溶剂的区分、多种质子溶剂的识别以及乙醇-水混合物中水含量的半定量分析。",
-      "method_zh": "合成组分可调的双相 Cs4PbBr6-CsPbBr3 量子点并使其直接界面接触，结合结构表征与光谱分析研究界面光物理；再通过原位溶剂处理诱导 CsBr 萃取相变，并用平面光电导体实现光致发光激活与光电导信号的双模读出。",
+      "novelty_reason": "提出了羟基触发、极性调控的 CsBr 萃取相变机制，并把溶剂诱导的发光激活拓展为光/电双模传感读出，属于明确的新机制与新器件策略。",
+      "innovation_zh": "针对全无机铅卤钙钛矿量子点中刺激诱导相变的起源与光物理机制仍有争议的问题，作者构建了组分可调、直接界面接触的双相 Cs4PbBr6-CsPbBr3 量子点平台，通过结构与光谱分析指出界面应变和局域态引起的载流子俘获与复合路径变化是调控发光行为的关键因素。原位溶剂处理进一步揭示了羟基触发、极性调控的 CsBr 萃取机制，驱动非发光的 Cs4PbBr6 局域转化为绿色发光的 CsPbBr3。作者把这种溶剂可编程的光学激活转化为平面光电导器件的电学读出，实现含羟基与不含羟基溶剂的区分、多种质子性溶剂的识别，以及乙醇-水混合物中水含量的半定量分析。",
+      "method_zh": "合成组分可调、具有直接界面接触的双相 Cs4PbBr6-CsPbBr3 量子点，结合结构与光谱表征分析界面应变和局域态对载流子俘获与复合的影响；再通过原位溶剂处理研究 CsBr 萃取驱动的相转化，并用平面光电导器件实现光致发光激活与光电导信号的双模读出。",
       "keywords_zh": [
         "Cs4PbBr6",
         "钙钛矿量子点",
@@ -5386,10 +6201,10 @@
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:17.491Z",
+      "llm_at": "2026-12-18T01:04:29.094Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T17:21:47.345Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 13,
       "journal_tier": 1
     },
@@ -5451,7 +6266,7 @@
       "llm_at": "2026-12-08T17:33:01.019Z",
       "pending_summary": false,
       "first_seen": "2026-12-08T07:18:42.903Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 6.5,
       "journal_tier": 2
     },
@@ -5509,7 +6324,64 @@
       "llm_at": "2026-12-06T02:50:22.081Z",
       "pending_summary": false,
       "first_seen": "2026-12-06T02:50:00.363Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
+    },
+    {
+      "id": "10.1016/j.nxmate.2026.104178",
+      "doi": "10.1016/j.nxmate.2026.104178",
+      "doi_url": "https://doi.org/10.1016/j.nxmate.2026.104178",
+      "title": "Beyond size: Unraveling size–surface coupling and electronic-state control in silicon quantum dot emission",
+      "title_zh": "超越尺寸：解析硅量子点发光中的尺寸-表面耦合与电子态调控",
+      "title_key": "beyondsizeunravelingsizesurfacecouplingandelectronicstatecontrolinsiliconquantumdotemission",
+      "authors": [
+        "Suleiman Ibrahim Shelash",
+        "Asokan Vasudevan",
+        "Rashed Abu Hammour",
+        "et al."
+      ],
+      "venue": "Next Materials",
+      "issn_l": "2949-8228",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex",
+        "crossref"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-01-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-12-04",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "Silicon quantum dot emission is governed by the interplay between quantum confinement and interfacial electronic states, making particle size alone an incomplete descriptor of optical behavior. This review examines how size, crystallinity, surface termination, defect populations, and interfacial potentials collectively reshape electronic-state distributions and emission pathways. Particular emphasis is placed on the crossover between core-derived and surface-influenced states, with their relative optical contributions determined by size, surface chemistry, state localization, and carrier relaxation pathways rather than by a universal size threshold. The review further analyzes how surface heterogeneity, passivation, oxidation, aggregation, and processing history affect radiative and nonradiative processes, explaining why similar particle sizes can exhibit substantially different photoluminescence responses. By integrating structural, surface-chemical, spectroscopic, and time-resolved perspectives, the review frames size–surface coupling as a multidimensional state space linking structure to electronic-state populations and optical kinetics. The analysis also shows that surface states can function as either quenching pathways or optically active states depending on their energetic position, population, localization, and occupation. These relationships support an electronic-state engineering framework in which orthogonal control of size and surface variables, standardized photophysical metrics, and stability-aware design can enable more predictive relationships between structure, emission mechanism, and functional optical performance.",
+      "abstract_hash": "45b646d9b4d7e673ab9705e2de1da8c7c6aaacdb67cced7638a720fec01f5fdc",
+      "abstract_source": "openalex",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "materials"
+      ],
+      "novelty_score": 3,
+      "novelty_reason": "综述提出了尺寸-表面耦合的多维状态空间视角和电子态工程框架，但属于对已有认识的整合与概念梳理，未报道新器件或新纪录。",
+      "innovation_zh": "这是一篇关于硅量子点发光的综述，核心论点是尺寸不足以单独描述其光学行为，发光由量子限域与界面电子态共同决定。文章把尺寸、结晶度、表面终止、缺陷密度和界面势垒放在同一个多维状态空间里讨论，指出核态与表面态之间的交叉点并不存在普适的尺寸阈值，而取决于表面化学、态局域化和载流子弛豫路径。文章还强调表面态既可能充当淬灭通道，也可能成为光学活性态，取决于其能级位置、布居、局域化和占据情况，并据此提出尺寸与表面变量正交调控的电子态工程框架。",
+      "method_zh": "综述性工作，整合结构、表面化学、光谱与时间分辨表征的视角，梳理表面异质性、钝化、氧化、团聚和加工历史对辐射与非辐射过程的影响。",
+      "keywords_zh": [
+        "硅量子点",
+        "尺寸-表面耦合",
+        "表面态",
+        "电子态工程",
+        "光致发光"
+      ],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-04T10:51:14.623Z",
+      "pending_summary": false,
+      "first_seen": "2026-12-04T10:50:46.219Z",
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.1021/acs.jpclett.6c03519",
@@ -5626,7 +6498,7 @@
       "llm_at": "2026-12-09T06:15:10.369Z",
       "pending_summary": false,
       "first_seen": "2026-11-02T01:04:18.102Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 8,
       "journal_tier": 2
     },
@@ -5741,63 +6613,6 @@
       "last_updated": "2026-12-17T01:57:05.208Z",
       "journal_if": 6.7,
       "journal_tier": 2
-    },
-    {
-      "id": "10.1016/j.nxmate.2026.104178",
-      "doi": "10.1016/j.nxmate.2026.104178",
-      "doi_url": "https://doi.org/10.1016/j.nxmate.2026.104178",
-      "title": "Beyond size: Unraveling size–surface coupling and electronic-state control in silicon quantum dot emission",
-      "title_zh": "超越尺寸：解析硅量子点发光中的尺寸-表面耦合与电子态调控",
-      "title_key": "beyondsizeunravelingsizesurfacecouplingandelectronicstatecontrolinsiliconquantumdotemission",
-      "authors": [
-        "Suleiman Ibrahim Shelash",
-        "Asokan Vasudevan",
-        "Rashed O. Abu Hammour",
-        "et al."
-      ],
-      "venue": "Next Materials",
-      "issn_l": "2949-8228",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "openalex",
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2026-12-03",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-12-03",
-      "oa_status": "gold",
-      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S2949822826025955/pdf",
-      "cited_by_count": 0,
-      "abstract": "Silicon quantum dot emission is governed by the interplay between quantum confinement and interfacial electronic states, making particle size alone an incomplete descriptor of optical behavior. This review examines how size, crystallinity, surface termination, defect populations, and interfacial potentials collectively reshape electronic-state distributions and emission pathways. Particular emphasis is placed on the crossover between core-derived and surface-influenced states, with their relative optical contributions determined by size, surface chemistry, state localization, and carrier relaxation pathways rather than by a universal size threshold. The review further analyzes how surface heterogeneity, passivation, oxidation, aggregation, and processing history affect radiative and nonradiative processes, explaining why similar particle sizes can exhibit substantially different photoluminescence responses. By integrating structural, surface-chemical, spectroscopic, and time-resolved perspectives, the review frames size–surface coupling as a multidimensional state space linking structure to electronic-state populations and optical kinetics. The analysis also shows that surface states can function as either quenching pathways or optically active states depending on their energetic position, population, localization, and occupation. These relationships support an electronic-state engineering framework in which orthogonal control of size and surface variables, standardized photophysical metrics, and stability-aware design can enable more predictive relationships between structure, emission mechanism, and functional optical performance.",
-      "abstract_hash": "45b646d9b4d7e673ab9705e2de1da8c7c6aaacdb67cced7638a720fec01f5fdc",
-      "abstract_source": "openalex",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "materials"
-      ],
-      "novelty_score": 3,
-      "novelty_reason": "综述提出了尺寸-表面耦合的多维状态空间视角和电子态工程框架，但属于对已有认识的整合与概念梳理，未报道新器件或新纪录。",
-      "innovation_zh": "这是一篇关于硅量子点发光的综述，核心论点是尺寸不足以单独描述其光学行为，发光由量子限域与界面电子态共同决定。文章把尺寸、结晶度、表面终止、缺陷密度和界面势垒放在同一个多维状态空间里讨论，指出核态与表面态之间的交叉点并不存在普适的尺寸阈值，而取决于表面化学、态局域化和载流子弛豫路径。文章还强调表面态既可能充当淬灭通道，也可能成为光学活性态，取决于其能级位置、布居、局域化和占据情况，并据此提出尺寸与表面变量正交调控的电子态工程框架。",
-      "method_zh": "综述性工作，整合结构、表面化学、光谱与时间分辨表征的视角，梳理表面异质性、钝化、氧化、团聚和加工历史对辐射与非辐射过程的影响。",
-      "keywords_zh": [
-        "硅量子点",
-        "尺寸-表面耦合",
-        "表面态",
-        "电子态工程",
-        "光致发光"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-04T10:51:14.623Z",
-      "pending_summary": false,
-      "first_seen": "2026-12-04T10:50:46.219Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
     },
     {
       "id": "10.1002/adma.75921",
@@ -6213,7 +7028,7 @@
       "llm_at": "2026-12-11T11:13:32.600Z",
       "pending_summary": false,
       "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -6275,64 +7090,6 @@
       "journal_tier": 3
     },
     {
-      "id": "10.1016/j.mtsust.2026.101526",
-      "doi": "10.1016/j.mtsust.2026.101526",
-      "doi_url": "https://doi.org/10.1016/j.mtsust.2026.101526",
-      "title": "Perovskite Quantum Dot-Based Nanocomposites: In-Situ Fabrication and Emerging Applications in Energy Conversion, Catalysis and Environment",
-      "title_zh": "钙钛矿量子点基纳米复合材料：原位制备及其在能量转换、催化与环境领域的应用",
-      "title_key": "perovskitequantumdotbasednanocompositesinsitufabricationandemergingapplicationsinenergyconversioncatalysisandenvironment",
-      "authors": [
-        "Ayesha Azhar",
-        "Muhammad Kashif Aslam",
-        "Sami Ullah",
-        "et al."
-      ],
-      "venue": "Materials Today Sustainability",
-      "issn_l": "2589-2347",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2026-12-01",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-12-01",
-      "oa_status": null,
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "The distinctive optical characteristics of perovskite quantum dot, such as its excellent photoluminescence quantum efficiency (PLQE), narrower emission, adjustable wavelength, great stability, good transparency, and low manufacturing cost, have drawn a lot of attention in recent years. In-situ fabricated perovskite quantum dots (PQDs) offer advantages like easy fabrication and superior optical properties because of their excellent defect tolerance and low formation enthalpy. This review highlights recent advancements in methodologies for in-situ fabricated PQDs, and PQDs based functional materials including polymer nanocomposites, quantum dot-doped glasses, mesoporous nanocomposites, quantum dot-embedded single crystals, and electroluminescent films. This review highlights the significance and enormous potential of quantum dot composites in the creation of photocatalytic processes such as CO 2 reduction, hydrogen production, and N 2 reduction in addition to high-performance energy storage (batteries, supercapacitors). PQDs are also necessary to improve perovskite solar cell performance. For energy storage and conversion devices, quantum dots are emerging as a significant multifunctional material.",
-      "abstract_hash": "40b6dcb6800b06de44b74d3e4ae2d282b01ffab1859c5f9fcd1dfcd4c00aa5a7",
-      "abstract_source": "openalex",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "detection",
-        "qled",
-        "materials"
-      ],
-      "novelty_score": 2,
-      "novelty_reason": "属于对已有原位制备与复合体系及应用进展的归纳性综述，未给出新机制或新性能数据。",
-      "innovation_zh": "这是一篇综述，系统梳理了原位制备钙钛矿量子点（PQD）的方法学进展，以及由此衍生的功能复合材料体系，包括聚合物纳米复合、量子点掺杂玻璃、介孔复合、量子点嵌入单晶和电致发光薄膜。文章重点归纳了这类复合材料在光催化（CO2还原、产氢、N2还原）、储能（电池、超级电容器）以及提升钙钛矿太阳能电池性能方面的应用潜力。作为综述，其贡献在于整合原位制备与多领域应用，本身不提出新的器件或性能纪录。",
-      "method_zh": "围绕原位制备PQD的低形成焓与缺陷容忍特性，分类讨论其与聚合物、玻璃、介孔骨架、单晶等基体复合的构筑方式，并对应到催化、储能和光伏应用。",
-      "keywords_zh": [
-        "钙钛矿量子点",
-        "原位制备",
-        "纳米复合材料",
-        "光催化",
-        "储能"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-15T15:51:08.395Z",
-      "pending_summary": false,
-      "first_seen": "2026-12-15T15:48:44.640Z",
-      "last_updated": "2026-12-15T15:48:44.640Z"
-    },
-    {
       "id": "10.3390/solar6060091",
       "doi": "10.3390/solar6060091",
       "doi_url": "https://doi.org/10.3390/solar6060091",
@@ -6384,63 +7141,6 @@
       "pending_summary": false,
       "first_seen": "2026-12-12T11:33:48.026Z",
       "last_updated": "2026-12-15T15:48:44.640Z"
-    },
-    {
-      "id": "10.1016/j.physe.2026.116733",
-      "doi": "10.1016/j.physe.2026.116733",
-      "doi_url": "https://doi.org/10.1016/j.physe.2026.116733",
-      "title": "Optimizing responsible factors for achieving high optical gain of symmetric GaAsxSb1-x/InAs/AlSb quantum well heterostructure",
-      "title_zh": "优化对称 GaAsxSb1-x/InAs/AlSb 量子阱异质结构实现高光学增益的关键因素",
-      "title_key": "optimizingresponsiblefactorsforachievinghighopticalgainofsymmetricgaasxsb1xinasalsbquantumwellheterostructure",
-      "authors": [
-        "Wahid Ali",
-        "Abdul Mosawir Quraishi",
-        "Mohammad Ehtisham Khan",
-        "et al."
-      ],
-      "venue": "Physica E Low-dimensional Systems and Nanostructures",
-      "issn_l": "1386-9477",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "openalex"
-      ],
-      "published": true,
-      "published_source": "openalex",
-      "alt_doi": null,
-      "pub_date": "2026-12-01",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-12-01",
-      "oa_status": "closed",
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
-      "directions": [
-        "display",
-        "materials"
-      ],
-      "novelty_score": 1,
-      "novelty_reason": "无摘要，无法判断创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "信息有限：仅从标题可知研究对象是对称 GaAsxSb1-x/InAs/AlSb 量子阱异质结构，并围绕其光学增益的优化因素展开，具体方法与器件结构无法从标题判断。",
-      "keywords_zh": [
-        "量子阱",
-        "GaAsSb/InAs/AlSb",
-        "光学增益",
-        "异质结构"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-11T11:13:32.333Z",
-      "pending_summary": false,
-      "first_seen": "2026-12-11T11:12:38.431Z",
-      "last_updated": "2026-12-15T15:48:44.640Z",
-      "journal_if": 2.9,
-      "journal_tier": 3
     },
     {
       "id": "10.1016/j.rineng.2026.113035",
@@ -7492,66 +8192,6 @@
       "last_updated": "2026-12-15T15:48:44.640Z"
     },
     {
-      "id": "10.1103/83cz-wngg",
-      "doi": "10.1103/83cz-wngg",
-      "doi_url": "https://doi.org/10.1103/83cz-wngg",
-      "title": "Tunable g factors of hybridized orbitals in a quantum dot molecule",
-      "title_zh": "量子点分子中杂化轨道的可调 g 因子",
-      "title_key": "tunablegfactorsofhybridizedorbitalsinaquantumdotmolecule",
-      "authors": [
-        "Michelle Lienhart",
-        "Krzysztof Gawarecki",
-        "Pavel Daskalov",
-        "et al."
-      ],
-      "venue": "Physical Review B",
-      "issn_l": "2469-9950",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "openalex",
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2026-12-01",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-12-01",
-      "oa_status": "green",
-      "pdf_url": "https://arxiv.org/pdf/2608.06647",
-      "cited_by_count": 0,
-      "abstract": "The ability to control the g -factors of orbital spin states in optically active quantum dot molecules (QDMs) is a prerequisite for the high-fidelity generation of multi-photonic cluster states with higher-dimensional entanglement structure. Protocols that rely on two coupled spins require knowledge of the g -factor and its dependence on external control parameters. Mismatches in the g -factor between tunnel-coupled dots introduce unwanted dephasing of coupled spin-states, making precise characterization and voltage control essential. Here, we measure the gate voltage dependence of the electron and hole g -factors of negatively charged trions X − in a single InGaAs QDM using polarization-resolved magneto-photoluminescence spectroscopy. The electron g -factor exhibits a pronounced step-like change at the tunneling resonance, shifting from g e = − 0.336 ± 0.008 to g e = − 0.389 ± 0.003 , providing a direct spectroscopic fingerprint of molecular orbital formation and a shift of the wavefunction localization from the lower to the upper dot. In contrast, the hole g -factor remains nearly constant at g h ≈ 0.094 ± 0.007 , exhibiting a weak modulation near the anticrossing voltages attributed to Coulomb-mediated deformation of the wavefunction by the tunneling electron. Our results for g e are quantitatively reproduced by an eight-band 𝐤 ⋅ 𝐩 model, establishing electric-field control of the trion g -factors as a practical tool for tuning the Zeeman splitting of individual dots and opening new pathways towards the deterministic generation of two-dimensional photonic cluster states.",
-      "abstract_hash": "6c843817d53c1dcbf7aee4b49ec72b6e61c33066a87d93080e0919cfa83093f6",
-      "abstract_source": "openalex",
-      "abstract_missing": false,
-      "directions": [
-        "quantuminfo",
-        "display",
-        "materials"
-      ],
-      "novelty_score": 4,
-      "novelty_reason": "在单个量子点分子上直接观测到电子 g 因子随隧穿共振的台阶式跳变，并给出分子轨道形成的光谱判据，属于明确的新测量结果与调控策略。",
-      "innovation_zh": "在单个 InGaAs 量子点分子上，用偏振分辨磁光致发光谱测量了带负电三激子 X⁻ 的电子和空穴 g 因子随栅压的变化。核心发现是电子 g 因子在隧穿共振处出现明显的台阶式跳变，从 g_e = −0.336 ± 0.008 变到 −0.389 ± 0.003，这直接给出了分子轨道形成的谱学指纹，也说明波函数局域化从下点转移到上点；空穴 g 因子则基本保持在 g_h ≈ 0.094 ± 0.007，只在反交叉电压附近有微弱调制，作者将其归因于隧穿电子通过库仑作用使波函数形变。八带 k·p 模型定量复现了 g_e 的结果，说明用电场调控三激子 g 因子可以作为调节单点塞曼劈裂的实用手段。",
-      "method_zh": "对单个 InGaAs 量子点分子施加栅压，用偏振分辨磁光致发光谱提取 X⁻ 三激子的电子与空穴 g 因子，并与八带 k·p 模型的计算结果对照。",
-      "keywords_zh": [
-        "量子点分子",
-        "g 因子",
-        "三激子",
-        "磁光致发光",
-        "k·p 模型"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-02T17:05:55.902Z",
-      "pending_summary": false,
-      "first_seen": "2026-12-02T17:04:59.898Z",
-      "last_updated": "2026-12-15T15:48:44.640Z",
-      "journal_if": 3.7,
-      "journal_tier": 2
-    },
-    {
       "id": "10.1021/acsami.6c21294",
       "doi": "10.1021/acsami.6c21294",
       "doi_url": "https://doi.org/10.1021/acsami.6c21294",
@@ -7616,7 +8256,7 @@
       "doi": "10.1016/j.jmmm.2026.174795",
       "doi_url": "https://doi.org/10.1016/j.jmmm.2026.174795",
       "title": "Variation of transition energy of an off-center D0 impurity in a Gaussian quantum dot with spin-orbit interactions and external fields",
-      "title_zh": "自旋轨道相互作用和外场下高斯量子点中偏心D0杂质的跃迁能量变化",
+      "title_zh": "高斯量子点中偏心D0杂质在自旋轨道相互作用和外场下的跃迁能量变化",
       "title_key": "variationoftransitionenergyofanoffcenterd0impurityinagaussianquantumdotwithspinorbitinteractionsandexternalfields",
       "authors": [
         "Rajdip Banerjee",
@@ -7642,31 +8282,31 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
+      "abstract": "Simultaneous effects of electric and magnetic fields on an off-centered D^0 impurity in a GaAs quantum dot with Gaussian confinement are investigated using the variational approach, including Rashba and Dresselhaus spin-orbit interactions. The ground (1s) and first excited (2p) states are analysed to determine their energy spectra and impurity binding energies. Fields and spin-orbit effects on both energies are examined for varying impurity positions. The transition energy decreases concavely with electric field, while radial impurity displacement further lowers it. The magnetic response is analysed through magnetization and susceptibility, revealing diamagnetic behaviour in both states. Its dependence on spin-orbit interaction strengths, impurity position, and electric-field strength is further explored. For the parameter ranges considered, the electric and magnetic field strengths span upto 10kV/cm and 10T respectively, while the calculated transition energy and state dependent binding energies lie within approximately [10,25]Ry and [1.4,4.5]Ry, respectively. These results show that impurity off-centering enables tuning the excited-state properties of Gaussian quantum dots using external fields and spin-orbit interactions.",
+      "abstract_hash": "504b5d02df3fe096aa41350ed9d90c878610195bb1075d436439c7d34f704ad5",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
       "directions": [
         "quantuminfo",
         "materials"
       ],
-      "novelty_score": 1,
-      "novelty_reason": "数据库未收录摘要，无法评估创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "数据库未收录摘要，无法判断具体方法或器件结构。",
+      "novelty_score": 2,
+      "novelty_reason": "属于理论计算层面的参数扫描与已有变分框架的扩展，未提出新机制或新器件，创新性偏弱。",
+      "innovation_zh": "这篇工作用变分法计算了GaAs高斯限制量子点中偏心D0杂质的1s基态和2p第一激发态能谱与杂质束缚能，同时纳入Rashba和Dresselhaus自旋轨道相互作用以及电场、磁场。主要新意在于系统考察杂质径向偏移位置与自旋轨道强度、外场强度的耦合效应，发现跃迁能随电场呈凹形下降，杂质偏心会进一步压低跃迁能，并给出磁化率和磁化强度的抗磁响应。在电场至10 kV/cm、磁场至10 T的参数范围内，跃迁能约在[10,25] Ry、态依赖束缚能约在[1.4,4.5] Ry。",
+      "method_zh": "采用变分法求解高斯限制势下偏心D0杂质的1s和2p态，哈密顿量包含Rashba与Dresselhaus自旋轨道项及外加电场、磁场，并计算磁化强度与磁化率。",
       "keywords_zh": [
         "高斯量子点",
         "D0杂质",
         "自旋轨道相互作用",
-        "外场",
-        "跃迁能量"
+        "跃迁能量",
+        "变分法"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:18.049Z",
+      "llm_at": "2026-12-18T01:04:29.701Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.7,
       "journal_tier": 3
     },
@@ -7897,7 +8537,7 @@
       "llm_at": "2026-12-01T10:15:54.037Z",
       "pending_summary": false,
       "first_seen": "2026-12-01T10:15:28.858Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.2,
       "journal_tier": 3
     },
@@ -10783,6 +11423,63 @@
       "journal_tier": 1
     },
     {
+      "id": "10.1039/d6mh02173e",
+      "doi": "10.1039/d6mh02173e",
+      "doi_url": "https://doi.org/10.1039/d6mh02173e",
+      "title": "Facet-selective fluoride engineering enables the fabrication of weakly confined nanocrystals for eco-friendly deep-blue electroluminescence",
+      "title_zh": "晶面选择性氟化物工程实现弱限域纳米晶的制备，用于环境友好型深蓝电致发光",
+      "title_key": "facetselectivefluorideengineeringenablesthefabricationofweaklyconfinednanocrystalsforecofriendlydeepblueelectroluminescence",
+      "authors": [
+        "Haiyang Li",
+        "Jing Zhou",
+        "Jiayu Li",
+        "et al."
+      ],
+      "venue": "Materials Horizons",
+      "issn_l": "2051-6347",
+      "source_type": "journal",
+      "is_preprint": false,
+      "sources": [
+        "openalex",
+        "semanticscholar",
+        "pubmed",
+        "crossref",
+        "journals"
+      ],
+      "published": true,
+      "published_source": "crossref",
+      "alt_doi": null,
+      "pub_date": "2027-01-01",
+      "pub_year": 2027,
+      "date_suspect": true,
+      "sort_date": "2026-11-28",
+      "oa_status": null,
+      "pdf_url": null,
+      "cited_by_count": 0,
+      "abstract": "For cadmium-free deep-blue quantum-dots, it is challenging to combine ultra-narrow spectra, efficient radiative recombination, and resistance to multicarrier losses.",
+      "abstract_hash": "ab2411a5f63eb942cf6dd0e06b029773e125e9f7513cda4c7db58356d6170afe",
+      "abstract_source": "crossref",
+      "abstract_missing": false,
+      "directions": [
+        "display",
+        "qled",
+        "materials"
+      ],
+      "novelty_score": 3,
+      "novelty_reason": "提出了晶面选择性氟化物工程这一新策略来调控限域并改善无镉深蓝量子点，但摘要未给出具体性能数据，创新性难以进一步量化。",
+      "innovation_zh": "针对无镉深蓝量子点难以同时兼顾超窄光谱、高效辐射复合和抗多载流子损失的问题，作者提出晶面选择性氟化物工程，通过在不同晶面上选择性引入氟化物来调控纳米晶的限域程度，制备出弱限域纳米晶，并将其用于环境友好型深蓝电致发光器件。摘要只给出这一思路，未提供具体材料体系、光谱半高宽、效率或寿命等数据，因此无法判断其达到的具体性能水平。",
+      "method_zh": "采用晶面选择性氟化物工程对无镉纳米晶进行表面/晶面调控，获得弱限域纳米晶，并以此构建深蓝电致发光器件。",
+      "keywords_zh": [],
+      "summary_source": "llm",
+      "llm_model": "deepseek-chat",
+      "llm_at": "2026-12-18T01:04:15.885Z",
+      "pending_summary": false,
+      "first_seen": "2026-11-28T03:35:40.123Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
+      "journal_if": 12.2,
+      "journal_tier": 1
+    },
+    {
       "id": "10.1016/j.bios.2026.119453",
       "doi": "10.1016/j.bios.2026.119453",
       "doi_url": "https://doi.org/10.1016/j.bios.2026.119453",
@@ -10837,7 +11534,7 @@
       "llm_at": "2026-11-28T03:36:29.151Z",
       "pending_summary": false,
       "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-16T09:39:15.460Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 10.7,
       "journal_tier": 1
     },
@@ -11247,7 +11944,7 @@
       "llm_at": "2026-11-27T03:50:45.248Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 5.7,
       "journal_tier": 2
     },
@@ -11364,7 +12061,7 @@
       "llm_at": "2026-11-27T03:50:39.656Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.9,
       "journal_tier": 3
     },
@@ -11422,7 +12119,7 @@
       "llm_at": "2026-11-27T03:50:40.683Z",
       "pending_summary": false,
       "first_seen": "2026-11-27T03:50:22.549Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 13.2,
       "journal_tier": 1
     },
@@ -11729,7 +12426,7 @@
       "doi": "10.1016/j.jcis.2026.142043",
       "doi_url": "https://doi.org/10.1016/j.jcis.2026.142043",
       "title": "Polarizable disorder-driven lattice stabilization in CsRbPbCl3 perovskite nanocrystals for violet light-emitting diodes (PeLEDs)",
-      "title_zh": "可极化无序驱动的 CsRbPbCl3 钙钛矿纳米晶晶格稳定化用于紫光发光二极管（PeLEDs）",
+      "title_zh": "可极化无序驱动的晶格稳定化：CsRbPbCl3 钙钛矿纳米晶用于紫光发光二极管（PeLEDs）",
       "title_key": "polarizabledisorderdrivenlatticestabilizationincsrbpbcl3perovskitenanocrystalsforvioletlightemittingdiodespeleds",
       "authors": [
         "Muhammad Amin Padhiar",
@@ -11754,32 +12451,32 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
+      "abstract": "The realization of highly efficient and stable near-ultraviolet perovskite light-emitting diodes (PeLEDs) in the (400-415 nm) spectral region remains a fundamental challenge. Cesium lead halide perovskite nanocrystals (PNCs), particularly CsPbCl3 PNCs, are natural emitters in the near-ultraviolet region, but their sub-critical Goldschmidt tolerance factor (τ ≈ 0.81) renders the lattice mechanically soft, promoting cooperative octahedral tilting, accelerated Cl- ion migration and sequential phase transitions at room temperature that collectively limit external quantum efficiencies (EQE) to below 1% and operational lifetimes. Here we report that substituting of the Cs+ with Rb+ activates a polarizable disorder stabilization (PDS) mechanism in which chemically heterogeneous A-site occupancy frustrates long-range tilt correlations, stabilizing the pseudo cubic phase across 100-400 K without perturbing the direct-gap electronic structure. The PDS mechanism raises the Cl- migration activation energy, deepens the dominant non-radiative trap from 0.155 to 0.228 eV, and reduces trap density 3.1-fold. The photoluminescence quantum yield (PLQYs) rises from 11% to 59.02%, and the average radiative lifetime extends from 8.2 to 21.4 ns. Cs0.8Rb0.2PbCl3 PeLEDs emitting at 403 nm achieve a peak EQE of 1.05%, 9.5 times that of the CsPbCl3 control, with a turn-on voltage of 3.7 V, maximum luminance of 100 cd/m2, in the near-UV spectral region. These results establish PDS as a broadly applicable compositional design principle for wide-bandgap chloride perovskite emitters.",
+      "abstract_hash": "d80d03e23358097622a46193f9165ef0b8c30880d719282c05999df185aab7bd",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
       "directions": [
         "display",
         "qled",
         "materials"
       ],
-      "novelty_score": 1,
-      "novelty_reason": "数据库未收录摘要，无法评估创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "数据库未收录摘要，无法判断具体方法与器件结构。",
+      "novelty_score": 4,
+      "novelty_reason": "提出 PDS 这一新的组分设计机制，并用陷阱深度、陷阱密度、PLQY 和 EQE 等多组定量指标验证，使近紫外 PeLED 的 EQE 相对对照提升 9.5 倍。",
+      "innovation_zh": "针对 CsPbCl3 纳米晶因 Goldschmidt 容差因子偏低（τ≈0.81）导致晶格软、八面体协同倾斜、Cl- 迁移和室温相变，进而使近紫外 PeLED 的 EQE 长期低于 1% 的问题，作者用 Rb+ 部分取代 Cs+，提出可极化无序稳定化（PDS）机制：A 位化学异质占据打乱长程倾斜关联，在 100–400 K 范围内稳定伪立方相，同时不改变直接带隙电子结构。该机制把 Cl- 迁移激活能提高，主非辐射陷阱由 0.155 eV 加深至 0.228 eV，陷阱密度降低 3.1 倍；PLQY 由 11% 提升到 59.02%，平均辐射寿命由 8.2 ns 延长到 21.4 ns。Cs0.8Rb0.2PbCl3 器件在 403 nm 发射，峰值 EQE 为 1.05%，是对照 CsPbCl3 的 9.5 倍，开启电压 3.7 V，最大亮度 100 cd/m2。",
+      "method_zh": "在 CsPbCl3 纳米晶中引入 Rb+ 形成 Cs0.8Rb0.2PbCl3 合金化 A 位，利用 A 位无序抑制八面体倾斜关联以稳定伪立方相，并据此制备 403 nm 近紫外 PeLED。",
       "keywords_zh": [
-        "钙钛矿纳米晶",
-        "CsRbPbCl3",
-        "紫光 PeLED",
+        "近紫外 PeLED",
+        "CsPbCl3 纳米晶",
+        "Rb 掺杂",
         "晶格稳定化",
-        "可极化无序"
+        "非辐射陷阱"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:18.554Z",
+      "llm_at": "2026-12-18T01:04:29.598Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 9.4,
       "journal_tier": 1
     },
@@ -11839,7 +12536,7 @@
       "llm_at": "2026-11-26T03:49:28.196Z",
       "pending_summary": false,
       "first_seen": "2026-11-26T03:48:50.102Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.9,
       "journal_tier": 3
     },
@@ -11959,67 +12656,6 @@
       "pending_summary": false,
       "first_seen": "2026-12-04T10:50:46.219Z",
       "last_updated": "2026-12-09T06:14:01.243Z"
-    },
-    {
-      "id": "10.1039/d6mh02173e",
-      "doi": "10.1039/d6mh02173e",
-      "doi_url": "https://doi.org/10.1039/d6mh02173e",
-      "title": "Facet-selective fluoride engineering enables the fabrication of weakly confined nanocrystals for eco-friendly deep-blue electroluminescence",
-      "title_zh": "晶面选择性氟化物工程实现弱限域纳米晶的制备，用于环保型深蓝电致发光",
-      "title_key": "facetselectivefluorideengineeringenablesthefabricationofweaklyconfinednanocrystalsforecofriendlydeepblueelectroluminescence",
-      "authors": [
-        "Haiyang Li",
-        "Jing Zhou",
-        "Jiayu Li",
-        "et al."
-      ],
-      "venue": "Materials Horizons",
-      "issn_l": "2051-6347",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "openalex",
-        "semanticscholar",
-        "pubmed"
-      ],
-      "published": true,
-      "published_source": "pubmed",
-      "alt_doi": null,
-      "pub_date": "2026-11-25",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-11-25",
-      "oa_status": "closed",
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "For cadmium-free deep-blue quantum-dots, it is challenging to combine ultra-narrow spectra, efficient radiative recombination, and resistance to multicarrier losses. Here, we introduce ZnF 2 during seed-mediated growth of weakly confined ZnSe nanocrystals. Fluoride preferentially stabilizes (100)-related surfaces, limits zinc blende/wurtzite stacking competition, and preserves quasi-cubic morphology during prolonged high-temperature growth. After identical ZnS shelling, fluoride-assisted ZnSe/ZnS nanocrystals show near 100% photoluminescence quantum yield, an &#x223c;11 nm linewidth, reduced structural disorder, and an amplified spontaneous emission (ASE) threshold of approximately 35 &#xb5;J cm -2 . Quantum-dot light-emitting diodes (LED) emit at 446 nm with 18.8% peak external quantum efficiency, which is a record for solution-processed deep-blue LEDs (&#x2264;450 nm). Additionally, a T 50 lifetime more than 5200 h at 100 cd m -2 is achieved. These results connect facet-selective fluoride chemistry with polymorph control, defect suppression, optical gain, and efficient deep-blue electroluminescence. Our work opens a new avenue for developing eco-friendly deep-blue optoelectronic materials and devices.",
-      "abstract_hash": "8dd6f1982d39a99f090ed3173667402a39b46d2ecf2b4fd4501fb09875f1ab7c",
-      "abstract_source": "pubmed",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "qled",
-        "materials"
-      ],
-      "novelty_score": 5,
-      "novelty_reason": "用晶面选择性氟化物化学同时实现晶型控制、缺陷抑制和光学增益优化，深蓝 QLED 的 18.8% EQE 被作者称为溶液法 ≤450 nm 器件的纪录。",
-      "innovation_zh": "针对无镉深蓝量子点难以同时兼顾窄光谱、高辐射复合效率和抗多载流子损耗的问题，作者在弱限域 ZnSe 纳米晶的种子介导生长中引入 ZnF2：氟化物优先稳定 (100) 相关晶面，抑制闪锌矿/纤锌矿堆垛竞争，使长时间高温生长后仍保持准立方形貌。经相同 ZnS 壳层包覆后，ZnSe/ZnS 纳米晶的 PLQY 接近 100%，线宽约 11 nm，结构无序降低，ASE 阈值约 35 µJ cm⁻²。基于此的 QLED 在 446 nm 处峰值外量子效率达 18.8%，作者称这是溶液法深蓝（≤450 nm）LED 的最高值，同时 100 cd m⁻² 下 T50 超过 5200 h。",
-      "method_zh": "在种子介导生长阶段引入 ZnF2 进行晶面选择性调控，利用氟化物对 (100) 晶面的优先稳定作用控制晶型与形貌，再包覆 ZnS 壳层，制备 ZnSe/ZnS 弱限域纳米晶并构筑深蓝 QLED。",
-      "keywords_zh": [
-        "无镉量子点",
-        "深蓝电致发光",
-        "ZnSe/ZnS",
-        "晶面选择性",
-        "氟化物工程"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-08T17:33:12.513Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-28T03:35:40.123Z",
-      "last_updated": "2026-12-09T06:14:01.243Z",
-      "journal_if": 12.2,
-      "journal_tier": 1
     },
     {
       "id": "10.1364/ol.619932",
@@ -12251,7 +12887,7 @@
       "llm_at": "2026-11-25T04:38:27.447Z",
       "pending_summary": false,
       "first_seen": "2026-11-25T04:38:09.250Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 6,
       "journal_tier": 2
     },
@@ -14027,7 +14663,7 @@
       "llm_at": "2026-11-15T01:22:21.882Z",
       "pending_summary": false,
       "first_seen": "2026-11-15T01:21:49.072Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.3,
       "journal_tier": 3
     },
@@ -14846,7 +15482,7 @@
       "llm_at": "2026-12-16T09:40:37.297Z",
       "pending_summary": false,
       "first_seen": "2026-11-11T01:30:18.323Z",
-      "last_updated": "2026-12-17T01:57:05.208Z"
+      "last_updated": "2026-12-18T01:02:45.995Z"
     },
     {
       "id": "10.20517/energymater.2026.259",
@@ -15256,63 +15892,6 @@
       "last_updated": "2026-12-08T17:31:46.534Z",
       "journal_if": 9.6,
       "journal_tier": 1
-    },
-    {
-      "id": "10.1139/cjc-2026-0153",
-      "doi": "10.1139/cjc-2026-0153",
-      "doi_url": "https://doi.org/10.1139/cjc-2026-0153",
-      "title": "Electrochemical and Electrochemiluminescent Studies of InP/ZnSe/ZnSeS/ZnS Quantum Dots with Mechanistic Considerations",
-      "title_zh": "InP/ZnSe/ZnSeS/ZnS 量子点的电化学与电化学发光研究及机理探讨",
-      "title_key": "electrochemicalandelectrochemiluminescentstudiesofinpznseznsesznsquantumdotswithmechanisticconsiderations",
-      "authors": [
-        "Jessica E.M. Winslade",
-        "Mingyue Chen",
-        "Tianyu Wei",
-        "et al."
-      ],
-      "venue": "Canadian Journal of Chemistry",
-      "issn_l": "0008-4042",
-      "source_type": "journal",
-      "is_preprint": false,
-      "sources": [
-        "openalex",
-        "crossref"
-      ],
-      "published": true,
-      "published_source": "crossref",
-      "alt_doi": null,
-      "pub_date": "2026-11-09",
-      "pub_year": 2026,
-      "date_suspect": false,
-      "sort_date": "2026-11-09",
-      "oa_status": "closed",
-      "pdf_url": null,
-      "cited_by_count": 0,
-      "abstract": "Semiconductor quantum dots (QDs), particularly InP-based systems, are emerging as low-toxicity alternatives to cadmium-based systems, offering tunable emission and high photostability. However, their characteristics and effectiveness as electrochemiluminescence (ECL) luminophores remain underexplored. Here, we investigate the electrochemical and electrochemiluminescent properties of InP/ZnSe/ZnSeS/ZnS QDs in both annihilation and coreactant pathways using cyclic voltammetry, differential pulse voltammetry, potential pulsing, photoluminescence, ECL spectroscopy, and UV-Vis absorption. We identify crystallization-induced emission (CIE) within the ECL pathway, resulting in a crystallization-induced blueshift (CIBS) relative to photoluminescence, indicating improved passivation effects. To our knowledge, this work reports the first quantification of absolute ECL efficiency (ΦECL) for InP/ZnSe/ZnSeS/ZnS QDs. A ΦECL of the QD/benzoyl peroxide (BPO) system was determined to be (6.69 ± 0.02) × 10−4 % using cyclic voltammetry, while 0.5 Hz potential pulsing increased the efficiency nearly eightfold to (5.38 ± 0.59) × 10−3 %. This enhancement demonstrates that the ECL emission is strongly governed by kinetic factors, where rapid and simultaneous generation of radical species promotes efficient electron-transfer reactions, minimizing losses from radical decay and diffusion limitations. These results establish InP-based QDs as promising ECL emitters and provide mechanistic insight into how crystallization effects and electrochemical techniques jointly control emission efficiency, offering design principles for improved InP-based ECL systems.",
-      "abstract_hash": "663e3737e3004212601d66b1f409d98d544a223ba7b33babcc78a09f885d8570",
-      "abstract_source": "openalex",
-      "abstract_missing": false,
-      "directions": [
-        "display",
-        "materials"
-      ],
-      "novelty_score": 4,
-      "novelty_reason": "首次给出该 InP 多壳层体系绝对 ECL 效率的定量值，并用脉冲电位把效率提升近八倍，同时提出结晶诱导发光与蓝移的机理解释。",
-      "innovation_zh": "系统研究了 InP/ZnSe/ZnSeS/ZnSeS/ZnS 量子点在湮灭路径和共反应剂路径下的电化学与电化学发光行为，首次报道了该体系绝对 ECL 效率的定量结果：在 QD/过氧化苯甲酰（BPO）体系中用循环伏安测得 ΦECL 为 (6.69 ± 0.02) × 10⁻⁴%，而 0.5 Hz 脉冲电位可将效率提升近八倍至 (5.38 ± 0.59) × 10⁻³%。作者还在 ECL 路径中观察到结晶诱导发光（CIE），并伴随相对光致发光的结晶诱导蓝移（CIBS），将其归因于钝化改善。效率对电位施加方式的强烈依赖说明 ECL 发射受动力学控制：自由基快速同步生成可促进电子转移，减少自由基衰减和扩散限制带来的损失。",
-      "method_zh": "用循环伏安、差分脉冲伏安、脉冲电位、光致发光、ECL 光谱和紫外-可见吸收等手段，对比 InP/ZnSe/ZnSeS/ZnS 量子点在湮灭与共反应剂（BPO）两种路径下的电化学与 ECL 行为。",
-      "keywords_zh": [
-        "InP 量子点",
-        "电化学发光",
-        "绝对 ECL 效率",
-        "结晶诱导发光",
-        "脉冲电位"
-      ],
-      "summary_source": "llm",
-      "llm_model": "deepseek-chat",
-      "llm_at": "2026-11-11T01:31:03.218Z",
-      "pending_summary": false,
-      "first_seen": "2026-11-11T01:30:18.323Z",
-      "last_updated": "2026-12-08T17:31:46.534Z"
     },
     {
       "id": "10.1063/5.0353502",
@@ -15784,7 +16363,7 @@
       "llm_at": "2026-11-06T01:51:14.311Z",
       "pending_summary": false,
       "first_seen": "2026-11-06T01:50:52.967Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -16088,7 +16667,7 @@
       "doi": "10.1016/j.saa.2026.129063",
       "doi_url": "https://doi.org/10.1016/j.saa.2026.129063",
       "title": "RCA-assisted dual-color quantum dot–graphene oxide fluorescence aptasensor for simultaneous detection of aflatoxin B1 and ochratoxin A",
-      "title_zh": "RCA辅助的双色量子点–氧化石墨烯荧光适配体传感器用于同时检测黄曲霉毒素B1和赭曲霉毒素A",
+      "title_zh": "RCA辅助的双色量子点–氧化石墨烯荧光适配体传感器用于黄曲霉毒素B1与赭曲霉毒素A的同时检测",
       "title_key": "rcaassisteddualcolorquantumdotgrapheneoxidefluorescenceaptasensorforsimultaneousdetectionofaflatoxinb1andochratoxina",
       "authors": [
         "Yaqi Li",
@@ -16113,31 +16692,31 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
+      "abstract": "A dual-color fluorescence aptasensor combining rolling circle amplification (RCA) with a graphene oxide (GO)-associated fluorescence-quenching platform was developed for the simultaneous determination of ochratoxin A (OTA) and aflatoxin B1 (AFB1) in grain samples. Blue-emitting graphitic carbon nitride quantum dots (g-CNQDs) and red-emitting CdTe QDs were conjugated to target-associated complementary DNA strands as spectrally distinguishable reporters. In target-free samples, each aptamer hybridized with its corresponding padlock probe, allowing T4 DNA ligase-mediated circularization and Phi29 DNA polymerase-driven RCA. The resulting rolling circle amplification products (RCAPs) contained tandem repeats that hybridized with the QD-cDNA probes, thereby reducing their adsorption onto GO and retaining fluorescence. When OTA or AFB1 was present, target-aptamer binding competitively reduced aptamer-padlock hybridization, padlock ligation, and subsequent RCA; consequently, a larger fraction of single-stranded QD-cDNA probes was adsorbed onto GO and quenched. Under the optimized conditions, the limits of detection were 17 pg mL-1 for OTA and 19 pg mL-1 for AFB1. The method showed satisfactory performance in grain samples. The principal contribution of this work is the integration of two spectrally separated QD reporters with a common GO quenching platform and RCA-assisted signal regulation for multiplex mycotoxin analysis.",
+      "abstract_hash": "0b02daf24c3536e36425f34e46fd724e038c80471d5a9c36b737c028d1552765",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
       "directions": [
         "detection",
         "materials"
       ],
-      "novelty_score": 1,
-      "novelty_reason": "摘要缺失，无法评估创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "数据库未收录摘要，无法确认具体方法与器件结构。",
+      "novelty_score": 3,
+      "novelty_reason": "属于已有RCA+GO淬灭适配体传感思路向双色量子点多重检测的扩展，方法组合有新意但非全新机制，检测限处于常规水平。",
+      "innovation_zh": "把蓝光g-CNQDs和红光CdTe QDs两种光谱可区分的量子点报告基团接到cDNA探针上，配合共用的GO荧光淬灭平台和RCA信号调控，实现了OTA与AFB1的双通道同时检测。检测限分别为OTA 17 pg/mL、AFB1 19 pg/mL，并在谷物样品中验证了实用性。创新点在于将双色量子点报告、GO淬灭与RCA级联信号放大整合到同一适配体传感体系中做多重真菌毒素分析。",
+      "method_zh": "无靶标时适配体与padlock探针杂交，经T4 DNA连接酶环化并由Phi29聚合酶驱动RCA，产物串联重复序列与QD-cDNA探针杂交，减少其吸附到GO上而保留荧光；靶标存在时竞争性抑制杂交、连接与RCA，更多单链QD-cDNA被GO吸附淬灭。",
       "keywords_zh": [
         "量子点",
         "氧化石墨烯",
-        "荧光适配体传感器",
-        "黄曲霉毒素B1",
-        "赭曲霉毒素A"
+        "滚环扩增",
+        "适配体传感器",
+        "真菌毒素检测"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:18.440Z",
+      "llm_at": "2026-12-18T01:04:31.894Z",
       "pending_summary": false,
       "first_seen": "2026-11-05T01:52:11.066Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -17922,7 +18501,7 @@
       "llm_at": "2026-11-01T00:30:49.468Z",
       "pending_summary": false,
       "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -17931,7 +18510,7 @@
       "doi": "10.1016/j.talanta.2026.130830",
       "doi_url": "https://doi.org/10.1016/j.talanta.2026.130830",
       "title": "Leaf elemental imaging using a custom 3D-Printed slicing device following quantum dot exposure",
-      "title_zh": "使用定制3D打印切片装置在量子点暴露后进行叶片元素成像",
+      "title_zh": "利用自制3D打印切片装置对量子点暴露后的叶片进行元素成像",
       "title_key": "leafelementalimagingusingacustom3dprintedslicingdevicefollowingquantumdotexposure",
       "authors": [
         "Chuanji Zhong",
@@ -17957,30 +18536,31 @@
       "oa_status": null,
       "pdf_url": null,
       "cited_by_count": 0,
-      "abstract": null,
-      "abstract_hash": null,
-      "abstract_source": "none",
-      "abstract_missing": true,
+      "abstract": "Owing to the growing use of nanomaterials in botany and agriculture, nanoparticles entered into soil and water bodies may be taken up by plants and disturb their nutrient homeostasis. Here we developed a laboratory-made 3D-printed multi-well slicing device that cuts an intact leaf into a uniform grid and permits in-well acid digestion directly in the array, followed by ICP-MS, providing a low-cost approach to spatial elemental imaging for leaves. Pumpkin seedlings were exposed hydroponically for 8 days to 20 or 100 pmol mL-1 CdSe/ZnS-GSH. Neither dose caused significant root damage, as indicated by Evans Blue uptake, malondialdehyde content, and Schiff's reagent staining, whereas total leaf fresh weight increased by 16.7 ± 9.1% and 19.9 ± 5.9%, respectively. Bulk leaf analysis showed that most nutrients (Mg, Ca, B, Mn, Na, and Fe) remained unchanged; only Zn was elevated 3.75- and 5.68-fold, Cu was reduced by approximately 21.5% at the high dose, Se increased dose-dependently while Cd did not. Spatial imaging further revealed that Se and Zn redistributed along leaf veins, with Se migrating more readily than Cd. This device offers a simple techniques to quantitatively imaging for leaf elements, and the effects of quantum dots on the spatial homeostasis of plant nutrient elements also offers a new perspective on plant responses.",
+      "abstract_hash": "87e253d53565ca99b5cf49d44cdcc670520da4aa3b5a340ffcf543692a8058d8",
+      "abstract_source": "semanticscholar",
+      "abstract_missing": false,
       "directions": [
         "detection",
         "materials"
       ],
-      "novelty_score": 1,
-      "novelty_reason": "数据库未收录摘要，无法评估创新性。",
-      "innovation_zh": "数据库未收录摘要，建议直接查看原文。",
-      "method_zh": "数据库未收录摘要，无法判断具体方法与器件结构。",
+      "novelty_score": 3,
+      "novelty_reason": "自制低成本3D打印切片装置实现了叶片元素空间成像，并首次给出量子点暴露下Se/Zn沿叶脉重分布的空间证据，但整体属于方法学渐进改进与体系验证。",
+      "innovation_zh": "这篇工作把量子点暴露与植物元素空间分布联系起来，开发了一种低成本的自制3D打印多孔切片装置，可将完整叶片切成均匀网格并直接在孔内进行酸消解，随后用ICP-MS实现叶片元素的空间成像。用该装置研究了南瓜幼苗水培暴露于20或100 pmol mL-1 CdSe/ZnS-GSH 8天后的响应：两个剂量均未造成显著根部损伤，但叶片鲜重分别增加16.7±9.1%和19.9±5.9%；整体叶片分析显示多数营养元素不变，Zn分别升高3.75倍和5.68倍，高剂量下Cu降低约21.5%，Se呈剂量依赖性升高而Cd未升高；空间成像进一步显示Se和Zn沿叶脉重新分布，且Se比Cd更易迁移。",
+      "method_zh": "自制3D打印多孔切片装置将完整叶片切成均匀网格，在阵列孔内直接酸消解后接ICP-MS进行元素定量与空间成像；植物实验为南瓜幼苗水培暴露于CdSe/ZnS-GSH，并用Evans Blue、丙二醛含量和Schiff试剂染色评估根部损伤。",
       "keywords_zh": [
         "量子点",
         "叶片元素成像",
         "3D打印切片装置",
-        "元素分布"
+        "ICP-MS",
+        "植物营养稳态"
       ],
       "summary_source": "llm",
       "llm_model": "deepseek-chat",
-      "llm_at": "2026-12-17T01:58:18.706Z",
+      "llm_at": "2026-12-18T01:04:33.052Z",
       "pending_summary": false,
       "first_seen": "2026-11-01T00:30:28.464Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 5.6,
       "journal_tier": 1
     },
@@ -19196,7 +19776,7 @@
       "llm_at": "2026-10-31T01:08:05.132Z",
       "pending_summary": false,
       "first_seen": "2026-10-31T01:07:37.189Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 6,
       "journal_tier": 2
     },
@@ -24589,7 +25169,7 @@
       "llm_at": "2026-10-13T17:44:45.592Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -24645,7 +25225,7 @@
       "llm_at": "2026-10-13T17:44:46.693Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.9,
       "journal_tier": 3
     },
@@ -24703,7 +25283,7 @@
       "llm_at": "2026-10-13T17:44:48.115Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 4.3,
       "journal_tier": 2
     },
@@ -24760,7 +25340,7 @@
       "llm_at": "2026-10-13T17:44:48.671Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 2.2,
       "journal_tier": 3
     },
@@ -24819,7 +25399,7 @@
       "llm_at": "2026-10-13T17:45:00.905Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T17:43:05.287Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "journal_if": 3.8,
       "journal_tier": 3
     },
@@ -24872,7 +25452,7 @@
       "llm_at": "2026-12-11T11:13:38.602Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "sources": [
         "crossref",
         "openalex"
@@ -24929,7 +25509,7 @@
       "llm_at": "2026-10-13T15:50:01.458Z",
       "pending_summary": false,
       "first_seen": "2026-10-13T15:36:21.792Z",
-      "last_updated": "2026-12-17T01:57:05.208Z",
+      "last_updated": "2026-12-18T01:02:45.995Z",
       "sources": [
         "crossref",
         "openalex"
