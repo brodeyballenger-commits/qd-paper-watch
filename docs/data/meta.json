@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-19T00:55:53.383Z",
-  "count": 774,
+  "generated_at": "2026-12-20T00:11:24.621Z",
+  "count": 778,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 3815,
-    "deduped": 2449,
+    "fetched": 3771,
+    "deduped": 2386,
     "out_of_window": 6,
-    "published": 774,
+    "published": 778,
     "published_dropped": 8,
-    "kept": 136,
-    "added": 8,
-    "updated": 4,
-    "unchanged": 124,
+    "kept": 139,
+    "added": 5,
+    "updated": 3,
+    "unchanged": 131,
     "preprint_merged": 0,
-    "llm_generated": 11,
+    "llm_generated": 7,
     "llm_failed": 0,
     "pending_summary": 0,
-    "qled_focus": 224,
+    "qled_focus": 226,
     "non_research_pruned": 1,
-    "journal_metrics_hit": 645,
-    "tier1_total": 247
+    "journal_metrics_hit": 649,
+    "tier1_total": 249
   },
   "source": "OpenAlex（主题+关键词双通道） + Crossref 期刊检索 + 主流顶刊 ISSN 定向监控 + 出版商官方期刊 Feed + PubMed (NCBI) + Europe PMC + Semantic Scholar + arXiv（仅见刊版）",
   "sources": [
@@ -60,8 +60,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 255,
-      "total": 247,
+      "count": 269,
+      "total": 262,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -70,7 +70,7 @@
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 3617,
+      "total": 3655,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -78,8 +78,8 @@
     {
       "source": "journals",
       "ok": true,
-      "count": 306,
-      "total": 320,
+      "count": 307,
+      "total": 322,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -87,8 +87,8 @@
     {
       "source": "feeds",
       "ok": true,
-      "count": 1419,
-      "total": 1419,
+      "count": 1350,
+      "total": 1350,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -105,8 +105,8 @@
     {
       "source": "europepmc",
       "ok": true,
-      "count": 8,
-      "total": 8,
+      "count": 10,
+      "total": 11,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -114,8 +114,8 @@
     {
       "source": "semanticscholar",
       "ok": true,
-      "count": 11,
-      "total": 3,
+      "count": 19,
+      "total": 5,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -131,7 +131,7 @@
     }
   ],
   "include_preprints": false,
-  "published_count": 774,
+  "published_count": 778,
   "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
