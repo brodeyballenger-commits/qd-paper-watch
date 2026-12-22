@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-21T00:47:13.475Z",
-  "count": 780,
+  "generated_at": "2026-12-22T02:55:39.086Z",
+  "count": 784,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 4084,
-    "deduped": 2687,
-    "out_of_window": 7,
-    "published": 780,
-    "published_dropped": 8,
-    "kept": 139,
-    "added": 3,
-    "updated": 2,
-    "unchanged": 134,
+    "fetched": 3843,
+    "deduped": 2598,
+    "out_of_window": 6,
+    "published": 784,
+    "published_dropped": 7,
+    "kept": 129,
+    "added": 4,
+    "updated": 17,
+    "unchanged": 108,
     "preprint_merged": 0,
-    "llm_generated": 4,
+    "llm_generated": 21,
     "llm_failed": 0,
     "pending_summary": 0,
-    "qled_focus": 226,
-    "non_research_pruned": 1,
-    "journal_metrics_hit": 651,
-    "tier1_total": 250
+    "qled_focus": 227,
+    "non_research_pruned": 0,
+    "journal_metrics_hit": 655,
+    "tier1_total": 254
   },
   "source": "OpenAlex（主题+关键词双通道） + Crossref 期刊检索 + 主流顶刊 ISSN 定向监控 + 出版商官方期刊 Feed + PubMed (NCBI) + Europe PMC + Semantic Scholar + arXiv（仅见刊版）",
   "sources": [
@@ -60,8 +60,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 273,
-      "total": 264,
+      "count": 263,
+      "total": 253,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -70,25 +70,25 @@
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 3657,
+      "total": 3700,
       "dropped": 0,
       "partial": false,
       "error": null
     },
     {
       "source": "journals",
-      "ok": true,
-      "count": 307,
-      "total": 321,
+      "ok": false,
+      "count": 0,
+      "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": null
+      "error": "请求失败：顶刊 ISSN 批次 1/4「perovskite nanocrystal LED」。已重试 2 次，最后一次错误：HTTP 429 :: "
     },
     {
       "source": "feeds",
       "ok": true,
-      "count": 1654,
-      "total": 1654,
+      "count": 1756,
+      "total": 1756,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -96,8 +96,8 @@
     {
       "source": "pubmed",
       "ok": true,
-      "count": 17,
-      "total": 17,
+      "count": 15,
+      "total": 15,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -113,12 +113,12 @@
     },
     {
       "source": "semanticscholar",
-      "ok": true,
-      "count": 24,
-      "total": 9,
+      "ok": false,
+      "count": 0,
+      "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": null
+      "error": "请求失败：Semantic Scholar bulk「InP ZnSe quantum dot light-emitting」第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
     },
     {
       "source": "arxiv",
@@ -131,7 +131,7 @@
     }
   ],
   "include_preprints": false,
-  "published_count": 780,
+  "published_count": 784,
   "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
