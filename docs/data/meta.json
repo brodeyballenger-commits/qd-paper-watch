@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-25T01:56:39.011Z",
-  "count": 805,
+  "generated_at": "2026-12-26T01:52:35.995Z",
+  "count": 812,
   "window_days": 14,
   "directions": [
     {
@@ -27,22 +27,22 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 4101,
-    "deduped": 2722,
+    "fetched": 4016,
+    "deduped": 2668,
     "out_of_window": 6,
-    "published": 805,
-    "published_dropped": 6,
-    "kept": 135,
-    "added": 9,
+    "published": 812,
+    "published_dropped": 5,
+    "kept": 133,
+    "added": 8,
     "updated": 11,
-    "unchanged": 115,
+    "unchanged": 114,
     "preprint_merged": 0,
-    "llm_generated": 19,
+    "llm_generated": 18,
     "llm_failed": 0,
     "pending_summary": 0,
-    "qled_focus": 229,
+    "qled_focus": 231,
     "non_research_pruned": 1,
-    "journal_metrics_hit": 672,
+    "journal_metrics_hit": 679,
     "tier1_total": 260
   },
   "source": "OpenAlex（主题+关键词双通道） + Crossref 期刊检索 + 主流顶刊 ISSN 定向监控 + 出版商官方期刊 Feed + PubMed (NCBI) + Europe PMC + Semantic Scholar + arXiv（仅见刊版）",
@@ -60,8 +60,8 @@
     {
       "source": "openalex",
       "ok": true,
-      "count": 236,
-      "total": 238,
+      "count": 237,
+      "total": 228,
       "dropped": 0,
       "partial": true,
       "error": null
@@ -70,7 +70,7 @@
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 3867,
+      "total": 3777,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -78,8 +78,8 @@
     {
       "source": "journals",
       "ok": true,
-      "count": 336,
-      "total": 347,
+      "count": 325,
+      "total": 334,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -87,8 +87,8 @@
     {
       "source": "feeds",
       "ok": true,
-      "count": 1691,
-      "total": 1691,
+      "count": 1634,
+      "total": 1634,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -113,25 +113,25 @@
     },
     {
       "source": "semanticscholar",
-      "ok": true,
-      "count": 18,
-      "total": 8,
-      "dropped": 0,
-      "partial": false,
-      "error": null
-    },
-    {
-      "source": "arxiv",
       "ok": false,
       "count": 0,
       "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": "请求失败：arXiv「abs:\"quantum dot\" AND (abs:electroluminescence OR abs:electroluminescent)」。已重试 4 次，最后一次错误：The operation was aborted due to timeout"
+      "error": "请求失败：Semantic Scholar bulk「perovskite quantum dot LED」第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+    },
+    {
+      "source": "arxiv",
+      "ok": true,
+      "count": 0,
+      "total": 0,
+      "dropped": 0,
+      "partial": false,
+      "error": null
     }
   ],
   "include_preprints": false,
-  "published_count": 805,
+  "published_count": 812,
   "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
