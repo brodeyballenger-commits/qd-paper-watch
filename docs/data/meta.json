@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-26T01:52:35.995Z",
-  "count": 812,
+  "generated_at": "2026-12-27T01:03:42.065Z",
+  "count": 815,
   "window_days": 14,
   "directions": [
     {
@@ -27,22 +27,22 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 4016,
-    "deduped": 2668,
+    "fetched": 3873,
+    "deduped": 2579,
     "out_of_window": 6,
-    "published": 812,
-    "published_dropped": 5,
-    "kept": 133,
-    "added": 8,
-    "updated": 11,
-    "unchanged": 114,
+    "published": 815,
+    "published_dropped": 1,
+    "kept": 118,
+    "added": 4,
+    "updated": 16,
+    "unchanged": 98,
     "preprint_merged": 0,
-    "llm_generated": 18,
+    "llm_generated": 19,
     "llm_failed": 0,
     "pending_summary": 0,
     "qled_focus": 231,
     "non_research_pruned": 1,
-    "journal_metrics_hit": 679,
+    "journal_metrics_hit": 678,
     "tier1_total": 260
   },
   "source": "OpenAlex（主题+关键词双通道） + Crossref 期刊检索 + 主流顶刊 ISSN 定向监控 + 出版商官方期刊 Feed + PubMed (NCBI) + Europe PMC + Semantic Scholar + arXiv（仅见刊版）",
@@ -59,18 +59,18 @@
   "source_stats": [
     {
       "source": "openalex",
-      "ok": true,
-      "count": 237,
-      "total": 228,
+      "ok": false,
+      "count": 0,
+      "total": 0,
       "dropped": 0,
-      "partial": true,
-      "error": null
+      "partial": false,
+      "error": "请求失败：OpenAlex works 第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remai"
     },
     {
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 3777,
+      "total": 3804,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -78,8 +78,8 @@
     {
       "source": "journals",
       "ok": true,
-      "count": 325,
-      "total": 334,
+      "count": 324,
+      "total": 332,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -87,8 +87,8 @@
     {
       "source": "feeds",
       "ok": true,
-      "count": 1634,
-      "total": 1634,
+      "count": 1712,
+      "total": 1712,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -113,25 +113,25 @@
     },
     {
       "source": "semanticscholar",
+      "ok": true,
+      "count": 17,
+      "total": 7,
+      "dropped": 0,
+      "partial": false,
+      "error": null
+    },
+    {
+      "source": "arxiv",
       "ok": false,
       "count": 0,
       "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": "请求失败：Semantic Scholar bulk「perovskite quantum dot LED」第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
-    },
-    {
-      "source": "arxiv",
-      "ok": true,
-      "count": 0,
-      "total": 0,
-      "dropped": 0,
-      "partial": false,
-      "error": null
+      "error": "请求失败：arXiv「all:\"quantum dot\" AND all:\"light-emitting\"」。已重试 4 次，最后一次错误：The operation was aborted due to timeout"
     }
   ],
   "include_preprints": false,
-  "published_count": 812,
+  "published_count": 815,
   "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
