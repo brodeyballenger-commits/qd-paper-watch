@@ -1,7 +1,7 @@
 {
   "project": "量子点器件前沿追踪",
-  "generated_at": "2026-12-27T01:03:42.065Z",
-  "count": 815,
+  "generated_at": "2026-12-28T01:44:32.249Z",
+  "count": 819,
   "window_days": 14,
   "directions": [
     {
@@ -27,23 +27,23 @@
   ],
   "highNoveltyThreshold": 4,
   "stats": {
-    "fetched": 3873,
-    "deduped": 2579,
+    "fetched": 4119,
+    "deduped": 2762,
     "out_of_window": 6,
-    "published": 815,
-    "published_dropped": 1,
-    "kept": 118,
-    "added": 4,
-    "updated": 16,
-    "unchanged": 98,
+    "published": 819,
+    "published_dropped": 5,
+    "kept": 137,
+    "added": 5,
+    "updated": 13,
+    "unchanged": 119,
     "preprint_merged": 0,
-    "llm_generated": 19,
+    "llm_generated": 17,
     "llm_failed": 0,
     "pending_summary": 0,
     "qled_focus": 231,
     "non_research_pruned": 1,
-    "journal_metrics_hit": 678,
-    "tier1_total": 260
+    "journal_metrics_hit": 682,
+    "tier1_total": 261
   },
   "source": "OpenAlex（主题+关键词双通道） + Crossref 期刊检索 + 主流顶刊 ISSN 定向监控 + 出版商官方期刊 Feed + PubMed (NCBI) + Europe PMC + Semantic Scholar + arXiv（仅见刊版）",
   "sources": [
@@ -59,18 +59,18 @@
   "source_stats": [
     {
       "source": "openalex",
-      "ok": false,
-      "count": 0,
-      "total": 0,
+      "ok": true,
+      "count": 256,
+      "total": 245,
       "dropped": 0,
-      "partial": false,
-      "error": "请求失败：OpenAlex works 第 1 页。已重试 4 次，最后一次错误：HTTP 429 :: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remai"
+      "partial": true,
+      "error": null
     },
     {
       "source": "crossref",
       "ok": true,
       "count": 1800,
-      "total": 3804,
+      "total": 3810,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -78,8 +78,8 @@
     {
       "source": "journals",
       "ok": true,
-      "count": 324,
-      "total": 332,
+      "count": 321,
+      "total": 329,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -87,8 +87,8 @@
     {
       "source": "feeds",
       "ok": true,
-      "count": 1712,
-      "total": 1712,
+      "count": 1705,
+      "total": 1705,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -105,8 +105,8 @@
     {
       "source": "europepmc",
       "ok": true,
-      "count": 8,
-      "total": 10,
+      "count": 7,
+      "total": 9,
       "dropped": 0,
       "partial": false,
       "error": null
@@ -114,24 +114,24 @@
     {
       "source": "semanticscholar",
       "ok": true,
-      "count": 17,
-      "total": 7,
+      "count": 18,
+      "total": 8,
       "dropped": 0,
       "partial": false,
       "error": null
     },
     {
       "source": "arxiv",
-      "ok": false,
+      "ok": true,
       "count": 0,
       "total": 0,
       "dropped": 0,
       "partial": false,
-      "error": "请求失败：arXiv「all:\"quantum dot\" AND all:\"light-emitting\"」。已重试 4 次，最后一次错误：The operation was aborted due to timeout"
+      "error": null
     }
   ],
   "include_preprints": false,
-  "published_count": 815,
+  "published_count": 819,
   "preprint_count": 0,
   "summary_engine": "deepseek-chat",
   "must_read": {
